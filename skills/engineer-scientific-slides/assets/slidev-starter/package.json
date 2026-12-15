@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@slidev/cli": "53.1.0",
+    "@slidev/theme-default": "0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.65.0"
+  },
+  "name": "scientific-slidev-starter",
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export:png": "slidev export --format png"
+  }
+}

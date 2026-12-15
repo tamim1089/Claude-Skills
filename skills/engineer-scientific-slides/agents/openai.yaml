@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering and Scientific Slides"
+  short_description: "Research and build clear scientific Slidev decks"
+  default_prompt: "Use $engineer-scientific-slides to research and build a Slidev deck for my audience and topic."

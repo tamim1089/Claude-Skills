@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 360" role="img" aria-labelledby="title desc">
+  <title id="title">Wavefronts from a moving source</title>
+  <desc id="desc">A slowly moving source sits within its expanding circles. A faster-than-sound source is ahead of its earlier circles, with a trailing envelope.</desc>
+  <rect width="550" height="360" rx="3" fill="#f2efe7"/>
+  <path d="M24 180H526" stroke="#d5d1c4"/>
+  <g font-family="Arial, sans-serif" fill="#272f29" font-weight="bold" font-size="17">
+    <text x="23" y="32">Slower than sound</text>
+    <text x="23" y="214">Faster than sound</text>
+  </g>
+  <g fill="none" stroke="#667a70" stroke-width="1.6">
+    <circle cx="238" cy="104" r="62"/>
+    <circle cx="252" cy="104" r="43"/>
+    <circle cx="266" cy="104" r="24"/>
+    <circle cx="280" cy="104" r="5"/>
+    <circle cx="272" cy="281" r="62"/>
+    <circle cx="324" cy="281" r="43"/>
+    <circle cx="376" cy="281" r="24"/>
+    <circle cx="428" cy="281" r="5"/>
+  </g>
+  <g stroke="#9f3c21" stroke-width="2" fill="none">
+    <path d="M294 104h36m-7-5 7 5-7 5"/>
+    <path d="M456 281h47m-7-5 7 5-7 5"/>
+    <path d="M442 281 252 211M442 281 252 351" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#9f3c21">
+    <circle cx="284" cy="104" r="4.5"/>
+    <circle cx="442" cy="281" r="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+% report-preamble.tex — Unda technical report. "Technical book first, brand second."
+% Compile with LuaLaTeX. Usage: \input{report-preamble.tex} directly after \documentclass.
+% \documentclass[fontsize=10.5pt, paper=a4, twoside=false, parskip=false]{scrartcl}
+
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\IfFontExistsTF{STIX Two Text}{\setmainfont{STIX Two Text}}{\setmainfont{Source Serif 4}}
+\setsansfont{Source Sans 3}
+\setmonofont{IBM Plex Mono}
+\setmathfont{STIX Two Math}
+
+\usepackage[english]{babel}   % real hyphenation for justified text
+\usepackage{microtype}
+
+% Asymmetric A4 page with a wide outer margin for notes; a measure of about 66 characters at 10.5 pt.
+\usepackage[a4paper, textwidth=114mm, left=36mm, top=34mm, bottom=38mm, headsep=9mm,
+            marginparwidth=44mm, marginparsep=6mm]{geometry}
+\linespread{1.08}   % 10.5 pt on about 13.6 pt
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+
+% Headings: plain numbered sans, bold, never decorated.
+\setkomafont{disposition}{\sffamily\bfseries}
+\setkomafont{section}{\sffamily\bfseries\fontsize{16pt}{19pt}\selectfont}
+\setkomafont{subsection}{\sffamily\bfseries\fontsize{12pt}{15pt}\selectfont}
+\setkomafont{subsubsection}{\sffamily\bfseries\normalsize}
+\RedeclareSectionCommand[beforeskip=-3.2\baselineskip, afterskip=1.2\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.8\baselineskip, afterskip=0.6\baselineskip]{subsection}
+
+% Captions: bold sans "Figure 2.1", then ordinary serif text, no colon.
+\setkomafont{caption}{\fontsize{9pt}{11.5pt}\selectfont}
+\setkomafont{captionlabel}{\sffamily\bfseries}
+\renewcommand*{\captionformat}{\enskip}
+\renewcommand*{\figurename}{Figure}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}   % (4.60) at the right margin, automatically
+
+% Running header: small italic section title | short vertical black rule | strong page number.
+\usepackage[headsepline=false, footsepline=false]{scrlayer-scrpage}
+\clearpairofpagestyles
+\automark{section}
+\setkomafont{pageheadfoot}{\fontsize{8.5pt}{10pt}\selectfont}
+\setkomafont{pagenumber}{\sffamily\bfseries\fontsize{9pt}{10pt}\selectfont}
+\ohead{\itshape\headmark\enskip\rule[-0.35ex]{0.9pt}{2.1ex}\enskip\upshape\pagemark}
+\pagestyle{scrheadings}
+
+% Units, tables, colour, figures.
+\usepackage{siunitx}
+\sisetup{per-mode=symbol, group-minimum-digits=4}
+\usepackage{booktabs}
+\input{unda-figures.tex}   % house figure style (also sets fonts; harmless to repeat)
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+% Evidence labels in mono (SKILL.md §7.1).
+\newcommand{\evidence}[1]{{\ttfamily\footnotesize\MakeUppercase{#1}}}
+% Example: \evidence{simulated} 15\% of falls escalated.

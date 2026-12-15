@@ -1,0 +1,151 @@
+:root {
+  --deck-bg: #faf8f4;
+  --deck-text: #1e211f;
+  --deck-muted: #4f5d55;
+  --deck-accent: #9f3c21;
+  --deck-rule: #d9d8cb;
+  --deck-bar: #efede6;
+  --deck-gutter: 46px;
+  --deck-edge: 14px;
+}
+
+.slidev-layout {
+  padding: 64px var(--deck-gutter) 55px;
+  color: var(--deck-text);
+  background: var(--deck-bg);
+  font-family: Inter, 'Open Sans', Arial, sans-serif;
+}
+
+.slidev-layout h1 {
+  color: var(--deck-text);
+  font-size: 35px;
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  margin: 0 0 22px;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.slidev-layout p {
+  margin: 0 0 14px;
+}
+
+.technical-split {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.2fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.technical-text,
+.technical-media {
+  min-width: 0;
+}
+
+.technical-figure {
+  margin: 0;
+}
+
+.technical-figure img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.technical-figure figcaption {
+  margin-top: 10px;
+  color: var(--deck-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.title-example h1 {
+  font-size: 48px;
+}
+
+.title-example p {
+  color: var(--deck-muted);
+  font-size: 22px;
+}
+
+.cover-photo img {
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.answer {
+  margin-top: 22px;
+  padding-left: 14px;
+  border-left: 3px solid var(--deck-accent);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.technical-close {
+  display: grid;
+  align-content: center;
+}
+
+.technical-close h1 {
+  font-size: 54px;
+}
+
+.deck-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--deck-muted);
+}
+
+.deck-frame__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 43px;
+  background: var(--deck-bar);
+  border-bottom: 1px solid var(--deck-rule);
+}
+
+.deck-frame__identity,
+.deck-frame__count {
+  position: absolute;
+  bottom: var(--deck-edge);
+}
+
+.deck-frame__identity {
+  left: var(--deck-gutter);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.deck-frame__identity img {
+  display: block;
+  width: auto;
+  height: 20px;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+.deck-frame--bar .deck-frame__identity,
+.deck-frame__count--top {
+  top: var(--deck-edge);
+  bottom: auto;
+}
+
+.deck-frame__count {
+  right: var(--deck-gutter);
+  font: 12px/1.3 'IBM Plex Mono', 'DejaVu Sans Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.slidev-layout h1 + p {
+  opacity: 1;
+}

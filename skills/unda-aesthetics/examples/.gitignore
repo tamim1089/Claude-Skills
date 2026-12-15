@@ -1,0 +1,6 @@
+# LaTeX build files and local Slidev output
+*.aux
+*.log
+*.out
+slides-out/
+node_modules

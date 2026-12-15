@@ -1,0 +1,69 @@
+% unda-figures.tex — house style for Type A (evidence) figures. Load in every figure and in reports.
+% Usage in a standalone figure:
+%   \documentclass[tikz,border=3mm]{standalone}
+%   \input{unda-figures.tex}
+% Compile with LuaLaTeX so text and maths use the report fonts.
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFontExistsTF{STIX Two Text}{\setmainfont{STIX Two Text}}{\setmainfont{Source Serif 4}}
+\setsansfont{Source Sans 3}
+\setmonofont{IBM Plex Mono}
+\setmathfont{STIX Two Math}
+
+\usepackage{xcolor}
+% Structural colours. PROVISIONAL values: see SKILL.md §3. Figures default to black and greys.
+\definecolor{unda-ink}{HTML}{000000}      % evidence figures may use true black (§3.3)
+\definecolor{unda-grey-1}{HTML}{4D4D4D}
+\definecolor{unda-grey-2}{HTML}{8C8C8C}
+\definecolor{unda-grey-3}{HTML}{D9D9D9}
+\definecolor{unda-oxide}{HTML}{9E4A2C}    % PROVISIONAL oxide; use only when it encodes meaning
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\tikzset{
+  every picture/.style={line cap=butt, line join=miter, font=\small},
+  object/.style      ={line width=0.75pt, draw=unda-ink, fill=white},
+  axis/.style        ={-{Latex[length=4pt,width=3pt]}, line width=0.65pt, draw=unda-ink},
+  vector/.style      ={-{Latex[length=4pt,width=3pt]}, line width=0.7pt, draw=unda-ink},
+  dimension/.style   ={{Latex[length=3pt]}-{Latex[length=3pt]}, line width=0.45pt, draw=unda-ink},
+  construction/.style={line width=0.4pt, draw=unda-grey-1, dash pattern=on 2pt off 1.5pt},
+  label/.style       ={font=\small, text=unda-ink},
+  meta/.style        ={font=\ttfamily\scriptsize, text=unda-grey-1},
+  % Evidence encodings (SKILL.md §7.4). They survive greyscale because line style carries the meaning.
+  measured/.style    ={line width=0.75pt, draw=unda-ink, solid},
+  modelled/.style    ={line width=0.75pt, draw=unda-oxide, dash pattern=on 3pt off 2pt},
+  hypothesis/.style  ={line width=0.6pt, draw=unda-grey-2, dash pattern=on 0.6pt off 1.6pt},
+  baseline/.style    ={line width=0.6pt, draw=unda-grey-2, solid},
+  confidence/.style  ={fill=unda-grey-3, draw=none},
+}
+
+\pgfplotsset{
+  unda/.style={
+    axis lines=left,
+    axis line style={line width=0.6pt, draw=unda-ink, -},
+    tick style={line width=0.45pt, draw=unda-ink},
+    tick align=outside,
+    major tick length=3pt,
+    minor tick num=0,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    legend style={draw=none, fill=none, font=\footnotesize},
+    every axis plot/.append style={line width=0.75pt},
+    cycle list={{measured},{modelled},{hypothesis},{baseline}},
+    width=7.5cm, height=5cm,
+    scaled ticks=false,
+  },
+}
+% Direct labels beat legends:  \node[label, anchor=west] at (axis cs:x,y) {model};
+
+% Standalone figure PDFs: use the standard class, then \input this file:
+%   \documentclass[tikz,border=3mm]{standalone}
+%   \input{unda-figures.tex}
+% Under LuaLaTeX the standalone class needs luatex85.sty. It was missing on hex's machine
+% on 2026-10-01; install it with `tlmgr install luatex85` or the distro's texlive package.
+% Figures placed inside a report (\input{report-preamble.tex}) compile without it (tested 2026-10-01).

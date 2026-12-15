@@ -1,0 +1,14 @@
+# Match the experiment to the claim
+
+- **Benchmark.** Specify target distribution, frozen splits, data or label leakage checks, matched compute and access, baseline versions and fit criteria. Carry a simple baseline and the strongest relevant one when they answer different questions. Show practical runtime or resource tradeoffs if the claim concerns deployment.
+- **Mechanism.** Intervene on one plausible contributor with a paired comparison where feasible. Match input, seed or context, and scope of allowed recovery. Add a rival control, measure a predicted intermediate quantity and show what remains unexplained. Ablation alone can change distribution, capacity or optimization.
+- **Observational claim.** Define estimand and target population, substantiate measurement, explain confounding and missingness, and test assumptions that drive conclusions. Avoid causal verbs when the design identifies an association only.
+- **Qualitative or perceptual study.** Explain participant or specimen selection, the task they saw, comparison presentation, order/randomization, coding rubric, disagreements and out-of-sample boundary. Quote or display evidence under authorization with necessary context. Show a typical case and a failure when they teach something different.
+- **Simulation.** Label simulation and make generative assumptions legible. Vary the assumptions with leverage over the result. Separate the mathematical or algorithmic property shown by a simulation from any claim about a real population.
+- **Theory.** Ask whether a theorem's premises match the real application. Check the proof in the stated domain and isolate empirical examples as demonstrations unless they test a separate claim.
+
+Pick descriptive statistics, uncertainty intervals, paired tests, resampling or a model appropriate to the sampling unit. Report when statistics are exploratory or chosen after seeing the data. Resample at the level that generated independent variation and explain clustering or repeated measures. Use estimation and effect size in units the reader understands. Inspect raw and aggregate views before committing to a visual story.
+
+Use existing project dependencies before adding tools. Python, R, Julia, spreadsheets and notebooks can all support analysis. Keep filter logic, transformation code, seeds and run IDs with the calculations. [SciPy](https://docs.scipy.org/doc/scipy/reference/stats.html), [statsmodels](https://www.statsmodels.org/stable/index.html), [R manuals](https://cran.r-project.org/manuals.html), OSF or the project's tested workflow are options. For suitable confirmatory work, check field and venue practice for preregistration and [Registered Reports](https://www.cos.io/initiatives/registered-reports).
+
+[Platt, Strong Inference](https://doi.org/10.1126/science.146.3642.347) · [NeurIPS checklist](https://neurips.cc/public/guides/PaperChecklist) · [EQUATOR reporting guidelines](https://www.equator-network.org/)

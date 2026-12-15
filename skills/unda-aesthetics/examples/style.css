@@ -1,0 +1,246 @@
+:root {
+  --paper: #F3F0E8;
+  --ink: #191816;
+  --ink-2: #4A463F;
+  --rule: #8A857B;
+  --oxide: #9E4A2C;
+  --sand: #D8D0C3;
+  --sans: "Source Sans 3", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --serif: "STIX Two Text", "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  overflow: hidden;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 72px 92px 70px;
+  box-sizing: border-box;
+  font-family: var(--sans);
+  background: var(--paper);
+}
+
+.top {
+  position: absolute;
+  top: 58px;
+  left: 92px;
+  right: 92px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  width: 47px;
+  height: 47px;
+  object-fit: contain;
+}
+
+.wordmark {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.meta {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.opening-grid {
+  position: absolute;
+  inset: 175px 92px 82px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.copy { align-self: center; }
+
+.status, .eq-label {
+  font-family: var(--mono);
+  color: var(--oxide);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-family: var(--sans);
+  font-size: 78px;
+  line-height: .98;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+  margin: 0;
+  color: var(--ink);
+}
+
+.lede {
+  font-family: var(--sans);
+  font-size: 29px;
+  line-height: 1.28;
+  margin: 34px 0 0;
+  max-width: 710px;
+  color: var(--ink);
+}
+
+.lede.short { font-size: 25px; max-width: 660px; }
+
+.datum {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-left: 4px solid var(--oxide);
+  padding-left: 22px;
+}
+
+.datum b {
+  font-size: 30px;
+  font-weight: 650;
+}
+
+.datum span {
+  font-size: 22px;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+}
+
+.title-block {
+  position: absolute;
+  top: 150px;
+  left: 92px;
+  width: 1030px;
+}
+
+.title-block h1 { font-size: 68px; }
+
+.equations {
+  position: absolute;
+  left: 92px;
+  right: 92px;
+  bottom: 74px;
+  height: 505px;
+  display: grid;
+  grid-template-columns: 390px 1fr 390px;
+  gap: 35px;
+  align-items: end;
+}
+
+.eq {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+  min-height: 270px;
+}
+
+.math {
+  font-family: var(--serif);
+  font-size: 32px;
+  margin: 15px 0 26px;
+}
+
+.eq p {
+  font-family: var(--sans);
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.path {
+  width: 100%;
+  height: 420px;
+}
+
+.evidence-grid {
+  position: absolute;
+  inset: 154px 92px 72px;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  grid-template-rows: 1fr 105px;
+  gap: 38px 55px;
+}
+
+.evidence-copy h1 {
+  font-size: 72px;
+  max-width: 620px;
+}
+
+.note {
+  margin-top: 45px;
+  border-left: 4px solid var(--oxide);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note b {
+  font-size: 25px;
+}
+
+.note span {
+  font-size: 21px;
+}
+
+.note code {
+  font-family: var(--mono);
+  font-size: 19px;
+}
+
+.plot-wrap {
+  border: 1.8px solid var(--ink);
+  padding: 20px 24px 8px;
+}
+
+.plot {
+  width: 100%;
+  height: 100%;
+}
+
+.data-strip {
+  grid-column: 1 / 3;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+
+.data-strip > div {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 25px;
+}
+
+.data-strip b {
+  font-size: 31px;
+  letter-spacing: -0.03em;
+}
+
+.katex { color: var(--ink); }
+
+/* Slidev's base layout sets `.slidev-layout p { line-height: 24px }` and
+   `h1 + p { opacity: .5; margin-top: -.5rem }`, which outrank the plain
+   selectors above. Restate the deck's values at the same specificity. */
+.slidev-layout h1 { line-height: .98; margin: 0; }
+.slidev-layout .lede { line-height: 1.28; margin: 34px 0 0; opacity: 1; }
+.slidev-layout .eq p { line-height: 1.3; margin: 0; }

@@ -1,0 +1,194 @@
+# Sources for catalogue.tsv
+
+Opened on 2026-11-15. Format: title | author | year | URL or path | what was taken | date opened.
+
+## Opened and used
+
+- Financial Times Visual Vocabulary (README) | Financial Times (Alan Smith et al.) | 2016 | https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary | about 70 chart names in 9 groups, one-line purpose notes; the 1-page PDF poster was downloaded but not parsed | 2026-11-15
+- Fundamentals of Data Visualization, ch.5 Directory of visualizations | Claus O. Wilke | 2019 | https://clauswilke.com/dataviz/directory-of-visualizations.html | form list for amounts, distributions, proportions, x-y, geospatial, uncertainty | 2026-11-15
+- Fundamentals of Data Visualization, chapters 3 and 6 to 29 (figure captions) | Claus O. Wilke | 2019 | https://clauswilke.com/dataviz/ | figure numbers and captions used as examples for data, map and uncertainty rows | 2026-11-15
+- A Periodic Table of Visualization Methods | Ralph Lengler & Martin J. Eppler | 2007 | https://www.visual-literacy.org/periodic_table/periodic_table.html | 100 method names (read from page captions); the paper PDF was not fetched | 2026-11-15
+- Data Viz Project | Ferdio | 2016 | https://datavizproject.com/ | about 150 form names | 2026-11-15
+- The Data Visualisation Catalogue | Severino Ribecca | 2013 | https://datavizcatalogue.com/ | about 60 method names from the index page links | 2026-11-15
+- C4 model for visualising software architecture | Simon Brown | 2018 | https://c4model.com/ | diagram types: system context, container, component, code, landscape, dynamic, deployment | 2026-11-15
+- Attack Trees (Dr. Dobb's Journal) | Bruce Schneier | 1999 | https://www.schneier.com/academic/archives/1999/12/attack_trees.html | AND/OR node definition; Figure 1 (safe example) used as example | 2026-11-15
+- RFC 791 Internet Protocol | J. Postel | 1981 | https://www.rfc-editor.org/rfc/rfc791.txt | sec.3.1 Figure 4 header diagram (32-bit rows, tick per bit) | 2026-11-15
+- RFC 793 Transmission Control Protocol | J. Postel | 1981 | https://www.rfc-editor.org/rfc/rfc793.txt | Figure 6 TCP connection state diagram; Figure 7 three-way handshake | 2026-11-15
+- Time, Clocks, and the Ordering of Events in a Distributed System | Leslie Lamport | 1978 | https://lamport.azurewebsites.net/pubs/time-clocks.pdf | Fig. 1 space-time diagram (text says space-time diagram such as Figure 1) | 2026-11-15
+- OMG Unified Modeling Language 2.5.1 | Object Management Group | 2017 | https://www.omg.org/spec/UML/2.5.1/PDF | Annex A Figure A.5 diagram taxonomy and the diagram-to-clause list; Figures A.2 and A.4 as examples | 2026-11-15
+- Introduction to Algorithms, 4th ed. | Cormen, Leiserson, Rivest, Stein | 2022 | /home/hex/books/downloaded_books/Introduction to Algorithms (4th Edition).pdf | figure numbers and printed pages for computing rows (pdftotext captions) | 2026-11-15
+- Computer Systems: A Programmer's Perspective, 3rd ed. | Bryant & O'Hallaron | 2016 | /home/hex/books/downloaded_books/Computer Systems A Programmer's Perspective (3rd).pdf | figure numbers and printed pages for memory, stack, cache, page table, concurrency rows | 2026-11-15
+- Compilers: Principles, Techniques, and Tools, 2nd ed. | Aho, Lam, Sethi, Ullman | 2007 | /home/hex/books/downloaded_books/Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf | Figs 2.5, 2.22, 4.51, 7.4, 8.9 | 2026-11-15
+- Distributed Systems: Principles and Paradigms | Tanenbaum & van Steen | 2007 | /home/hex/books/downloaded_books/Distributed Systems: Principles and Paradigms.pdf | Figs 2-1, 4-8, 6-17, 6-21 | 2026-11-15
+- Digital Design and Computer Architecture | Harris & Harris | 2012 | /home/hex/books/downloaded_books/Digital Design and Computer Architecture (dash in filename) David & Sarah Harris.pdf | Figs 1.18, 1.30, 1.33, 2.43, 2.69 (PDF page numbers; printed pages not detected) | 2026-11-15
+- Operating Systems: Three Easy Pieces | Remzi and Andrea Arpaci-Dusseau | 2014 | /home/hex/books/downloaded_books/Operating Systems Three Easy Pieces 2014.pdf | Fig. 7.7 round-robin schedule | 2026-11-15
+- Introduction to the Theory of Computation, 3rd ed. | Michael Sipser | 2012 | /home/hex/books/downloaded_books/Introduction to the theory of computation_third edition - Michael Sipser.pdf | FIGURE 1.4 finite automaton M1 | 2026-11-15
+- The Art of Multiprocessor Programming | Herlihy & Shavit | 2008 | /home/hex/books/downloaded_books/The Art of Multiprocessor Programming - Herlihy.pdf | Fig. 3.13 concurrent history | 2026-11-15
+- Attacking Network Protocols | James Forshaw | 2018 | /home/hex/books/downloaded_books/Attacking Network Protocols.pdf | Figs 2-2 (Wireshark view) and 2-12 (proxy settings screenshot) | 2026-11-15
+- Serious Cryptography, 2nd ed. | Jean-Philippe Aumasson | 2024 | /home/hex/books/downloaded_books/Serious Cryptography (2nd Edition).pdf | Figs 4-7 (ECB image before/after) and 4-8 (CBC mode) | 2026-11-15
+
+## Tried and blocked
+
+- Fault Tree Handbook NUREG-0492 | Vesely et al. | 1981 | https://www.nrc.gov/docs/ML1007/ML100780465.pdf | BLOCKED: URL returned a 404 HTML page; cited in defined_by from memory, no example given | 2026-11-15
+- The Hardware Hacking Handbook | van Woudenberg & O'Flynn | 2021 | /home/hex/books/downloaded_books/The Hardware Hacking Handbook.pdf | BLOCKED: pdftotext produced no text; not used | 2026-11-15
+
+## Cited in defined_by from prior knowledge, not opened this session
+
+These name the standard, paper or book that defines the form. They were not re-read on 2026-11-15; check one before quoting it.
+
+- Abelson & Sussman 1985 | not opened | 2026-11-15
+- ABFO No. 2 scale (forensic photography) | not opened | 2026-11-15
+- Agrawala et al. 2003 | not opened | 2026-11-15
+- Albertini, Corkami file format posters | not opened | 2026-11-15
+- Aleph One 1996 | not opened | 2026-11-15
+- Allen 1970 | not opened | 2026-11-15
+- Bach et al. 2017 | not opened | 2026-11-15
+- Beck 1933 | not opened | 2026-11-15
+- Becker & Cleveland 1987 | not opened | 2026-11-15
+- Bertin 1967 | not opened | 2026-11-15
+- Bertin 1967 (legend) | not opened | 2026-11-15
+- Bringhurst 1992 (The Elements of Typographic Style) | not opened | 2026-11-15
+- Brown & Sedgewick 1984 (BALSA) | not opened | 2026-11-15
+- Bryant 1986 | not opened | 2026-11-15
+- Buzan 1974 | not opened | 2026-11-15
+- Checkland 1981 | not opened | 2026-11-15
+- Chen 1976 | not opened | 2026-11-15
+- Chicago Manual of Style 17th ed. ch.13 (quotations) | not opened | 2026-11-15
+- Chicago Manual of Style 17th ed. ch.3 (credit lines) | not opened | 2026-11-15
+- Clarke, Grumberg & Peled 1999 | not opened | 2026-11-15
+- Cleveland & McGill 1984 | not opened | 2026-11-15
+- Cohen 1980 (IEN 137) | not opened | 2026-11-15
+- CVE Program record format (MITRE) | not opened | 2026-11-15
+- Davey & Priestley 2002 | not opened | 2026-11-15
+- DeMarco 1978 | not opened | 2026-11-15
+- Denning 1976 (security lattice) | not opened | 2026-11-15
+- Eagle 2011, The IDA Pro Book | not opened | 2026-11-15
+- Edgerton & Killian 1939 | not opened | 2026-11-15
+- Euler 1768 | not opened | 2026-11-15
+- FADGI 2016 (digitization guidelines) | not opened | 2026-11-15
+- Few 2004 (Show Me the Numbers) | not opened | 2026-11-15
+- Few 2006 | not opened | 2026-11-15
+- Few 2006 (Bullet Graph Design Specification) | not opened | 2026-11-15
+- Few 2006 (Information Dashboard Design) | not opened | 2026-11-15
+- Garrett 2002 | not opened | 2026-11-15
+- GDB manual (Stallman, Pesch, Shebs) | not opened | 2026-11-15
+- Gellevij & van der Meij 2004 | not opened | 2026-11-15
+- Gentner 1983 (structure mapping) | not opened | 2026-11-15
+- Gentzen 1935 | not opened | 2026-11-15
+- Gleicher et al. 2011 (juxtaposition) | not opened | 2026-11-15
+- Gleicher et al. 2011 (superposition) | not opened | 2026-11-15
+- GNU diffutils manual (unified format) | not opened | 2026-11-15
+- Gombrich 1950 (The Story of Art) | not opened | 2026-11-15
+- GOV.UK Design System (Lists) | not opened | 2026-11-15
+- Guo 2013 (Online Python Tutor) | not opened | 2026-11-15
+- Harel 1987 | not opened | 2026-11-15
+- Hart 2008 (The Art of the Storyboard) | not opened | 2026-11-15
+- Heer & Robertson 2007 | not opened | 2026-11-15
+- Herlihy & Wing 1990 | not opened | 2026-11-15
+- Hintze & Nelson 1998 | not opened | 2026-11-15
+- Hochuli & Kinross 1996 (Designing Books) | not opened | 2026-11-15
+- Hodges (ed.) 2003, Guild Handbook of Scientific Illustration | not opened | 2026-11-15
+- Hullman, Resnick & Adar 2015 | not opened | 2026-11-15
+- Hutchins, Cloppert & Amin 2011 | not opened | 2026-11-15
+- IEC 60073 (indicator coding) | not opened | 2026-11-15
+- IEEE 315-1975 | not opened | 2026-11-15
+- IEEE 754 | not opened | 2026-11-15
+- IEEE 91-1984 (logic symbols) | not opened | 2026-11-15
+- Inselberg 1985 | not opened | 2026-11-15
+- Intel SDM Vol. 2 Appendix A (opcode map) | not opened | 2026-11-15
+- IPC-7095 (BGA inspection) | not opened | 2026-11-15
+- IPC-A-610 | not opened | 2026-11-15
+- ISA-5.1 | not opened | 2026-11-15
+- Ishikawa 1976 | not opened | 2026-11-15
+- ISO 10628 | not opened | 2026-11-15
+- ISO 128 | not opened | 2026-11-15
+- ISO 128 (technical drawings) | not opened | 2026-11-15
+- ISO 128-40 (cuts and sections) | not opened | 2026-11-15
+- ISO 129-1 | not opened | 2026-11-15
+- ISO 5456-2 | not opened | 2026-11-15
+- ISO 5456-3 | not opened | 2026-11-15
+- ISO 5807:1985 | not opened | 2026-11-15
+- ISO 5807:1985 (decision symbol) | not opened | 2026-11-15
+- ISO 7001 | not opened | 2026-11-15
+- ISO 7010 | not opened | 2026-11-15
+- ISO 7573 (parts lists) | not opened | 2026-11-15
+- ISO/IEC 9995 | not opened | 2026-11-15
+- ITU-T Z.120 (Message Sequence Charts) | not opened | 2026-11-15
+- JEDEC JEP95 (package outlines) | not opened | 2026-11-15
+- Karnaugh 1953 | not opened | 2026-11-15
+- Kay et al. 2016 | not opened | 2026-11-15
+- Kernighan & Pike 1984 (session transcripts) | not opened | 2026-11-15
+- Kernighan & Ritchie 1988 (program listings) | not opened | 2026-11-15
+- Knuth 1973 (boundary tags) | not opened | 2026-11-15
+- Knuth 1984, The TeXbook (display math) | not opened | 2026-11-15
+- Knuth 1984, The TeXbook (math mode) | not opened | 2026-11-15
+- Kocher, Jaffe & Jun 1999 (power traces) | not opened | 2026-11-15
+- Kosara et al. 2006 | not opened | 2026-11-15
+- Lamping, Rao & Pirolli 1995 | not opened | 2026-11-15
+- Larkin & Simon 1987 | not opened | 2026-11-15
+- Li et al. 2007 (interactive cutaway illustrations) | not opened | 2026-11-15
+- Li et al. 2008 | not opened | 2026-11-15
+- Lister et al. 2004 (ITiCSE tracing study) | not opened | 2026-11-15
+- Lohse et al. 1994 | not opened | 2026-11-15
+- Lohse et al. 1994 (icons) | not opened | 2026-11-15
+- Lohse et al. 1994 (network charts) | not opened | 2026-11-15
+- Lohse et al. 1994 (pictures) | not opened | 2026-11-15
+- Lohse et al. 1994 (structure diagrams) | not opened | 2026-11-15
+- Lohse et al. 1994 (tables) | not opened | 2026-11-15
+- London Charter 2009 | not opened | 2026-11-15
+- Mac Lane 1971 | not opened | 2026-11-15
+- Male 2017 (Illustration) | not opened | 2026-11-15
+- Mayer 2009 (Multimedia Learning) | not opened | 2026-11-15
+- Mayer 2009 (Multimedia Learning, segmenting) | not opened | 2026-11-15
+- McCloud 1993 | not opened | 2026-11-15
+- McLoughlin et al. 2010 | not opened | 2026-11-15
+- Meggs & Purvis 2016 | not opened | 2026-11-15
+- Meggs & Purvis 2016 (History of Graphic Design) | not opened | 2026-11-15
+- Minard 1869 | not opened | 2026-11-15
+- Moreno 1934 | not opened | 2026-11-15
+- Nelsen 1993 | not opened | 2026-11-15
+- Neurath 1936 | not opened | 2026-11-15
+- NIST SP 800-38A (mode figures) | not opened | 2026-11-15
+- Novak & Gowin 1984 | not opened | 2026-11-15
+- NUREG-0492 (Vesely et al. 1981) | not opened | 2026-11-15
+- OMG BPMN 2.0 | not opened | 2026-11-15
+- Pearson 1904 | not opened | 2026-11-15
+- Peterson 1934 | not opened | 2026-11-15
+- Petri 1962 | not opened | 2026-11-15
+- Post 1921 | not opened | 2026-11-15
+- Priestley 1765 | not opened | 2026-11-15
+- Reynolds 2008 (Presentation Zen) | not opened | 2026-11-15
+- RFC 20 (ASCII, 1969) | not opened | 2026-11-15
+- RFC 5424 (syslog format) | not opened | 2026-11-15
+- Robertson et al. 2008 | not opened | 2026-11-15
+- Rougier et al. 2014 | not opened | 2026-11-15
+- Ryder 1979 | not opened | 2026-11-15
+- Shewhart 1931 | not opened | 2026-11-15
+- Shneiderman 1992 | not opened | 2026-11-15
+- Shneiderman 1996 | not opened | 2026-11-15
+- Shostack 1984 | not opened | 2026-11-15
+- Shostack 2014 | not opened | 2026-11-15
+- Smith 1948, Country Doctor (Life) | not opened | 2026-11-15
+- Snyder 2003 | not opened | 2026-11-15
+- Solt 1968 | not opened | 2026-11-15
+- Sterman 2000 | not opened | 2026-11-15
+- Sweller & Cooper 1985 | not opened | 2026-11-15
+- tcpdump(8) manual | not opened | 2026-11-15
+- TIS ELF 1.2 (1995) | not opened | 2026-11-15
+- Torrance & James 2009 (IC reverse engineering) | not opened | 2026-11-15
+- Toulmin 1958 | not opened | 2026-11-15
+- Tufte 1983 | not opened | 2026-11-15
+- Tufte 2006 | not opened | 2026-11-15
+- Tukey 1977 | not opened | 2026-11-15
+- Unicode UTS #39 (confusables) | not opened | 2026-11-15
+- Venn 1880 | not opened | 2026-11-15
+- Victor 2011 (Explorable Explanations) | not opened | 2026-11-15
+- WASH-1400 (NRC 1975) | not opened | 2026-11-15
+- Wattenberg 2002 | not opened | 2026-11-15
+- Weizman 2017 (Forensic Architecture) | not opened | 2026-11-15
+- Wheeler, Designing Brand Identity | not opened | 2026-11-15
+- White 1982 (Editing by Design) | not opened | 2026-11-15
+- Wilk & Gnanadesikan 1968 | not opened | 2026-11-15
+- Wireshark User's Guide (main window) | not opened | 2026-11-15
+- xxd(1) and hexdump(1) manual pages | not opened | 2026-11-15
+- YouTube Help (custom thumbnails, 1280 x 720) | not opened | 2026-11-15

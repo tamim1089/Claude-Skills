@@ -1,0 +1,27 @@
+\documentclass[fontsize=10.5pt, paper=a4, parskip=false]{scrartcl}
+\input{report-preamble.tex}  % build: TEXINPUTS=../references//: lualatex report.tex
+\begin{document}
+\section{Received power}
+\subsection{Friis loss}
+Received power falls with the square of distance. A backscattered signal travels two distances, from the access point to the tag and from the tag to the receiver, so it loses power on both. At \qty{2.44}{\giga\hertz} and \qty{1}{\metre} the free-space loss is about \qty{40.2}{\decibel}.
+
+A second paragraph shows the first-line indent and the absence of paragraph spacing, which is what makes a page read as a book rather than a web page printed to PDF.
+\begin{equation}
+P_r = P_t\,G_t G_r\left(\frac{\lambda}{4\pi d}\right)^{2},\qquad \Gamma=\frac{Z_L-Z_a^{*}}{Z_L+Z_a}.
+\end{equation}
+\evidence{modelled} The figure below uses the house plot style.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[unda, clip=false, xlabel={distance $d$ (m)}, ylabel={received power (dBm)}]
+\addplot+[domain=1:10, samples=20, mark=*, mark size=1.2pt] {-20-30*log10(x)};
+\addplot+[domain=1:10, samples=20, no marks] {-20-20*log10(x)};
+\node[label, anchor=west] at (axis cs:10.2,-40.2) {free space, $n=2$};
+\node[label, anchor=west] at (axis cs:10.2,-50) {indoor, $n=3$, assumed};
+\end{axis}
+\end{tikzpicture}
+\caption{Modelled received power from a \qty{100}{\milli\watt} access point.}
+\end{figure}
+\begin{table}[h]\centering\caption{Modelled received power by distance, free space, \qty{100}{\milli\watt} access point, \qty{0}{dBi} antennas.}
+\begin{tabular}{lS[table-format=2.1]}\toprule Distance & {Power (\unit{\micro\watt})}\\\midrule \qty{1}{\metre} & 9.6\\ \qty{3}{\metre} & 1.1\\\bottomrule\end{tabular}\end{table}
+\end{document}
