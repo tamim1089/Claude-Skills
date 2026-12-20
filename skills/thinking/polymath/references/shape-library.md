@@ -33,6 +33,7 @@ Status: [read] means the primary text was opened and the point found; [abstract]
 | 25 | A program acts with authority from two sources | Security | Confused deputy (Hardy 1988) | For each operation, check whose authority it uses | None found yet | http://www.cap-lore.com/CapTheory/ConfusedDeputy.html [read] |
 | 26 | A monitor watches one run and stops it before a bad step | Formal methods | Policies enforceable by execution monitors are safety properties (Schneider 2000) | A per-run check cannot enforce a requirement that is not a property of single runs | Other enforcement mechanisms reach further | https://www.cs.cornell.edu/fbs/publications/EnfSecPols.pdf [read] |
 | 27 | A requirement relates several runs | Formal methods | Hyperproperties (Clarkson & Schneider) | Distribution and secrecy requirements are sets of sets of traces, so row 26 applies | None found yet | https://www.cs.cornell.edu/fbs/publications/Hyperproperties.pdf [read] |
+| 28 | A released count can point to one person | Official health statistics | Minimum cell size (CMS cell size suppression policy) | No count from 1 to 10 may be reported or be derivable. Use 11 as an outside pass mark for an anonymity set, and report the share of cases below it next to the median | A publishing rule for tables, set by policy. It is not a proof that a group of 11 is safe against an observer with side knowledge | ResDAC, "CMS Cell Size Suppression Policy" [read 2026-12-19] https://resdac.org/node/1506 |
 
 ## Not yet in the library
 

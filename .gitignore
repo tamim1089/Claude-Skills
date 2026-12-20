@@ -2,3 +2,6 @@
 __pycache__/
 *.py[cod]
 node_modules/
+# Voice recordings the two lesson scripts make again (voice.py, then cut.py)
+skills/design/video-maker/kit/burp-basics/*.wav
+skills/design/video-maker/kit/python-dragon/**/*.wav

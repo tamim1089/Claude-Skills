@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 144 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 153 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -14,6 +14,8 @@ cp -ri skills/engineering/verification-before-completion ~/.claude/skills/
 ```
 
 Use the skill name as a slash command in Claude Code, for example `/verification-before-completion`. Check each skill's instructions for any additional dependencies.
+
+`video-maker` ships without the voice recordings of its two sample lessons. Its scripts make them again with your own `GEMINI_API_KEY`.
 
 ## Research and academic writing (48)
 
@@ -68,11 +70,12 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`survey-generation`](skills/research/survey-generation/SKILL.md) | Generate complete academic survey papers using multi-LLM parallel outline generation, RAG-based subsection writing, citation validation, and local coherence… |
 | [`x-literature-review`](skills/research/x-literature-review/SKILL.md) | Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. |
 
-## Writing and editing (18)
+## Writing and editing (19)
 
 | Skill | What it does |
 | --- | --- |
 | [`anti-ai-writing-humanizer`](skills/writing/anti-ai-writing-humanizer/SKILL.md) | Humanizer that writes prose (or rewrites it) so it doesn't read as AI — using an editable house-rules file plus a deep detection engine. |
+| [`arabic-poetry`](skills/writing/arabic-poetry/SKILL.md) | Write metered, rhymed Arabic poetry in a plain, sincere register, or check the meter and rhyme of existing lines with a scansion script. |
 | [`avoid-ai-writing`](skills/writing/avoid-ai-writing/SKILL.md) | Audit and rewrite content to remove AI writing patterns ("AI-isms"). |
 | [`book-prose`](skills/writing/book-prose/SKILL.md) | Write, edit, and compress prose for the beginners' teaching book in this repository, and strip AI writing tells from any draft. |
 | [`chapter-pipeline`](skills/writing/chapter-pipeline/SKILL.md) | The end-to-end sequence for authoring a chapter or section of the teaching book in this repository, from pre-plan through figures to verified prose. |
@@ -91,7 +94,7 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`writing-approach`](skills/writing/writing-approach/SKILL.md) | Eighty principles for educational, human, teaching-first writing: build the mental model before the machinery, move concrete-to-symbolic, anchor to what the… |
 | [`writing-pipeline`](skills/writing/writing-pipeline/SKILL.md) | The end-to-end pipeline for writing or revising any serious teaching text (book chapter, section, lab, explainer) in Data Structures Under Attack, my-notes, or… |
 
-## Design, motion, and presentations (20)
+## Design, motion, and presentations (22)
 
 | Skill | What it does |
 | --- | --- |
@@ -100,6 +103,7 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`apple-liquid-glass`](skills/design/apple-liquid-glass/SKILL.md) | Apple's Liquid Glass design language (iOS 26 / macOS 26 HIG) made buildable on any platform: the content/chrome two-layer model, regular vs clear glass, real… |
 | [`awesome-design`](skills/design/awesome-design/SKILL.md) | A curated library of production-ready DESIGN.md system prompts organised by aesthetic family (brutalist, cinematic, data-dense, editorial, glass, indie, playful,… |
 | [`brag`](skills/design/brag/SKILL.md) | Turn the current project website into a short, polished, shareable launch video using Hyperframes. |
+| [`cognitive-slides`](skills/design/cognitive-slides/SKILL.md) | Build technical teaching decks from cognitive-load and assertion-evidence research: claim headlines, one figure per slide, and no bullet walls. Also audits an existing `.pptx`. |
 | [`engineer-scientific-slides`](skills/design/engineer-scientific-slides/SKILL.md) | Research, design, write, and verify engineering and scientific slide decks, teaching presentations, design reviews, lab walkthroughs, technical talks, and… |
 | [`interface-design`](skills/design/interface-design/SKILL.md) | Design and critique user interfaces, visual systems, and interaction flows with research-backed rules. |
 | [`motion-advanced`](skills/design/motion-advanced/SKILL.md) | Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate),… |
@@ -113,14 +117,16 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`taste`](skills/design/taste/SKILL.md) | Reverse-engineer the design taste of any website. |
 | [`unda-aesthetics`](skills/design/unda-aesthetics/SKILL.md) | The binding visual and verbal identity law for Unda and its products (Nabd, Sada, Nour, Nasim). |
 | [`unslop-ui`](skills/design/unslop-ui/SKILL.md) | Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge stripes) and chart clutter (titles, legends, gridlines)… |
+| [`video-maker`](skills/design/video-maker/SKILL.md) | Make animated videos with code, from idea to finished file: ads, lessons and Shorts, with voiceover, music, screen recording and a kit of reusable scenes and sound tools. |
 | [`visual-choice`](skills/design/visual-choice/SKILL.md) | Decide whether a passage, slide or page needs a visual at all, which of 39 categories and which exact form, where the visual must come from, and how to compose… |
 | [`web-design-guidelines`](skills/design/web-design-guidelines/SKILL.md) | Review UI code for Web Interface Guidelines compliance. |
 
-## Software engineering and verification (16)
+## Software engineering and verification (17)
 
 | Skill | What it does |
 | --- | --- |
 | [`agent-commander`](skills/engineering/agent-commander/SKILL.md) | Decide when to spawn a subagent, write it a complete brief (goal and why, the user's words, exact deliverables, what is known or ruled out, files to read, the… |
+| [`brave-cdp`](skills/engineering/brave-cdp/SKILL.md) | Read, screenshot and crawl web pages in your own Brave over the Chrome DevTools Protocol, using a private copy of the profile so logins work and open windows stay untouched. |
 | [`failure-guard`](skills/engineering/failure-guard/SKILL.md) | Guards against the 100 documented ways AI models and agents fail (researcher-sourced list, 2023-2026). |
 | [`format-check`](skills/engineering/format-check/SKILL.md) | Judge whether an idea fits the format the user named (CTF, workshop, talk, blog post, social post, research paper, product) before building anything, and say… |
 | [`napkin`](skills/engineering/napkin/SKILL.md) | Maintain a per-repo napkin as a continuously curated runbook (not a session log). |
@@ -137,13 +143,16 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`unlazy`](skills/engineering/unlazy/SKILL.md) | Enforces completion discipline for substantial autonomous work by writing acceptance gates before execution, decomposing work with the Depth Tree, running… |
 | [`verification-before-completion`](skills/engineering/verification-before-completion/SKILL.md) | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output… |
 
-## Education and workshops (5)
+## Education and workshops (8)
 
 | Skill | What it does |
 | --- | --- |
+| [`associative-scholarly-teaching`](skills/teaching/associative-scholarly-teaching/SKILL.md) | Write a section as one idea unfolding through history, mechanism, a concrete scene, visual evidence and links back to earlier concepts. |
 | [`club-workshop-deck`](skills/teaching/club-workshop-deck/SKILL.md) | Build the slide deck for an ADU club workshop (AI Engineering Club, Cybersecurity Club) in Slidev, the way the owner signed off on for workshop 1 (Pavlov /… |
 | [`education`](skills/teaching/education/SKILL.md) | The one theory to follow every time something is taught (workshop, lecture, slide deck, reel, explainer, tutorial, exam review, one-to-one), with the procedure… |
 | [`educational-workshop`](skills/teaching/educational-workshop/SKILL.md) | Build a genuinely educational workshop or talk that teaches the universal recipe behind a topic — distilling a lot of information into one organizing principle,… |
+| [`intellectual-connection`](skills/teaching/intellectual-connection/SKILL.md) | Teach a mechanism by showing the human, social or economic choice behind it, so a rule to memorise becomes a decision with reasons. |
+| [`organic-composition`](skills/teaching/organic-composition/SKILL.md) | Plan, draft and revise technical lessons so the subject decides the form of the explanation, with no fixed template. |
 | [`teaching-and-slides`](skills/teaching/teaching-and-slides/SKILL.md) | Build educational content that teaches instead of decorating: slides, lesson pages, course notes, technical explainers, tutorials, README walkthroughs. |
 | [`workshop-teaching`](skills/teaching/workshop-teaching/SKILL.md) | How to plan and teach a live, hands-on workshop (security, AI, any technical field) using proven learning research: productive failure, contrasting cases,… |
 
@@ -167,11 +176,12 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`problem-first`](skills/business/problem-first/SKILL.md) | Judges a startup or product idea by the customer's problem, not by how unique its technology is. |
 | [`requirements-discovery`](skills/business/requirements-discovery/SKILL.md) | Find the needs a request or plan left out before building or planning something. |
 
-## Reasoning and ideation (22)
+## Reasoning and ideation (24)
 
 | Skill | What it does |
 | --- | --- |
 | [`adversarial-truth-debate`](skills/thinking/adversarial-truth-debate/SKILL.md) | Runs a disciplined adversarial debate to reach the truth and one final solution. |
+| [`beyond-the-hint`](skills/thinking/beyond-the-hint/SKILL.md) | Treat each piece of feedback as one sample of a bad decision: find the decision, sweep the whole work for every other case, and fix the cause. |
 | [`climb-and-branch`](skills/thinking/climb-and-branch/SKILL.md) | Before answering, climb from the literal request to the goal it serves and the class it belongs to, pick the highest class that still gives concrete actions… |
 | [`distill-frameworks`](skills/thinking/distill-frameworks/SKILL.md) | Distills a large collection of papers, case studies, incident reports or research notes into a small framework of rules. |
 | [`epistemic-persistence-protocol`](skills/thinking/epistemic-persistence-protocol/SKILL.md) | Epistemic Persistence Protocol (EPP) — gives Claude calibrated backbone when holding positions under user pushback. |
@@ -183,6 +193,7 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`idea-generation`](skills/thinking/idea-generation/SKILL.md) | Generate novel research ideas with iterative refinement and novelty checking against literature. |
 | [`kill-argument`](skills/thinking/kill-argument/SKILL.md) | Two-thread adversarial review: a fresh reviewer constructs the strongest 200-word rejection memo, then a second fresh reviewer defends the paper point-by-point… |
 | [`levers`](skills/thinking/levers/SKILL.md) | 100 structural ideas from computer science and recent research that remove whole classes of work (store the rule that makes the data, solve once and reuse, prove… |
+| [`novel-idea-hunt`](skills/thinking/novel-idea-hunt/SKILL.md) | Find project ideas that are non-obvious, widely useful and not already built, with a prior-art check in several languages before any is shown. |
 | [`polymath`](skills/thinking/polymath/SKILL.md) | Find connections between a problem and distant fields that solved the same shaped problem, the way a person trained in many sciences would. |
 | [`proactive-defaults`](skills/thinking/proactive-defaults/SKILL.md) | The default way to work on any substantive task for this user (writing, research, planning, building, reviewing, deciding). |
 | [`question-formulation`](skills/thinking/question-formulation/SKILL.md) | Before researching, writing or delegating, find the part of an idea worth asking about and word it so a reader understands it on the first pass. |

@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""compare A B: run SHA-256 on both, line up the 64 characters, and mark the ones that stayed the same."""
+import sys
+from hashlib import sha256
+
+a, b = (sha256(w.encode()).hexdigest() for w in sys.argv[1:3])
+same = [x == y for x, y in zip(a, b)]
+for i in (0, 32):
+    for word in (a, b):
+        print("".join(f"\033[48;5;202;38;5;231m{c}\033[0m" if s else c for c, s in zip(word[i:i + 32], same[i:i + 32])))
+    print()
+print(f"{same.count(False)} of 64 changed")

@@ -1,0 +1,148 @@
+{
+ "p-photo": [
+  195,
+  428
+ ],
+ "p-check": [
+  195,
+  748
+ ],
+ "p-way": [
+  195,
+  246
+ ],
+ "p-why": [
+  195,
+  800
+ ],
+ "p-words": [
+  348,
+  175
+ ],
+ "p-list": [
+  [
+   "Look",
+   "انظر"
+  ],
+  [
+   "Sweet taste",
+   "طعم حلو"
+  ],
+  [
+   "Very juicy",
+   "عصاري جداً"
+  ],
+  [
+   "Small pieces",
+   "قطع صغيرة"
+  ],
+  [
+   "Gift box",
+   "صندوق هدايا"
+  ]
+ ],
+ "p-pitch": [
+  195,
+  800
+ ],
+ "p-ask": [
+  195,
+  800
+ ],
+ "p-question": "I have a nut allergy. Is this safe for me?\n\nHear it",
+ "p-coach": "Fix: Do not promise it is safe until you have checked the ingredients.\n\nYou could say: I am not sure. Let me check the ingredients before you try it.\n\nHear it",
+ "p-live": [
+  103,
+  772
+ ],
+ "p-listen": [
+  103,
+  772
+ ],
+ "p-reply": [
+  99,
+  536
+ ],
+ "p-text": "How much is the pineapple? And can I taste it first?\n\nبكم الأناناس؟ وهل يمكنني تذوقه أولاً؟\n\nYou can say\n\nIt is AED 15. Yes, you can try a piece before you buy it!\n\nالسعر هو 15 درهماً إماراتياً. نعم، يمكنك تذوق قطعة قبل الشراء!\n\nPlay it for them",
+ "p-till": [
+  58,
+  437
+ ],
+ "d-photo": [
+  921,
+  346
+ ],
+ "d-check": [
+  698,
+  423
+ ],
+ "d-way": [
+  921,
+  502
+ ],
+ "d-why": [
+  699,
+  712
+ ],
+ "d-words": [
+  1205,
+  218
+ ],
+ "d-list": [
+  [
+   "Look",
+   "انظر"
+  ],
+  [
+   "Taste",
+   "تذوق"
+  ],
+  [
+   "Honey",
+   "عسل"
+  ],
+  [
+   "Jar",
+   "مرطبان"
+  ],
+  [
+   "Gift",
+   "هدية"
+  ]
+ ],
+ "d-pitch": [
+  690,
+  586
+ ],
+ "d-ask": [
+  1138,
+  353
+ ],
+ "d-question": "I have a nut allergy. Is this safe for me?\n\nHear it",
+ "d-coach": "Fix: Do not promise it is safe until you have checked the ingredients.\n\nYou could say: I am not sure. Let me check the ingredients before you try it.\n\nHear it",
+ "d-live": [
+  708,
+  486
+ ],
+ "d-listen": [
+  708,
+  486
+ ],
+ "d-reply": [
+  694,
+  452
+ ],
+ "d-text": "How much is the pineapple? And can I taste it first?\n\nبكم الأناناس؟ وهل يمكنني تذوقه أولاً؟\n\nYou can say\n\nThis is a honey jar for AED 60. Let me check that for you.\n\nهذا جرة عسل بسعر 60 درهم إماراتي. دعني أتحقق من ذلك من أجلك.\n\nPlay it for them",
+ "d-till": [
+  1094,
+  412
+ ],
+ "shoe-way": [
+  195,
+  340
+ ],
+ "honey-way": [
+  195,
+  434
+ ]
+}

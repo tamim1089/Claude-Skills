@@ -1,0 +1,23 @@
+# key, words. Sections are recorded as one take each, so the tone stays the same inside them
+SECTIONS = [
+ [("open", "These five lines of Python move this dragon. Let's write them together, starting from nothing."),
+  ("one", "Here is one line of Python. It says, draw a circle."),
+  ("across", "The three numbers tell it where, and how big. The first number is how far across the screen."),
+  ("down", "The second is how far down."),
+  ("size", "And the third is the size, measured from the middle to the edge.")],
+ [("want", "Now, let's say we want forty circles. We could write that line forty times, but a loop will do the repeating for us."),
+  ("range", "Range forty means, do this forty times. And the line pushed in underneath is the part that gets repeated."),
+  ("why", "It drew all forty. So why do you still see only one?"),
+  ("same", "Because we gave all forty the same place. They are sitting on top of each other.")],
+ [("count", "Each circle needs its own place, and the loop gives us a way to do that. The letter i is a counter. The first time around, i is zero. Then it's one. Then two. And it keeps going, up to thirty nine."),
+  ("x", "So let's make a name, x, and work it out from i. Start at three hundred and eighty, and move thirty to the right for every count."),
+  ("sums", "When i is zero, x is three hundred and eighty. When i is one, x is four hundred and ten. When i is two, it's four hundred and forty. And so on, until we have a whole row.")],
+ [("y", "Now the height. We'll call it y. Sine is a function that goes smoothly up and down."),
+  ("seventy", "Six hundred is the middle. Seventy is how far it goes above the middle, and below it. Every circle has a different i, so every circle lands on a different part of the wave."),
+  ("frozen", "But the wave is frozen. So we add t, a clock that keeps counting."),
+  ("alive", "As t grows, the wave moves along the body.")],
+ [("r", "A body is thin at the tail, and thick at the neck. We can get that from i as well. The first circle gets a size of eight, and each one after it is one bigger, so the last one is forty seven."),
+  ("last", "Now we change only the last line. The numbers stay exactly the same, but this time we give them to a function that paints a dragon."),
+  ("under", "And if you look underneath, our forty circles are still there, carrying it."),
+  ("try", "So when you change one number, the whole dragon follows.")],
+]
