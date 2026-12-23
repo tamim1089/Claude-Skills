@@ -22,6 +22,8 @@ Good: we saw everything we didn't know, each question had an owner, and nobody c
 | Ticks stayed when the words were changed | a changed answer loses its tick by itself |
 | Ticks were set by hand | no command sets a tick; it follows from another checker's RIGHT |
 | Old verdicts beat newer ones, because files were sorted by name | one record in the order things happened; each checker's last word counts |
+| A checker could wave rows through | a sheet can hold one planted error; calling it RIGHT voids the sheet |
+| "By the owner's order" for an AI's own reading | the words must be found in something the owner wrote |
 | Five scripts and three data files | one script, `kit.py`, and one record, `events.jsonl` |
 
 A tick means "this answer was checked". It doesn't mean that the product works. Say so when you quote the count.

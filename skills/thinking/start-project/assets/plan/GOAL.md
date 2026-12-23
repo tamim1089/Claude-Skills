@@ -15,6 +15,8 @@ One line for each part of the goal. The mark is written before any result exists
 | Part | What is measured, and on what | Pass mark | Whose mark (owner's words, or my proposal) |
 |---|---|---|---|
 
+Lock this page when the marks stand: `python3 plan/kit.py freeze <name> plan/GOAL.md <tests and scoring>`. After that, lines may be added and none changed without the owner's words.
+
 ## Final exam
 Test cases that nobody opens, tunes on or looks at until the method is frozen. Say where they are and who may open them.
 

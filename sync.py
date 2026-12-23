@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Brings new and changed skills from ~/.claude/skills into this repository, updates the README tables, and pushes.
+"""Keeps ~/.claude/skills and this repository the same, in both directions, updates the README tables, and pushes.
 
-  python3 sync.py                                      shows what is new or changed, touches nothing
-  python3 sync.py --push [name=category ...]           copies, checks, commits and pushes; a new skill needs its category once
+  python3 sync.py                                      fetches from GitHub, shows what is new or changed, copies nothing
+  python3 sync.py --push [name=category ...]           copies both ways, checks, commits and pushes; a new skill needs its category once
   python3 sync.py --push --skip name,name              leaves these out
 
 It stops before the commit if a file holds something that looks like a key, a password, an e-mail address or a phone number.
-Skills and files that exist only here are listed and never deleted.
+What was edited on GitHub since the last sync goes to the laptop. A file edited on both sides stops the sync, so no work is lost. Nothing is ever deleted.
 `.sync-keep` names what stays out or keeps its public wording: skill or skill/file, then the reason."""
 import filecmp, re, shutil, subprocess, sys
 from pathlib import Path
@@ -28,18 +28,30 @@ def ignored(paths):
     r = subprocess.run(["git", "-C", str(HERE), "check-ignore", "--stdin"], input="\n".join(map(str, paths)), capture_output=True, text=True)
     return set(r.stdout.splitlines())
 
+def side(rel, mine):
+    """who has the newer version of a file: 'laptop', 'github', or 'both' when it was edited on both sides since the last sync"""
+    at = lambda ref: git("rev-parse", "-q", "--verify", f"{ref}:{rel}").stdout.strip()
+    me, last = git("hash-object", str(mine)).stdout.strip(), at("refs/sync/last")
+    if not git("rev-parse", "-q", "--verify", "refs/sync/last").stdout:          # first sync on this computer: an old version of the file means GitHub is newer
+        return "github" if me in git("log", "--follow", "--raw", "--no-abbrev", "--format=", "--", rel).stdout else "laptop"
+    return "github" if me == last else "laptop" if at("HEAD") == last else "both"
+
 def compare():
     keep = {l.split()[0] for l in (HERE / '.sync-keep').read_text().splitlines() if l.strip()} if (HERE / '.sync-keep').exists() else set()
     there = {p.parent.name: p.parent for p in HERE.glob("skills/*/*/SKILL.md")}
     here = {p.parent.name: p.parent for p in FROM.glob("*/SKILL.md")}
-    new, changed = {}, {}
+    new, changed, get, both = {}, {}, [], []
     for n, d in sorted(here.items()):
         if n in keep: continue
         to = there.get(n, HERE / "skills/_" / n); F = files(d); out = ignored([to / f for f in F])
         F = [f for f in sorted(F) if str(to / f) not in out and f'{n}/{f}' not in keep and not ((to / f).is_file() and filecmp.cmp(d / f, to / f, shallow=False))]
-        if n not in there: new[n] = F
-        elif F: changed[n] = F
-    return new, changed, there, here
+        if n not in there: new[n] = F; continue
+        who = {f: side(str((to / f).relative_to(HERE)), d / f) if (to / f).is_file() else "laptop" for f in F}
+        get += [(to / f, d / f) for f in F if who[f] == "github"] + [(to / f, d / f) for f in sorted(files(to)) if not (d / f).exists()]
+        both += [f"{n}/{f}" for f in F if who[f] == "both"]
+        if F := [f for f in F if who[f] == "laptop"]: changed[n] = F
+    get += [(d / f, FROM / n / f) for n, d in sorted(there.items()) if n not in here and n not in keep for f in sorted(files(d))]
+    return new, changed, get, both, there
 
 def summary(skill):
     """first sentence of the description, 160 characters at most, the way the README shows it"""
@@ -79,17 +91,20 @@ def private(paths):
 
 def main(a):
     push = "--push" in a; skip = set(a[a.index("--skip") + 1].split(",")) if "--skip" in a else set(); cats = dict(x.split("=", 1) for x in a if "=" in x)
-    if push:
-        if git("status", "--porcelain", "skills").stdout: sys.exit("skills/ holds changes that were never committed. Look at them first: git status")
-        r = git("pull", "--ff-only", "-q")
-        if r.returncode: sys.exit("could not fetch the newest version: " + r.stderr.strip()[-300:])
-    new, changed, there, here = compare(); new = {n: F for n, F in new.items() if n not in skip}; changed = {n: F for n, F in changed.items() if n not in skip}
+    if git("status", "--porcelain", "skills").stdout: sys.exit("skills/ holds changes that were never committed. Look at them first: git status")
+    r = git("pull", "--ff-only", "-q")
+    if r.returncode: sys.exit("could not fetch the newest version: " + r.stderr.strip()[-300:])
+    new, changed, get, both, there = compare(); new = {n: F for n, F in new.items() if n not in skip}; changed = {n: F for n, F in changed.items() if n not in skip}
     for n, F in new.items(): print(f"new      {n}, {len(F)} files{', category ' + cats[n] if n in cats else ', needs a category'}")
     for n, F in changed.items(): print(f"changed  {n}: {', '.join(map(str, F[:4]))}{' and more' if len(F) > 4 else ''}")
-    if only := sorted(set(there) - set(here)): print("only in the repository, left alone:", ", ".join(only[:8]) + (f" and {len(only) - 8} more" if len(only) > 8 else ""))
-    if not new and not changed: print("everything is in the repository"); return
+    for n in sorted({b.relative_to(FROM).parts[0] for a, b in get}): print(f"from GitHub  {n}: {', '.join(str(b.relative_to(FROM / n)) for a, b in get if b.is_relative_to(FROM / n))[:200]}")
+    if both: sys.exit("STOPPED, edited on both sides since the last sync. Merge these by hand first: " + ", ".join(both))
+    if not new and not changed and not get: print("laptop and GitHub are the same"); return
     if not push: return
     if miss := [n for n in new if n not in cats]: sys.exit(f"say where these belong, for example {miss[0]}=thinking. Categories: {', '.join(sorted(p.name for p in (HERE / 'skills').iterdir()))}")
+    for a, b in get: b.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(a, b)
+    if get: print(f"{len(get)} files copied to the laptop")
+    if not new and not changed: git("update-ref", "refs/sync/last", "HEAD"); return
     where = {n: cats[n] for n in new} | {n: there[n].parent.name for n in changed}; put = []
     for n, cat in where.items():
         for f in {**new, **changed}[n]:
@@ -101,6 +116,7 @@ def main(a):
     if r.returncode: sys.exit(r.stdout + r.stderr)
     r = git("push", "-q"); print(r.stderr.strip()[-300:])
     local, remote = git("rev-parse", "HEAD").stdout[:7], git("ls-remote", "origin", "HEAD").stdout[:7]
+    if local == remote: git("update-ref", "refs/sync/last", "HEAD")
     print(f"pushed {local}: {text}" if local == remote else f"NOT pushed: here {local}, on GitHub {remote}")
 
 if __name__ == "__main__":

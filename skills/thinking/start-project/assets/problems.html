@@ -23,13 +23,18 @@ input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:11px
 .msg b{font-weight:600}
 button{font:inherit;font-weight:500;padding:11px 22px;border:0;border-radius:6px;background:#9a3d12;color:#fff;cursor:pointer;margin:10px 0 22px}
 :focus-visible{outline:3px solid #1d1b18;outline-offset:2px}
+#guard ul{margin:0 0 6px;padding-left:1.1em}
+#guard li{margin:.3em 0;overflow-wrap:anywhere}
+#guard ul+h2{margin-top:20px}
+#guard .wrong{color:#9a3d12}
 [hidden]{display:none!important}
 @media(max-width:560px){.tools{grid-template-columns:1fr}ol li{grid-template-columns:4.8em 1fr}}
 </style>
 <main>
 <nav><a href="#problems">Problems</a><a href="#chat">Chat</a></nav>
 <div id="problems">
-<h1></h1><p id="sum">Loading the list.</p>
+<h1></h1><p id="sum">Loading the list.</p><p id="tests"></p>
+<section id="guard" aria-live="polite" hidden></section>
 <div class="tools"><label>Search<input id="q" type="search"></label><label>Show<select id="view"></select></label></div>
 <p id="found" role="status"></p><div id="list"></div>
 </div>
@@ -63,8 +68,13 @@ function draw(){
   $('#found').textContent=cut?c+(c===1?' item':' items')+' found':''}
 function head(){const I=all(),n=k=>I.filter(i=>i.view===k).length,q=n('owner'),w=n('unchecked')+n('disputed');document.title=D.title;$('#problems h1').textContent=D.title;
   const K=I.filter(i=>i.decides);$('#sum').textContent=(K.length?K.filter(i=>i.view==='ticked').length+' of the '+K.length+' items that decide the project '+(K.length===1?'is':'are')+' ticked. ':'')+n('ticked')+' of all '+I.length+' ticked.'+(w?' '+w+(w===1?' answer is':' answers are')+' not confirmed yet.':'')+(q?' '+q+(q===1?' question is':' questions are')+' waiting for you.':'')}
+function guard(){const g=k=>D.guard.filter(x=>x[0]===k).map(x=>x[1]),ul=L=>{const u=el('ul');u.append(...L.map(s=>el('li','',s)));return u},was=$('#guard details')?.open,b=$('#guard'),w=g('wrong'),o=g('open'),n=g('note');b.replaceChildren();b.hidden=!D.guard.length;
+  if(w.length)b.append(el('h2','wrong','Something is wrong'),ul(w));
+  if(o.length)b.append(el('h2','','Still open'),ul(o));
+  if(n.length){const d=el('details');d.open=!!was;d.append(el('summary','','Good to know ('+n.length+')'),ul(n));b.append(d)}
+  const T=D.tests,p=[['passed','passed'],['failed','failed'],['unclear','unclear'],['open','without a result yet']].filter(([k])=>T[k]).map(([k,s])=>T[k]+' '+s);$('#tests').textContent=p.length?'Tests: '+p.join(', ')+'.':''}
 function talk(){$('#msgs').replaceChildren(...(D.chat.length?[...D.chat].reverse().map(m=>{const d=el('div','msg');d.append(el('b','',(m.by==='owner'?'You':m.by)+', '+m.t.slice(5,16)),'\n'+m.text);return d}):[el('p','','Nobody has written yet.')]))}
-async function load(){try{const r=await fetch('/data.json?'+V,{cache:'no-store'});if(r.status===204)return;if(!r.ok)throw 0;D=await r.json();V=D.version;head();menu();draw();talk()}catch(e){V='';$('#sum').textContent='The list did not load. Start it again with: python3 plan/kit.py serve'}}
+async function load(){try{const r=await fetch('/data.json?'+V,{cache:'no-store'});if(r.status===204)return;if(!r.ok)throw 0;D=await r.json();V=D.version;head();guard();menu();draw();talk()}catch(e){V='';$('#sum').textContent='The list did not load. Start it again with: python3 plan/kit.py serve'}}
 function tab(){const c=location.hash==='#chat';$('#chat').hidden=!c;$('#problems').hidden=c;document.querySelectorAll('nav a').forEach(a=>a.hash===(c?'#chat':'#problems')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 $('#q').oninput=$('#view').onchange=draw;onhashchange=tab;tab();
 $('#f').onsubmit=async e=>{e.preventDefault();const t=$('#text').value.trim();if(!t)return;try{const r=await fetch('/say',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});if(!r.ok)throw 0;$('#text').value='';$('#err').textContent='';load()}catch(x){$('#err').textContent='Your message was not sent. It is still in the box. Check that the page is running, then press Send again.'}};

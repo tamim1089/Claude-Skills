@@ -19,9 +19,22 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 
 ## Start here: `start-project`
 
-[`start-project`](skills/thinking/start-project/SKILL.md) makes Claude plan a project in depth before it builds anything. It settles the goal, what could end the project, what the thing is, and the first test in the real world. Then it breaks everything into a numbered list of problems on a local web page. An answer is ticked only after a second checker agrees, and it loses the tick when its words change. The page also holds a chat for you and every AI on the project.
+[`start-project`](skills/thinking/start-project/SKILL.md) makes Claude plan a project in depth before it builds anything. It settles the goal, what could end the project, what the thing is, and the first test in the real world. Then it breaks everything into a numbered list of problems on a local web page. An answer is ticked only after a second checker agrees, and it loses the tick when its words or its source change. The page also holds a chat for you and every AI on the project.
 
-![The problems page of a made-up demo project](docs/start-project.png)
+**It has a guard.** An AI can fool itself, or you, and from outside careless and dishonest look the same. So the guard doesn't ask why. It shows what happened, at the top of your page:
+
+| What an AI may do | What the guard does |
+| --- | --- |
+| Change the goal, the pass mark or the scoring after a bad result | They are locked. A change shows as wrong until your own words allow it |
+| Write the pass line after seeing the result, or keep a failed test quiet | Every test is written down before it runs, and stays in sight until its result is told |
+| Try the same failed idea a third time | Refused until the question is changed |
+| Say "the owner told me so" | The quote is searched in what you really wrote |
+| Wave every answer through as a checker | A sheet can hold one planted error. Miss it, and all earlier approvals are gone |
+| Skip a step without a word, or tidy up the record | Open promises stay on the page, and the record may only grow |
+
+It can't read an AI's mind, and [`guard.md`](skills/thinking/start-project/references/guard.md) says what it can't see.
+
+![The problems page of a made-up demo project, with the guard's findings at the top](docs/start-project.png)
 
 ```sh
 cp -r skills/thinking/start-project ~/.claude/skills/
@@ -31,7 +44,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 
 ## Keep this repository up to date
 
-`python3 sync.py` lists the skills in `~/.claude/skills` that are new or changed. `python3 sync.py --push name=category` copies them, looks for keys, passwords, e-mail addresses and phone numbers, updates the tables below, commits and pushes.
+`python3 sync.py` shows what differs between `~/.claude/skills` and this repository. `python3 sync.py --push name=category` brings edits made on GitHub to the laptop and new work from the laptop to GitHub, looks for keys, passwords, e-mail addresses and phone numbers, updates the tables below, commits and pushes. A file edited on both sides stops it, so no work is lost.
 
 ## Research and academic writing (48)
 
@@ -222,7 +235,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`recursive-abstraction`](skills/thinking/recursive-abstraction/SKILL.md) | Switch levels of representation, use disciplined self-application and diagonal constructions, and map conclusions back to concrete problems. |
 | [`scope-ceiling-first`](skills/thinking/scope-ceiling-first/SKILL.md) | Run BEFORE any ambitious, research, "make it the best", "top 1%", or multi-step build task, and before spawning agents or writing code. |
 | [`self-review`](skills/thinking/self-review/SKILL.md) | Automatically review an academic paper using the NeurIPS review form with three reviewer personas, ensemble scoring, and reflection refinement. |
-| [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest. |
+| [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest with a guard that catches an AI fooling itself or the owner (moved pass… |
 | [`step-back`](skills/thinking/step-back/SKILL.md) | Stop the task at set moments and reread the whole record (the user's messages, plan files, git log and status, memory, earlier reviews), compare what was… |
 | [`systems-thinking`](skills/thinking/systems-thinking/SKILL.md) | Apply systems thinking and system dynamics (the MIT / Jay Forrester tradition, as taught by John Sterman's group) to reason about complex, dynamic problems —… |
 | [`table-generation`](skills/thinking/table-generation/SKILL.md) | Generate publication-quality LaTeX tables from experimental results. |

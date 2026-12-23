@@ -79,4 +79,4 @@ START NOW with step 1.
 Keep job A first. A sum made before seeing ours can't copy our mistake.
 
 ## Rules that must hold: make them a script
-A rule in a text is forgotten after some hours. A rule that was broken twice becomes a check: a script that refuses the bad row, a hook that blocks the reply, a lock around a shared machine. Ask the owner before installing a hook.
+A rule in a text is forgotten after some hours. A rule that was broken twice becomes a check: a script that refuses the bad row, a hook that blocks the reply, a lock around a shared machine. Ask the owner before installing a hook. `kit.py` already holds the checks that every project needs: see `guard.md`.

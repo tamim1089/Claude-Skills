@@ -15,6 +15,7 @@ Made {{DATE}}. Anyone who picks this project up, a person or an AI, reads this p
 5. `PLAN.md`: the order of work
 6. The list: `python3 {{PLAN}}/kit.py serve` opens it as a page, `python3 {{PLAN}}/kit.py count` prints where it stands
 7. The last 30 lines of `LOG.md`
+8. `python3 {{PLAN}}/kit.py guard`: what is wrong or still open
 
 ## Running right now
 Every program, rented machine, alarm and helper that is alive, with how to stop it. Empty means nothing runs.
