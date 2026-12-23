@@ -97,8 +97,7 @@ diagramming mechanics (polarity rules, loop types, stock/flow tests) are in
 5. **Separate stocks from flows.** A **stock** is anything with *memory* — it accumulates and
    can't change instantaneously (people employed, units in inventory, gas in the atmosphere). A
    **flow** is the rate that fills or drains it. Use the bathtub test: you can only change what's
-   in the tub by changing an inflow or an outflow. (Careful: "interest rate" sounds like a flow
-   but is a *price* → a stock.)
+   in the tub by changing an inflow or an outflow. (An interest rate is a rate or parameter, not a stock; accumulated interest or a balance may be a stock.)
 6. **Put delays where they belong.** Nothing happens instantaneously. Delays between a decision
    and its feedback are a primary source of oscillation, overshoot, and people "learning the
    wrong lesson." Limited information + time delays is why smart, rational actors still produce
@@ -113,6 +112,31 @@ diagramming mechanics (polarity rules, loop types, stock/flow tests) are in
 
 Throughout, **elicit mental models**: assume the actor is rational, and reconstruct *why* their
 choices make sense given their information and their structure, before judging the outcome.
+
+## Meadows-inspired intervention ladder and system traps
+
+Map an observed problem to candidate interventions. The ordering below is a heuristic from relatively shallow to potentially deeper influence, not a guarantee that the deepest intervention is feasible or appropriate.
+
+| Intervention | Diagnostic question |
+| --- | --- |
+| Parameters | Which threshold, capacity, or rate is wrong? |
+| Buffers | Is the stock too small to absorb variability? |
+| Stock-and-flow structure | Do physical pathways or capacities create constraints? |
+| Delays | Does feedback arrive too late for stable decisions? |
+| Balancing loops | Is corrective capacity sufficient for disturbances? |
+| Reinforcing loops | What amplifies success or failure? |
+| Information flows | Who needs information that is missing? |
+| Rules | What permissions, incentives, or constraints shape behavior? |
+| Self-organization | Can actors alter the structure safely? |
+| Goals | What does the system actually optimize? |
+| Paradigms | Which assumptions define the system's goals and rules? |
+| Transcending paradigms | Can alternative frames be evaluated rather than treated as absolute? |
+
+Diagnose recurring traps: policy resistance (opposing loops), tragedy of the commons (individual incentives deplete shared stock), drift to low performance (eroding standards), escalation (reinforcing competition), success to the successful (resource concentration), shifting the burden (symptom treatment weakens root capacity), rule beating (gaming metrics), and seeking the wrong goal (proxy displaces purpose).
+
+**Procedure:** identify the problematic behavior over time; draw bounded causal hypotheses, including stakeholders and delays; locate the loop and its trap; propose one shallow and one structural intervention. Predict intended and unintended responses, estimate cost, risk and time to feedback, and compare to a baseline. Pilot the reversible option where feasible. Monitor outcome and side effects, not merely activity. Causal arrows are hypotheses until supported; signs can depend on operating conditions. Don't assume every actor shares a goal or behaves honestly. Never infer that a deeper intervention must be better.
+
+Source: Donella Meadows, [Thinking in Systems](https://www.chelseagreen.com/product/thinking-in-systems/) and [Leverage Points](https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/). For structural validity use [model-stress-testing](../model-stress-testing/SKILL.md); for mechanisms use levers 110–113 and 120.
 
 ## What this skill is *not* for
 
