@@ -22,7 +22,7 @@ import uuid
 
 import split_view
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 HERE = Path(__file__).resolve().parent
 DEFAULT_SKILLS = HERE.parent.parent / "skills"
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "reasoning-compiler"
@@ -719,6 +719,8 @@ def main(argv=None):
     sub.add_parser("list")
     split = sub.add_parser("split", help="Open interactive Codex and live Claude view in tmux")
     split.add_argument("--project", type=Path, default=Path.cwd())
+    split.add_argument("--claude-continue", action="store_true",
+                       help="Right pane: real claude -c; supervised stream in a separate tmux window")
     split.add_argument("direct", nargs=argparse.REMAINDER, help="Optional -- run GOAL --check COMMAND")
     watch = sub.add_parser("watch", help=argparse.SUPPRESS)
     watch.add_argument("--session", required=True)
@@ -745,7 +747,8 @@ def main(argv=None):
         elif args.command == "split":
             project = repo_root(args.project.expanduser().resolve())
             direct = args.direct[1:] if args.direct[:1] == ["--"] else args.direct
-            split_view.launch(args.state, project, HERE / "compiler.py", direct)
+            split_view.launch(args.state, project, HERE / "compiler.py", direct,
+                              claude_continue=args.claude_continue)
         elif args.command == "watch":
             if not re.fullmatch(r"rc-[a-f0-9]{10}", args.session):
                 raise Failure("Invalid split session ID.")

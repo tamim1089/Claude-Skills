@@ -18,7 +18,7 @@ reasoning-compiler doctor
 
 If the clone is elsewhere, use that path in the install command. The installer creates one symlink into the checkout; it refuses to overwrite an unrelated command. Add the PATH export to ~/.bashrc if needed. To uninstall, remove the symlink (the checkout and run evidence are unaffected).
 
-## Live split screen (v1.1)
+## Live split screen (v1.2)
 
 Install tmux once on Ubuntu:
 
@@ -38,6 +38,18 @@ reasoning-compiler split
 **Left:** the real interactive Codex CLI, started with supervisor instructions. Talk to Codex normally; it will discuss the goal, select checks, compile a contract and request your approval before running it. If the nested compiler requires access outside Codex's sandbox, use normal approval only when you trust the action. The launcher never disables provider permissions.
 
 **Right:** a live, read-only view of the Claude Code processes launched by the compiler. It shows public streamed assistant text, tool names/available file paths, task assignments, phase transitions and check exit codes. It is not a separate interactive Claude conversation or an internal reasoning trace; all prompts and edits remain controlled through the approved compiler contract. Output depends on the provider emitting stream events. Actual logs, including the complete JSONL Claude transcript and terminal result, are retained.
+
+### Interactive Claude continuation and scrolling
+
+Want to open the most recent Claude Code conversation in the original project rather than the read-only worker view?
+
+```bash
+reasoning-compiler split --project ~/Bogie --claude-continue
+```
+
+Use the actual case-sensitive path of your checkout (e.g., `~/bogie` if it is lowercase). Left: interactive Codex with native terminal scrollback (`--no-alt-screen`). Right: the real `claude -c` command, started in the specified project's Git root. It continues whichever Claude conversation is available for that directory under your configured account. If there is no matching prior conversation, Claude itself reports that. This interactive session is **independent** of the compiler's noninteractive supervised Claude worker; do not have both manually change the original project while compiling a plan. The supervised worker's real output remains available in the separate `worker-stream` tmux window (Ctrl+b then w, select worker-stream; use Ctrl+b then w again to return).
+
+Mouse support is enabled only for this tmux session: scroll over either pane independently, click to focus, and drag the divider to resize. To enter terminal scrollback explicitly, focus the pane and press Ctrl+b then [; use Page Up/Down or arrows, then q or Escape to leave copy mode (depending on tmux key mode). Codex runs in inline mode for scrollback. Claude may handle scrolling itself while it has focus; tmux copy mode is available for terminal history. Existing global tmux settings are not changed.
 
 You can skip the conversation and start the compiler directly in the left pane:
 

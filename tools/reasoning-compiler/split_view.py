@@ -295,7 +295,7 @@ def watch(state, session, once=False):
         time.sleep(0.25)
 
 
-def split_commands(python, compiler, state, project, session, codex, direct):
+def split_commands(python, compiler, state, project, session, codex, direct, claude_continue=False):
     base = [str(python), str(compiler), "--state", str(state)]
     watcher = base + ["watch", "--session", session]
     if direct:
@@ -316,26 +316,37 @@ def split_commands(python, compiler, state, project, session, codex, direct):
             "Show the generated contract and ask me to approve it. Only after my explicit approval "
             "execute the stored plan with this command prefix followed by its run ID:\n"
             + apply + "\n"
-            "The right tmux pane is a live read-only Claude Code worker view for that session. "
-            "Use the reasoning compiler rather than launching Claude ad hoc. Do not bypass "
+            + ("The right tmux pane is my separate interactive Claude Code continuation in the original project; "
+               "it is not the supervised worker. The 'worker-stream' tmux window displays actual supervised Claude output. "
+               "Do not type into or hijack the interactive Claude session; avoid concurrent edits in the original checkout. "
+               if claude_continue else
+               "The right tmux pane is a live read-only Claude Code worker view for that session. ")
+            + "Use the reasoning compiler rather than launching Claude ad hoc. Do not bypass "
             "permissions, silently commit/stash dirty work or weaken checks. Ask for normal tool "
             "approval if sandboxing blocks the harness. After a run, summarize real check/review "
             "results and the isolated worktree; never integrate automatically. Continue chatting "
             "with me between runs."
         )
-        left = [str(codex), prompt]
+        left = [str(codex), "--no-alt-screen", prompt]
     return left, watcher
 
 
-def launch(state, project, compiler, direct, codex=None, tmux=None, session=None):
+def launch(state, project, compiler, direct, codex=None, tmux=None, session=None,
+           claude_continue=False, claude=None):
     tmux = tmux or shutil.which("tmux")
     if not tmux:
         raise ViewError("tmux is required for split mode. Install it: sudo apt install tmux")
     codex = codex or shutil.which(os.environ.get("RC_CODEX", "codex"))
     if not direct and not codex:
         raise ViewError("Codex CLI is not installed.")
+    if claude_continue:
+        claude = claude or shutil.which(os.environ.get("RC_CLAUDE", "claude"))
+        if not claude:
+            raise ViewError("Claude Code CLI is not installed.")
     session = session or "rc-" + uuid.uuid4().hex[:10]
-    left, right = split_commands(sys.executable, compiler, state, project, session, codex, direct)
+    left, watcher = split_commands(sys.executable, compiler, state, project, session, codex, direct,
+                                   claude_continue=claude_continue)
+    right = [str(claude), "-c"] if claude_continue else watcher
 
     def cmd(*args, capture=True):
         p = sp.run([tmux, *args], text=True, capture_output=capture)
@@ -354,9 +365,11 @@ def launch(state, project, compiler, direct, codex=None, tmux=None, session=None
         if len(fields) != 2 or not re.fullmatch(r"@\d+", fields[0]) or not re.fullmatch(r"%\d+", fields[1]):
             raise ViewError("tmux did not return the expected window/pane IDs.")
         window, pane = fields
+        cmd("set-option", "-t", session, "mouse", "on")
+        cmd("set-option", "-t", session, "history-limit", "50000")
         cmd("set-window-option", "-t", window, "remain-on-exit", "on")
-        # The actual worker's CLI is started later by the compiler. The right
-        # monitor merely mirrors its structured output and never sends input.
+        # Right is normally the worker stream. Interactive continuation is
+        # a separate, user-controlled session in the original project.
         other = cmd("split-window", "-h", "-P", "-F", "#{pane_id}", "-t", pane,
                     "-c", str(project), shlex.join(right))
         if not re.fullmatch(r"%\d+", other):
@@ -365,7 +378,18 @@ def launch(state, project, compiler, direct, codex=None, tmux=None, session=None
         cmd("set-window-option", "-t", window, "pane-border-format", " #{pane_title} ")
         cmd("respawn-pane", "-k", "-t", pane, "-c", str(project), shlex.join(left))
         cmd("select-pane", "-t", pane, "-T", "CODEX | Supervisor")
-        cmd("select-pane", "-t", other, "-T", "CLAUDE | Worker")
+        cmd("select-pane", "-t", other, "-T", "CLAUDE | Interactive -c" if claude_continue else "CLAUDE | Worker")
+        if claude_continue:
+            stream = cmd("new-window", "-d", "-P", "-F", "#{window_id} #{pane_id}",
+                         "-t", session + ":", "-n", "worker-stream", "-c", str(project),
+                         shlex.join(watcher))
+            fields = stream.split()
+            if len(fields) != 2 or not re.fullmatch(r"@\d+", fields[0]) or not re.fullmatch(r"%\d+", fields[1]):
+                raise ViewError("tmux did not return the worker-stream window/pane IDs.")
+            cmd("set-window-option", "-t", fields[0], "remain-on-exit", "on")
+            cmd("set-window-option", "-t", fields[0], "pane-border-status", "top")
+            cmd("select-pane", "-t", fields[1], "-T", "CLAUDE | Supervised worker stream")
+            cmd("select-window", "-t", window)
         cmd("select-pane", "-t", pane)
     except BaseException:
         if started:
@@ -374,6 +398,8 @@ def launch(state, project, compiler, direct, codex=None, tmux=None, session=None
             print(f"Split startup incomplete; inspect tmux session {session}.", file=sys.stderr)
         raise
     print(f"Split session: {session} | Reattach: tmux attach -t {session}", flush=True)
+    if claude_continue:
+        print("Right: interactive Claude continuation. Ctrl+b then w → worker-stream for supervised output.", flush=True)
     if os.environ.get("TMUX"):
         cmd("switch-client", "-t", session, capture=False)
     else:

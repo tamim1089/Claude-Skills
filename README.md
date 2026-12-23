@@ -33,7 +33,7 @@ Run inside a clean Git project with both CLIs authenticated (replace the example
 reasoning-compiler run "Make the parser correct and memory-efficient" --check 'python3 -m pytest -q'
 ```
 
-For a live side-by-side console, install tmux (`sudo apt install tmux`), enter your project, and run `reasoning-compiler split`. Codex is interactive on the left; the supervised Claude Code stream is displayed on the right.
+For a live side-by-side console, install tmux (`sudo apt install tmux`), enter your project, and run `reasoning-compiler split`. Codex is interactive on the left; the supervised Claude Code stream is displayed on the right. Mouse scrolling is enabled in both panes. To resume your separate interactive Claude Code conversation on the right, use `reasoning-compiler split --claude-continue` (the supervised stream remains in its own tmux window).
 
 See the [workflow and safety boundary](tools/reasoning-compiler/README.md) and [evaluation protocol](tools/reasoning-compiler/EVAL.md).
 

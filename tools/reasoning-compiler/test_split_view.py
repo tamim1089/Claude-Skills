@@ -110,8 +110,9 @@ class ViewTests(unittest.TestCase):
         interactive, _ = v.split_commands("python3", "/p/compiler.py", "/state", "/project",
                                           "rc-0123456789", "/usr/bin/codex", [])
         self.assertEqual(interactive[0], "/usr/bin/codex")
-        self.assertIn("explicit approval", interactive[1])
-        self.assertIn("--session rc-0123456789 --live", interactive[1])
+        self.assertEqual(interactive[1], "--no-alt-screen")
+        self.assertIn("explicit approval", interactive[2])
+        self.assertIn("--session rc-0123456789 --live", interactive[2])
 
     def test_tmux_launch_parameters(self):
         calls = []
@@ -128,6 +129,29 @@ class ViewTests(unittest.TestCase):
         self.assertEqual(commands[-1], "attach-session")
         self.assertTrue(any("pane-border-status" in x and "@7" in x for x in calls))
         self.assertTrue(any("CLAUDE | Worker" in x for x in calls))
+        self.assertTrue(any(x[1:] == ["set-option", "-t", "rc-0123456789", "mouse", "on"] for x in calls))
+
+    def test_interactive_claude_continuation(self):
+        calls = []
+        def fake_run(argv, **kwargs):
+            calls.append(argv)
+            result = {"new-session":"@7 %15\n","split-window":"%16\n",
+                      "new-window":"@8 %17\n"}.get(argv[1], "")
+            return subprocess.CompletedProcess(argv, 0, stdout=result, stderr="")
+        with patch.object(v.sp, "run", side_effect=fake_run), patch.dict(os.environ, {"TMUX":""}):
+            v.launch("/state", "/home/hex/Bogie", "/p/compiler.py", [], codex="/bin/codex",
+                     tmux="/bin/tmux", session="rc-0123456789",
+                     claude_continue=True, claude="/bin/claude")
+        right = next(x for x in calls if x[1] == "split-window")
+        self.assertEqual(shlex.split(right[-1]), ["/bin/claude", "-c"])
+        self.assertIn("/home/hex/Bogie", right)
+        stream = next(x for x in calls if x[1] == "new-window")
+        self.assertIn("worker-stream", stream)
+        self.assertIn("watch", shlex.split(stream[-1]))
+        left = next(x for x in calls if x[1] == "respawn-pane")
+        self.assertIn("--no-alt-screen", shlex.split(left[-1]))
+        self.assertIn("not the supervised worker", shlex.split(left[-1])[-1])
+        self.assertTrue(any(x[1] == "select-window" and "@7" in x for x in calls))
 
 
 if __name__ == "__main__":
