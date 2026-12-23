@@ -1,6 +1,6 @@
 ---
 name: levers
-description: 100 structural ideas from computer science and recent research that remove whole classes of work (store the rule that makes the data, solve once and reuse, prove on ranges, let a model propose and a checker decide). Use when a task asks for 10x to 1000x speed, smaller size, more scale or a new method, when a design is stuck, or when brainstorming research directions in any project. Each lever has a rule of 8 words or fewer, an example and a source.
+description: 120 structural ideas from computer science, systems science, mathematics, and scientific reasoning that remove whole classes of work (store the rule that makes the data, solve once and reuse, prove on ranges, let a model propose and a checker decide). Use when a task asks for 10x to 1000x speed, smaller size, more scale or a new method, when a design is stuck, or when brainstorming research directions in any project. Each lever has a rule of 8 words or fewer, an example and a source.
 ---
 
 # Levers
@@ -36,6 +36,12 @@ Answer every probe yes or no. Each yes adds its levers to the candidate pool.
 | Are there rare events or uncertain inputs? | 19, 99, 100 |
 | Do many writers share state? | 46, 47, 81 |
 | Is the code or the model the costly thing to change? | 26, 61, 97 |
+| Is the goal clear but the direct route blocked? | 101, 102, 103, 107 |
+| Are components strongly coupled internally but weakly linked externally? | 104, 105, 106 |
+| Could a different abstraction expose an invariant? | 107, 108, 109 |
+| Does the system repeat an unwanted behavior? | 110, 111, 112, 113, 120 |
+| Do competing explanations fit the same evidence? | 114, 117, 118, 119 |
+| Is the mathematical or physical model untested? | 115, 116, 117 |
 | Does a "known limit" block the way? | 49, 50, 52, 54, 55 |
 
 For the last probe, write down the assumption the limit rests on and check whether your problem shares it. Levers 49 to 55 each broke a limit by dropping one such assumption.
@@ -78,12 +84,15 @@ Fill the candidate pool from the five generators below. Use at least 3 of the 5 
 | Cooking | prepare everything before the rush | 22, 26 |
 | Games | opening books and self-play | 22, 69 |
 | Architecture | prefabricated modules joined at standard interfaces | 41, 97 |
-| Mathematics | change variables until the problem is easy | 14, 18 |
+| Mathematics | change variables; work backward; construct a counterexample | 14, 18, 101, 108, 116 |
 | Operating systems | indirection, paging, copy-on-write | 7, 40, 76 |
+| System dynamics | change the feedback, information, objective, or boundary | 110, 111, 112, 113, 120 |
+| Philosophy of science | discriminate explanations and investigate anomalies | 114, 117, 118, 119 |
+| Architecture of complexity | split weakly coupled groups; integrate viable stages | 104, 105, 106 |
 
-**Combination.** Join two levers; many results are pairs. Speculative decoding is 59 + 70: a small model proposes, the big model checks. FlashAttention is 75 + 11: keep tiles in fast memory and recompute on demand instead of storing. Bogie's plan for parts with holes is 13 + 96: superpose on the uniform grid, then patch the holes with a low-rank update.
+**Combination.** Join two levers; many results are pairs. Speculative decoding is 58 + 70: a small model proposes, the big model checks. FlashAttention is 75 + 11: keep tiles in fast memory and recompute on demand instead of storing. Bogie's plan for parts with holes is 13 + 96: superpose on the uniform grid, then patch the holes with a low-rank update.
 
-**Random draw.** Draw two lever numbers at random (`shuf -i 1-100 -n 2`) and write one sentence linking each to the problem. Keep a link only if it names a mechanism. Forced random prompts are an old creativity device (Oblique Strategies, Eno and Schmidt 1975).
+**Random draw.** Draw two lever numbers at random (`shuf -i 1-120 -n 2`) and write one sentence linking each to the problem. Keep a link only if it names a mechanism. Forced random prompts are an old creativity device (Oblique Strategies, Eno and Schmidt 1975).
 
 Before converging, write the strongest candidate from a different family than your first idea.
 
@@ -285,6 +294,35 @@ Linked sources were checked online on 2026-12-07. Unlinked sources are classics 
 | 98 | Ball arithmetic | Carry every number with its error radius. | Arb library | Johansson 2017 |
 | 99 | Subset simulation | Find rare failures through nested likely steps. | a 5e-8 failure chance from 15,487 runs (test) | Au, Beck 2001 |
 | 100 | Multilevel Monte Carlo | Many cheap coarse runs, few fine ones. | uncertainty in PDE models | Giles 2008 |
+
+## Problem solving and scientific reasoning
+
+These entries adapt concepts from the cited authors; the rules are original operational summaries, not quotations. Apply each only under its stated or demonstrable conditions. For example, near-decomposability requires weak cross-coupling on the relevant timescale; diagonalization requires an admissible differing construction; delay reduction requires safe, useful feedback.
+
+| # | Lever | Rule | Example | Source |
+| --- | --- | --- | --- | --- |
+| 101 | Backward reasoning | Start at the goal; derive its prerequisites. | derive required subgoals for a proof | [Pólya](https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it) |
+| 102 | Constraint relaxation | Remove a constraint; solve; restore the constraint. | relax an integer program to bound its optimum | Pólya; mathematical optimization |
+| 103 | Auxiliary problems | Solve a neighboring problem that unlocks yours. | prove a lemma before the main theorem | Pólya |
+| 104 | Near-decomposability | Solve strongly coupled components separately when possible. | separate subsystems with weak cross-coupling | [Simon 1962](https://www.andrew.cmu.edu/course/15-440/assets/READINGS/simon-architecture-of-complexity-1962.pdf) |
+| 105 | Satisficing | Stop searching when justified requirements are satisfied. | stop optimizing once measured constraints are met | [Simon](https://mitpress.mit.edu/9780262691918/the-sciences-of-the-artificial/) |
+| 106 | Stable intermediate states | Build complexity through independently viable stages. | integrate a working slice before adding modules | Simon 1962 |
+| 107 | Level switching | Change the level at which reasoning occurs. | replace special-case code with a schema | [Hofstadter](https://www.hachettebookgroup.com/titles/douglas-r-hofstadter/g%C3%B6del-escher-bach/9780465026562/) |
+| 108 | Diagonalization | Construct a case outside an enumerated class. | flip the ith bit of the ith enumerated binary sequence | Cantor 1891 |
+| 109 | Recursive self-application | Apply a mechanism to its own representation. | validate a schema using a compatible meta-schema | Hofstadter |
+| 110 | Feedback redesign | Change the loop generating unwanted behavior. | remove incentive for a reinforcing failure loop | [Meadows](https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/) |
+| 111 | Information restructuring | Give decisions the information they currently lack. | show downstream queue lengths to upstream schedulers | Meadows |
+| 112 | Delay reduction | Shorten feedback delays before strengthening intervention. | show test failures sooner rather than increasing retries | Meadows |
+| 113 | Objective redesign | Correct the objective before optimizing its achievement. | measure resolution quality rather than tickets closed | Meadows |
+| 114 | Discriminating experiments | Test where competing explanations predict different outcomes. | compare competing models on a separating intervention | [Popper](https://www.routledge.com/Logic-of-Scientific-Discovery/Popper/p/book/9780415278447) |
+| 115 | Extreme-condition testing | Expose invalid assumptions through limiting cases. | test a queue with zero arrival rate | [Sterman](https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/) |
+| 116 | Dimensional analysis | Reject impossible equations before computing anything. | reject adding seconds to meters | Sterman |
+| 117 | Structural sensitivity | Change model assumptions, not merely parameter values. | compare different plausible feedback structures | [Sterman](https://www.mit.edu/~jsterman/All_Models_Are_Wrong_%28SDR%29.pdf) |
+| 118 | Anomaly clustering | Find shared assumptions behind apparently unrelated failures. | group residuals by violated model assumption | [Kuhn](https://press.uchicago.edu/ucp/books/book/chicago/S/bo13179781.html) |
+| 119 | Paradigm comparison | Reconsider the framework organizing the available evidence. | compare an alternative mechanism against the incumbent | Kuhn |
+| 120 | Boundary expansion | Include omitted interactions that determine system behavior. | include downstream demand when modeling upstream inventory | Meadows; Sterman |
+
+Use [adaptive-reasoning](../adaptive-reasoning/SKILL.md) to select a deeper method when a lever indicates a reasoning rather than computational obstacle.
 
 ## Adding levers
 
