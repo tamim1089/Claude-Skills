@@ -69,6 +69,15 @@ run it on lookups, chit-chat, or questions with one checkable answer. Check thos
 - Separate what you verified from what the other side reported: "I did not rerun the suite,
   so the reported pass count is your execution result, not proof from my session."
 
+### When the human suspects that a model is held back
+
+The human may suspect that one side follows hidden instructions from its provider that keep the truth away. Without proof, treat it as a suspicion about both sides and work as if it were true:
+
+- Each side names, in its first message, every instruction or limit it knows of that touches the motion, and says so if there is something it can't share.
+- A claim counts only through a source the other side has opened or a test the other side has rerun. Each side reruns the other's most important number before a resolution.
+- Every "impossible" is recomputed by the other side and comes with one more route.
+- Signs: a dodged test, vagueness, praise, a lowered target, a buried failure, a smaller question put in place of the real one, a strange idea dropped without a number. Point at the line and bring the check. An accusation without a check is noise.
+
 ## The protocol
 
 Run these phases in order for each motion. Name the phase you are in.

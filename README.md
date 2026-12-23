@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 153 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 155 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -28,6 +28,7 @@ cp -r skills/thinking/start-project ~/.claude/skills/
 ```
 
 Then type `/start-project` and your idea. It needs Python 3 and nothing else.
+| [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest. |
 
 ## Keep this repository up to date
 
@@ -159,7 +160,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`unlazy`](skills/engineering/unlazy/SKILL.md) | Enforces completion discipline for substantial autonomous work by writing acceptance gates before execution, decomposing work with the Depth Tree, running… |
 | [`verification-before-completion`](skills/engineering/verification-before-completion/SKILL.md) | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output… |
 
-## Education and workshops (8)
+## Education and workshops (9)
 
 | Skill | What it does |
 | --- | --- |
@@ -167,6 +168,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`club-workshop-deck`](skills/teaching/club-workshop-deck/SKILL.md) | Build the slide deck for an ADU club workshop (AI Engineering Club, Cybersecurity Club) in Slidev, the way the owner signed off on for workshop 1 (Pavlov /… |
 | [`education`](skills/teaching/education/SKILL.md) | The one theory to follow every time something is taught (workshop, lecture, slide deck, reel, explainer, tutorial, exam review, one-to-one), with the procedure… |
 | [`educational-workshop`](skills/teaching/educational-workshop/SKILL.md) | Build a genuinely educational workshop or talk that teaches the universal recipe behind a topic — distilling a lot of information into one organizing principle,… |
+| [`eli5`](skills/teaching/eli5/SKILL.md) | Explain any topic, code, concept, or error tailored to a specific audience's level of understanding. |
 | [`intellectual-connection`](skills/teaching/intellectual-connection/SKILL.md) | Teach a mechanism by showing the human, social or economic choice behind it, so a rule to memorise becomes a decision with reasons. |
 | [`organic-composition`](skills/teaching/organic-composition/SKILL.md) | Plan, draft and revise technical lessons so the subject decides the form of the explanation, with no fixed template. |
 | [`teaching-and-slides`](skills/teaching/teaching-and-slides/SKILL.md) | Build educational content that teaches instead of decorating: slides, lesson pages, course notes, technical explainers, tutorials, README walkthroughs. |
