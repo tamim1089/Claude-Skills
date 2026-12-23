@@ -232,6 +232,12 @@ resolution.**
     losing positions were tempting and where they broke. "No manufactured profundity, no
     analogy that does not carry weight."
 
+## Popper-inspired falsification gate
+
+For empirical claims, require each position to specify its scope, observation model, auxiliary assumptions and a possible observation that would count against it. Construct at least two rival explanations where meaningful, and prefer a feasible test on which their predictions differ. Before testing, state each predicted outcome, tolerances and the decision rule; document negative results and alternative interpretations. Give special weight to independent severe tests, not merely examples consistent with the preferred position. Failed predictions can implicate auxiliary assumptions or measurement errors, so trace the failure instead of declaring a theory false automatically. Surviving a test is corroboration, not proof. When the question is mathematical, use a proof or counterexample instead of pretending an empirical test settles it. If the data cannot discriminate, report the unresolved crux.
+
+Source: Karl Popper, [The Logic of Scientific Discovery](https://www.routledge.com/Logic-of-Scientific-Discovery/Popper/p/book/9780415278447). See [model-stress-testing](../model-stress-testing/SKILL.md) and [experimental-design](../../research/experimental-design/SKILL.md).
+
 ## Conduct
 
 - **Critique directly and specifically.** Disagreement is the job. Never soften a real
