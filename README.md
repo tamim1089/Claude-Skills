@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 155 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 161 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -193,27 +193,33 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`problem-first`](skills/business/problem-first/SKILL.md) | Judges a startup or product idea by the customer's problem, not by how unique its technology is. |
 | [`requirements-discovery`](skills/business/requirements-discovery/SKILL.md) | Find the needs a request or plan left out before building or planning something. |
 
-## Reasoning and ideation (25)
+## Reasoning and ideation (31)
 
 | Skill | What it does |
 | --- | --- |
+| [`adaptive-reasoning`](skills/thinking/adaptive-reasoning/SKILL.md) | Select the smallest useful thinking skill combination, verify progress, and switch method when evidence shows it has stalled. |
 | [`adversarial-truth-debate`](skills/thinking/adversarial-truth-debate/SKILL.md) | Runs a disciplined adversarial debate to reach the truth and one final solution. |
+| [`anomaly-driven-discovery`](skills/thinking/anomaly-driven-discovery/SKILL.md) | Convert surprising observations into reproducible anomalies, competing mechanisms, and discriminating tests. |
 | [`beyond-the-hint`](skills/thinking/beyond-the-hint/SKILL.md) | Treat each piece of feedback as one sample of a bad decision: find the decision, sweep the whole work for every other case, and fix the cause. |
 | [`climb-and-branch`](skills/thinking/climb-and-branch/SKILL.md) | Before answering, climb from the literal request to the goal it serves and the class it belongs to, pick the highest class that still gives concrete actions… |
+| [`complexity-decomposition`](skills/thinking/complexity-decomposition/SKILL.md) | Separate weakly coupled subsystems, define contracts, integrate stable milestones, and test whole-system behavior. |
 | [`distill-frameworks`](skills/thinking/distill-frameworks/SKILL.md) | Distills a large collection of papers, case studies, incident reports or research notes into a small framework of rules. |
 | [`epistemic-persistence-protocol`](skills/thinking/epistemic-persistence-protocol/SKILL.md) | Epistemic Persistence Protocol (EPP) — gives Claude calibrated backbone when holding positions under user pushback. |
 | [`far-connections`](skills/thinking/far-connections/SKILL.md) | Think past the literal subject. |
 | [`goal-truth`](skills/thinking/goal-truth/SKILL.md) | How to reach the truth about the owner's actual goal and report it honestly, distilled from every rule, method, failure and correction in the ~/ai-bridge debates… |
 | [`grill-me`](skills/thinking/grill-me/SKILL.md) | A relentless interview to sharpen a plan, design, decision or research idea. |
+| [`heuristic-problem-solving`](skills/thinking/heuristic-problem-solving/SKILL.md) | Solve unfamiliar problems by working backward, relaxing constraints, solving auxiliary problems and checking the result. |
 | [`idea-creator`](skills/thinking/idea-creator/SKILL.md) | Generate and rank research ideas given a broad direction. |
 | [`idea-discovery`](skills/thinking/idea-discovery/SKILL.md) | Workflow 1: Full idea discovery pipeline to go from a broad research direction to validated, pilot-tested ideas. |
 | [`idea-generation`](skills/thinking/idea-generation/SKILL.md) | Generate novel research ideas with iterative refinement and novelty checking against literature. |
 | [`kill-argument`](skills/thinking/kill-argument/SKILL.md) | Two-thread adversarial review: a fresh reviewer constructs the strongest 200-word rejection memo, then a second fresh reviewer defends the paper point-by-point… |
-| [`levers`](skills/thinking/levers/SKILL.md) | 100 structural ideas from computer science and recent research that remove whole classes of work (store the rule that makes the data, solve once and reuse, prove… |
+| [`levers`](skills/thinking/levers/SKILL.md) | 120 structural and scientific reasoning levers, with an orchestrator, examples, sources, and validated references. |
+| [`model-stress-testing`](skills/thinking/model-stress-testing/SKILL.md) | Challenge model assumptions with units, limiting cases, structural sensitivity, alternative models, and independent evidence. |
 | [`novel-idea-hunt`](skills/thinking/novel-idea-hunt/SKILL.md) | Find project ideas that are non-obvious, widely useful and not already built, with a prior-art check in several languages before any is shown. |
 | [`polymath`](skills/thinking/polymath/SKILL.md) | Find connections between a problem and distant fields that solved the same shaped problem, the way a person trained in many sciences would. |
 | [`proactive-defaults`](skills/thinking/proactive-defaults/SKILL.md) | The default way to work on any substantive task for this user (writing, research, planning, building, reviewing, deciding). |
 | [`question-formulation`](skills/thinking/question-formulation/SKILL.md) | Before researching, writing or delegating, find the part of an idea worth asking about and word it so a reader understands it on the first pass. |
+| [`recursive-abstraction`](skills/thinking/recursive-abstraction/SKILL.md) | Switch levels of representation, use disciplined self-application and diagonal constructions, and map conclusions back to concrete problems. |
 | [`scope-ceiling-first`](skills/thinking/scope-ceiling-first/SKILL.md) | Run BEFORE any ambitious, research, "make it the best", "top 1%", or multi-step build task, and before spawning agents or writing code. |
 | [`self-review`](skills/thinking/self-review/SKILL.md) | Automatically review an academic paper using the NeurIPS review form with three reviewer personas, ensemble scoring, and reflection refinement. |
 | [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest. |
