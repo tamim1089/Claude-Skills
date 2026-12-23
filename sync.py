@@ -57,7 +57,7 @@ def readme(where):
         old = re.search(rf"^\| \[`{re.escape(n)}`\]\(.*$", t, re.M)
         if old: t = t.replace(old[0], row); continue
         S = re.split(r"(?m)^(?=## )", t)
-        k = next((i for i, s in enumerate(S) if f"](skills/{cat}/" in s or f"<!-- {cat} -->" in s), None)
+        k = next((i for i, s in enumerate(S) if re.search(rf"^\| \[`.*\]\(skills/{cat}/", s, re.M) or f"<!-- {cat} -->" in s), None)
         if k is None: sys.exit(f"README has no table for '{cat}'. Add a heading with an empty table and <!-- {cat} --> under it.")
         L = S[k].rstrip("\n").split("\n"); rows = sorted([l for l in L if l.startswith("| [`")] + [row], key=str.lower)
         S[k] = "\n".join([l for l in L if not l.startswith("| [`")] + rows) + "\n\n"; t = "".join(S)

@@ -28,7 +28,6 @@ cp -r skills/thinking/start-project ~/.claude/skills/
 ```
 
 Then type `/start-project` and your idea. It needs Python 3 and nothing else.
-| [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest. |
 
 ## Keep this repository up to date
 
@@ -194,7 +193,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`problem-first`](skills/business/problem-first/SKILL.md) | Judges a startup or product idea by the customer's problem, not by how unique its technology is. |
 | [`requirements-discovery`](skills/business/requirements-discovery/SKILL.md) | Find the needs a request or plan left out before building or planning something. |
 
-## Reasoning and ideation (24)
+## Reasoning and ideation (25)
 
 | Skill | What it does |
 | --- | --- |
@@ -217,6 +216,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`question-formulation`](skills/thinking/question-formulation/SKILL.md) | Before researching, writing or delegating, find the part of an idea worth asking about and word it so a reader understands it on the first pass. |
 | [`scope-ceiling-first`](skills/thinking/scope-ceiling-first/SKILL.md) | Run BEFORE any ambitious, research, "make it the best", "top 1%", or multi-step build task, and before spawning agents or writing code. |
 | [`self-review`](skills/thinking/self-review/SKILL.md) | Automatically review an academic paper using the NeurIPS review form with three reviewer personas, ensemble scoring, and reflection refinement. |
+| [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest. |
 | [`step-back`](skills/thinking/step-back/SKILL.md) | Stop the task at set moments and reread the whole record (the user's messages, plan files, git log and status, memory, earlier reviews), compare what was… |
 | [`systems-thinking`](skills/thinking/systems-thinking/SKILL.md) | Apply systems thinking and system dynamics (the MIT / Jay Forrester tradition, as taught by John Sterman's group) to reason about complex, dynamic problems —… |
 | [`table-generation`](skills/thinking/table-generation/SKILL.md) | Generate publication-quality LaTeX tables from experimental results. |
