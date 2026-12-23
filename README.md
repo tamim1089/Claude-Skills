@@ -17,6 +17,22 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 
 `video-maker` ships without the voice recordings of its two sample lessons. Its scripts make them again with your own `GEMINI_API_KEY`.
 
+## Start here: `start-project`
+
+[`start-project`](skills/thinking/start-project/SKILL.md) makes Claude plan a project in depth before it builds anything. It settles the goal, what could end the project, what the thing is, and the first test in the real world. Then it breaks everything into a numbered list of problems on a local web page. An answer is ticked only after a second checker agrees, and it loses the tick when its words change. The page also holds a chat for you and every AI on the project.
+
+![The problems page of a made-up demo project](docs/start-project.png)
+
+```sh
+cp -r skills/thinking/start-project ~/.claude/skills/
+```
+
+Then type `/start-project` and your idea. It needs Python 3 and nothing else.
+
+## Keep this repository up to date
+
+`python3 sync.py` lists the skills in `~/.claude/skills` that are new or changed. `python3 sync.py --push name=category` copies them, looks for keys, passwords, e-mail addresses and phone numbers, updates the tables below, commits and pushes.
+
 ## Research and academic writing (48)
 
 | Skill | What it does |
@@ -204,3 +220,16 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 | [`table-generation`](skills/thinking/table-generation/SKILL.md) | Generate publication-quality LaTeX tables from experimental results. |
 | [`tell-to-truth`](skills/thinking/tell-to-truth/SKILL.md) | Catch AI "tells" (approval-register filler like "actually", "it's not X it's Y", "delve", empty intensifiers, formulaic transitions) as a signal that the… |
 | [`think-on-paper`](skills/thinking/think-on-paper/SKILL.md) | Think in a file instead of in the head. |
+
+## Skills by others that I use
+
+These are not copied here, because their site shows no licence. Get them from the source.
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| `honest-backtest` | Rules for trustworthy trading backtests: next-bar fills, costs, an untouched hold-out | [quants.md](https://quants.md/) by @RitOnchain |
+| `paper-trading-runbook` | Moves a strategy from backtest to a paper account, with a loss limit | [quants.md](https://quants.md/) by @RitOnchain |
+| `position-sizing` | Works out how big a trade should be, and the loss at the stop | [quants.md](https://quants.md/) by @RitOnchain |
+| `strategy-from-paper` | Turns a quant paper into rules and a replication plan | [quants.md](https://quants.md/) by @RitOnchain |
+
+`eli5` is by [DreambigOu](https://github.com/DreambigOu/ELI5), MIT licence.
