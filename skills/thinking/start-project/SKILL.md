@@ -42,50 +42,65 @@ This makes `<project folder>/plan` with `RESTART.md`, `GOAL.md`, `KILLERS.md`, `
 ## Plan: eleven steps, each with a gate
 Fill the files as you go. A step is finished when its "done when" can be seen in a file. Until step 11 is through, build nothing of the product. Small tests that the plan needs are allowed and welcome.
 
+"Load" names the skills for that step. Load the first one with the Skill tool when you reach the step, and the next only if the step is still open after it. Begin with `proactive-defaults`. The full map, also by what you make (app, paper, slides, course, company, video), is in `references/skills.md`.
+
 **1. Look at what is there.** Files, notes, earlier tries, data, machines, tools, skills. Measure one real thing today with what is at hand.
+Load: `napkin`; for a project with a history also `step-back`.
 Done when: one number or fact you observed yourself is in `LOG.md`.
 
 **2. Write the goal in the owner's words.** Copy their sentences with date and time into `GOAL.md`. Your own reading is marked "my reading". Ask only what the owner alone can decide: at most five questions, in one go, each with your recommended answer. Carry on with everything that doesn't wait for the reply.
+Load: `requirements-discovery`, then `question-formulation`.
 Done when: a stranger could read `GOAL.md` and say who uses it, for what decision, and what is left out.
 
 **3. Find out how people do the job today.** Search by the job, whatever the technology, in more than one language when the market is local. Doing nothing counts as a rival. Open at least five sources and say how much of each you read.
+Load: `problem-first`; papers: `literature-review`; is it new: `novelty-check`.
 Done when: the first table in `KILLERS.md` is filled, and one sentence says why somebody would switch.
 
 **4. List what can end the project.** Physics, law, money, people, time, access, a rival, a wrong assumption. Give each the cheapest test that could prove us wrong and the result that would end it. For anything that looks impossible, write the gap as a number and find three ways round it before giving up.
+Load: `dream-builder`, then `systems-thinking`.
 Done when: the killers are ranked, and the assumptions everyone takes for granted are written down.
 
 **5. Plan the first test in the real world.** This week if possible, with something already in the house. Write the expected number first. If it can't happen, name the obstacle and the person who can remove it.
+Load: `experimental-design`; for hardware also `reality-grounded-product-engineering`.
 Done when: it has a date or a named obstacle.
 
 **6. Decide what it is before how it is built.** An AI likes to begin with tools and structure and guesses the rest without saying so. Read `references/design.md`, choose the five to eight questions that decide this project, and answer those in `DESIGN.md`: the governing question, the exact answer the person needs, the kind of thing it is, the form that suits their work, the cheapest way that can be trusted, what must last and what may be replaced. Each answer has a rejected alternative.
+Load: `climb-and-branch`, then `levers` or `polymath`.
 Done when: one sentence says what it is, for whom, and which question governs it, and three of your own silent guesses are written down.
 
 **7. Set the pass marks and seal the final exam.** Every part of the goal gets a number or a yes or no question. Choose test cases now that nobody opens until the method is frozen. Use the owner's marks; where they gave none, propose one and say it's yours.
+Load: `study-design`.
 Done when: marks and sealed cases stand in `GOAL.md`, before any result exists. Read `references/honesty.md`.
 
 **8. Break it into problems and open the page.** Give this step the most time. Read `references/problems-page.md` and follow it: 6 to 12 big problems, among them the open questions from step 6, each split into parts, each part into single items. Number them, mark the few that decide the project, start the page and give the owner the address.
+Load: `think-on-paper`, then `far-connections`.
 Done when: `kit.py count` shows the list, and you asked "what is missing?" once more after you thought it was complete.
 
 **9. Put the work in order.** Items that can end the project first, then what most others wait for, then the rest, cheapest first. The first three tests get a pass line and an end line. Milestones are chosen so that each is useful alone.
+Load: `levers`; for a big build also `unlazy`.
 Done when: the tables in `PLAN.md` are filled.
 
 **10. Attack the plan.** Write the obituary: a year from now it failed, why? Then attack the one assumption that carries most. For a medium or large project let a reader with a fresh context do it, and give them the plan without your opinion of it. Change the plan or answer each objection.
+Load: `kill-argument`, then `adversarial-truth-debate`.
 Done when: `PLAN.md` shows what changed because of the attack. If nothing changed, the attack was too soft.
 
 **11. Show the owner one screen and ask for a go.** The goal and what the thing is in a sentence each, what could end it, the first three tests with cost and time, what you need from them, the page address. Tick the "Ready to start?" list honestly; an open line is named.
+Load: `eli5`, then `claim-strength-writing`.
 Done when: the owner said go. Their words go into `GOAL.md`.
 
 ## Work: the loop after the go
 1. Take the open item that decides most (`kit.py list decides`). A part that takes more than a day to build gets its card in `DESIGN.md` first.
-2. Write the pass line and the end line. Then run the cheapest test that can fail.
-3. Write the result into the list the same minute (`kit.py answer`), with its source, and a line in `LOG.md` with the clock time.
+2. Write the pass line and the end line. Then run the cheapest test that can fail. Before code load `ponytail`, before a long run `levers`, before a helper `agent-commander`.
+3. Write the result into the list the same minute (`kit.py answer`), with its source, and a line in `LOG.md` with the clock time. Load `experiment-audit` when a result looks good.
 4. Somebody else checks it blind (`kit.py deal`, `kit.py verdict`). Only then is it ticked.
 5. Save: commit, and a second copy of anything that took more than ten minutes to make.
-6. Tell the owner what changed for them, in a line or two.
+6. Before the word "done" load `verification-before-completion`. Then tell the owner what changed for them, in a line or two.
 
-**Stuck rule.** Two tries of the same kind failed, or the number moves less than its own scatter, or you are about to add one more special rule: stop. Write the META line from `BRIEF.md`, change the question, and test the new one within the hour. `references/thinking.md` has the ways out.
+**Stuck rule.** Two tries of the same kind failed, or the number moves less than its own scatter, or you are about to add one more special rule: stop. Write the META line from `BRIEF.md`, change the question, and test the new one within the hour. `references/thinking.md` has the ways out; load `polymath` or `far-connections` for the new question.
 
-**Step back** after each milestone, when the owner repeats themselves, and every few hours of a long run: are we nearer to the goal, or only nearer to a full list? What did we promise and not do?
+**When the owner corrects one thing,** load `beyond-the-hint` and look for the same fault everywhere.
+
+**Step back** (load `step-back`) after each milestone, when the owner repeats themselves, and every few hours of a long run: are we nearer to the goal, or only nearer to a full list? What did we promise and not do?
 
 **When you stop for any reason,** bring `RESTART.md` up to date: what works, what doesn't, what runs, what's next. Stop rented machines and check that none is left.
 
@@ -95,7 +110,8 @@ Done when: the owner said go. Their words go into `GOAL.md`.
 |---|---|
 | `references/design.md` | step 6, before building any larger part, and when a finding overturns an earlier choice |
 | `references/problems-page.md` | step 8, and whenever items are answered or checked |
-| `references/thinking.md` | steps 4, 8 and 10, and when stuck; also which skills to load |
+| `references/thinking.md` | steps 4, 8 and 10, and when stuck |
+| `references/skills.md` | at the start, to choose the skills for this project; then at each moment it names |
 | `references/team.md` | before starting a helper or inviting another AI, and for the chat |
 | `references/speed.md` | before anything that runs longer than ten minutes, a rented machine, or night work |
 | `references/honesty.md` | step 7, before quoting any score, and before saying "done" |

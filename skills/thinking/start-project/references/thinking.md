@@ -1,4 +1,4 @@
-# Ways of thinking, and the skills that go with them
+# Ways of thinking
 
 ## When stuck: change the question
 In the radar project about ten filters were tried on the same data in one day, and all failed. The way out came each time from an assumption nobody had looked at: the height we stood at, the kind of wave, how much of the walk was used, which way the antenna was turned. Trying harder at the old question brought nothing.
@@ -55,28 +55,7 @@ Take items that share a cause, and write one line for each step:
 11. What else changes if it's true, and who must know?
 12. Scenarios: night, rain, crowd, broken part, somebody in a hurry. Which breaks it?
 
-## Which skill at which step
-Skills were loaded about 204 times in the radar project. We never measured which of them helped, so this table is judgement. One or two at a time worked better than ten at once: load the one for the step you are on, use its way of thinking, go on. If a skill isn't installed, the step still stands.
-
-| Step | Skill |
-|---|---|
-| Goal and unstated needs | `requirements-discovery`, `question-formulation` |
-| What exists today, who pays | `problem-first`, `founder-competitors` |
-| Research | `research-lookup`, `literature-review`, `deep-research` |
-| Is it new? | `novelty-check` |
-| Hard limits | `dream-builder` (three ways round), `levers` |
-| The list of problems | `climb-and-branch`, `think-on-paper` |
-| Knock-on effects | `systems-thinking` |
-| Ideas from other fields | `polymath`, `far-connections` |
-| Designing tests | `experimental-design` |
-| Attack on the plan | `kill-argument`, `adversarial-truth-debate` |
-| Big build with many outcomes | `unlazy` |
-| Briefing helpers | `agent-commander` |
-| Before saying done | `verification-before-completion`, `experiment-audit`, `claim-strength-writing` |
-| Owner corrects one thing | `beyond-the-hint` |
-| Regular look back | `step-back` |
-| Code | `ponytail`, `test-driven-development` |
-| Screens and figures | `taste`, `unslop-ui`, `visual-choice` |
-| Talking to the owner | `eli5`, `humanizer` |
+## Skills
+Which skill to load at which moment is in `skills.md`.
 
 Before searching the web, search the project's own files. Many answers were found once and forgotten.

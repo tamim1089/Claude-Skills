@@ -21,6 +21,12 @@ One owner for each part. No two helpers on the same data with the same question.
 | Name | Part | Model and effort | May write in | Reports when |
 |---|---|---|---|---|
 
+## Skills for this project
+Chosen from the skill's `references/skills.md`.
+
+| Skill | When we load it |
+|---|---|
+
 ## Machines and running costs
 | Machine | Used for | Limit | Price per hour | Who said yes, when |
 |---|---|---|---|---|
