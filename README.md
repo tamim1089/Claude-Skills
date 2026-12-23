@@ -17,6 +17,24 @@ Use the skill name as a slash command in Claude Code, for example `/verification
 
 `video-maker` ships without the voice recordings of its two sample lessons. Its scripts make them again with your own `GEMINI_API_KEY`.
 
+## Reasoning Compiler (Codex → Claude)
+
+The [Reasoning Compiler](tools/reasoning-compiler/README.md) turns a goal into an approved engineering contract, dynamically selects relevant skills, assigns bounded implementation tasks to Claude Code, runs your own checks, and independently reviews/repairs the work with Codex. It uses isolated Git worktrees, bounded model calls, local receipts and a plain-Claude comparison mode; it never commits or pushes project changes.
+
+```sh
+bash tools/reasoning-compiler/install.sh
+export PATH="$HOME/.local/bin:$PATH"
+reasoning-compiler doctor
+```
+
+Run inside a clean Git project with both CLIs authenticated (replace the example check with your actual verification command):
+
+```sh
+reasoning-compiler run "Make the parser correct and memory-efficient" --check 'python3 -m pytest -q'
+```
+
+See the [workflow and safety boundary](tools/reasoning-compiler/README.md) and [evaluation protocol](tools/reasoning-compiler/EVAL.md).
+
 ## Start here: `start-project`
 
 [`start-project`](skills/thinking/start-project/SKILL.md) makes Claude plan a project in depth before it builds anything. It settles the goal, what could end the project, what the thing is, and the first test in the real world. Then it breaks everything into a numbered list of problems on a local web page. An answer is ticked only after a second checker agrees, and it loses the tick when its words or its source change. The page also holds a chat for you and every AI on the project.
