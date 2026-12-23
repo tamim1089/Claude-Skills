@@ -234,6 +234,19 @@ These are structural — they can't be fixed in analysis, only in design.
 
 ---
 
+## Discriminating experiments for rival mechanisms
+
+When the objective is to distinguish explanations rather than estimate a treatment effect alone, create a prediction matrix before confirmation:
+
+| Candidate mechanism | Intervention or condition | Predicted outcome and uncertainty | Result that counts against it |
+| --- | --- | --- | --- |
+| Rival A | Same planned test | Quantify or specify direction | Prespecified criterion |
+| Rival B | Same planned test | Quantify or specify direction | Prespecified criterion |
+
+Choose a safe, feasible condition at which rival predictions separate relative to measurement noise. Include appropriate negative and positive controls, randomization/blinding or justification where applicable, the unit of analysis, sample size/power or precision rationale, exclusion rules and analysis plan. Separate exploratory hypothesis generation from confirmatory testing; use fresh data for confirmation when feasible. If predictions overlap, measurement is uninformative, or negative results are underpowered, report ambiguity rather than claiming falsification. Record auxiliary assumptions and alternative causes of failure; replicate decisive results when warranted. Compare with a simple baseline and report all planned outcomes.
+
+Inspired by Popper's [Logic of Scientific Discovery](https://www.routledge.com/Logic-of-Scientific-Discovery/Popper/p/book/9780415278447); complementary skills: [anomaly-driven-discovery](../../thinking/anomaly-driven-discovery/SKILL.md) and [model-stress-testing](../../thinking/model-stress-testing/SKILL.md).
+
 ## Resources
 
 ### Scripts
