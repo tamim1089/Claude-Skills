@@ -1,5 +1,5 @@
 // Checks the levers skill and runs made with it.
-//   node check.mjs levers               100 levers in order, rules of 8 words or fewer, example and source present
+//   node check.mjs levers               120 levers in order, rules of 8 words or fewer, example and source present
 //   node check.mjs orchestrator         six stages in order, divergence quotas stated as numbers
 //   node check.mjs refs                 every lever number in the orchestrator tables exists; rows name 2 or more
 //   node check.mjs selftest             broken copies of the skill are rejected
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const LEVER_COUNT = 120;
 const SKILL = readFileSync(join(here, 'SKILL.md'), 'utf8');
 
 // Lines outside fenced code blocks.
@@ -32,7 +33,7 @@ function checkLevers(text) {
   const errs = [];
   const rows = prose(text).filter(l => /^\| \d+ \|/.test(l)).map(cells);
   const ids = rows.map(r => Number(r[0]));
-  if (rows.length !== 100) errs.push(`expected 100 lever rows, found ${rows.length}`);
+  if (rows.length !== LEVER_COUNT) errs.push(`expected ${LEVER_COUNT} lever rows, found ${rows.length}`);
   ids.forEach((n, i) => { if (n !== i + 1) errs.push(`row ${i + 1} is numbered ${n}`); });
   for (const r of rows) {
     if (r.length !== 5) { errs.push(`lever ${r[0]} has ${r.length} columns`); continue; }
@@ -101,11 +102,11 @@ function checkRefs(text) {
     for (const r of t.rows) {
       const ls = nums(r[r.length - 1]);
       if (ls.length < 2) errs.push(`row "${r[0]}" names ${ls.length} lever(s)`);
-      for (const n of ls) if (n < 1 || n > 100) errs.push(`row "${r[0]}" names lever ${n}, which does not exist`);
+      for (const n of ls) if (n < 1 || n > LEVER_COUNT) errs.push(`row "${r[0]}" names lever ${n}, which does not exist`);
     }
   }
   for (const m of sec.matchAll(/\b(\d+) \+ (\d+)\b/g)) {
-    for (const n of [Number(m[1]), Number(m[2])]) if (n < 1 || n > 100) errs.push(`combination names lever ${n}`);
+    for (const n of [Number(m[1]), Number(m[2])]) if (n < 1 || n > LEVER_COUNT) errs.push(`combination names lever ${n}`);
   }
   return errs;
 }
@@ -143,7 +144,7 @@ function checkRun(run) {
     if (kind === 'lens') lenses.add(g.slice(5).trim().toLowerCase());
     const ls = nums(r[3]);
     if (!ls.length && !/\bnew:\s*\S/.test(r[3])) errs.push(`candidate ${r[0]} names no lever and no "new: <name>"`);
-    for (const n of ls) if (n < 1 || n > 100) errs.push(`candidate ${r[0]} names lever ${n}`);
+    for (const n of ls) if (n < 1 || n > LEVER_COUNT) errs.push(`candidate ${r[0]} names lever ${n}`);
   }
   if (kinds.size < 3) errs.push(`run uses ${kinds.size} generator kinds, needs 3`);
   if (lenses.size < 2) errs.push(`run uses ${lenses.size} lens fields, needs 2`);
@@ -156,7 +157,7 @@ function report(errs, ok) {
 }
 
 const [mode, arg] = process.argv.slice(2);
-if (mode === 'levers') report(checkLevers(SKILL), 'LEVERS VERIFIED 100');
+if (mode === 'levers') report(checkLevers(SKILL), `LEVERS VERIFIED ${LEVER_COUNT}`);
 else if (mode === 'orchestrator') report(checkOrchestrator(SKILL), 'ORCHESTRATOR VERIFIED');
 else if (mode === 'refs') report(checkRefs(SKILL), 'REFS VERIFIED');
 else if (mode === 'example') report(checkExample(SKILL, readFileSync(arg, 'utf8')), 'EXAMPLE VERIFIED');
@@ -167,6 +168,7 @@ else if (mode === 'selftest') {
   if (base.length) report(base.map(e => 'real skill fails: ' + e), '');
   const broken = [
     ['9-word rule', SKILL.replace('| Save the formula that draws the world. |', '| Save the one formula that draws the whole world. |'), checkLevers],
+    ['lever 121', SKILL.replace('| 110, 111, 112, 113, 120 |', '| 110, 111, 112, 113, 121 |'), checkRefs],
     ['lever 140', SKILL.replace('| 51, 22 |', '| 51, 140 |'), checkRefs],
     ['missing stage', SKILL.replace('### 4. Converge', '### Converge'), checkOrchestrator],
     ['missing lever row', SKILL.replace(/^\| 50 \|.*\n/m, ''), checkLevers],
