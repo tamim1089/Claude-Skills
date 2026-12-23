@@ -18,6 +18,40 @@ reasoning-compiler doctor
 
 If the clone is elsewhere, use that path in the install command. The installer creates one symlink into the checkout; it refuses to overwrite an unrelated command. Add the PATH export to ~/.bashrc if needed. To uninstall, remove the symlink (the checkout and run evidence are unaffected).
 
+## Live split screen (v1.1)
+
+Install tmux once on Ubuntu:
+
+```bash
+sudo apt install tmux
+# Update this checkout if you installed v1.0:
+git -C ~/Claude-Skills pull --ff-only
+```
+
+From your actual project directory, start the two-pane console:
+
+```bash
+cd /path/to/your-project
+reasoning-compiler split
+```
+
+**Left:** the real interactive Codex CLI, started with supervisor instructions. Talk to Codex normally; it will discuss the goal, select checks, compile a contract and request your approval before running it. If the nested compiler requires access outside Codex's sandbox, use normal approval only when you trust the action. The launcher never disables provider permissions.
+
+**Right:** a live, read-only view of the Claude Code processes launched by the compiler. It shows public streamed assistant text, tool names/available file paths, task assignments, phase transitions and check exit codes. It is not a separate interactive Claude conversation or an internal reasoning trace; all prompts and edits remain controlled through the approved compiler contract. Output depends on the provider emitting stream events. Actual logs, including the complete JSONL Claude transcript and terminal result, are retained.
+
+You can skip the conversation and start the compiler directly in the left pane:
+
+```bash
+reasoning-compiler split -- run --goal-file ~/goal.md \
+  --profile deep --check 'python3 -m pytest -q'
+```
+
+The direct mode shows Codex's public planning/review messages and tool activity in the left pane, with plan approval there; Claude streams in the right. Both modes use the same execution gates, worktree isolation and budgets as before. The view filters by split-session ID, so separate runs or other repositories do not leak into your display. All runs still appear in `reasoning-compiler list`.
+
+**Controls:** use Ctrl+b then Left/Right to switch panes, Ctrl+b then d to detach without stopping a run. Use `tmux ls` and `tmux attach -t rc-...` to return (the launcher prints the session name). Never kill the tmux session during a running task; interrupt and inspect the compiler first. When both models are idle, you can close the session with `tmux kill-session -t rc-...`.
+
+If tmux is not installed, the ordinary compiler remains usable. `reasoning-compiler doctor` reports tmux availability as optional. The split screen is a presentation feature, not a new security boundary or a promise of more intelligent reasoning.
+
 ## Recommended workflow
 
 Start from a clean, committed Git project. Use a trusted check you already know how to run (install project dependencies beforehand as necessary **in the isolated worktree**, or provide a check that can use prepared dependencies). The worktree starts from HEAD, not from your ignored local files, virtualenv, .env or node_modules.
@@ -133,7 +167,7 @@ The baseline runs Claude once, without skill compilation, Codex review or repair
 
 ```bash
 cd ~/Claude-Skills/tools/reasoning-compiler
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_compiler.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_compiler.py test_split_view.py
 ```
 
-Tests use fake Codex/Claude executables and real Git worktrees, real check subprocesses and real persistent state. The suite verifies orchestration, not real model quality. A live two-model smoke test requires your authenticated CLIs. See [Codex non-interactive repair loops](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) and [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) for provider flags.
+Tests use fake Codex/Claude executables and real Git worktrees, real check subprocesses and real persistent state. The split screen tests verify stream parsing, session isolation and tmux command construction; live provider/tmux display needs a local smoke test. The suite verifies orchestration, not real model quality. A live two-model smoke test requires your authenticated CLIs. See [Codex non-interactive repair loops](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) and [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) for provider flags.

@@ -50,7 +50,16 @@ elif scenario=="repair" and "TARGETED REPAIR (empty for first attempt): Set good
 else:
     value="good"
 pathlib.Path("value.txt").write_text(value)
-print(json.dumps({"is_error":False,"result":"fake worker"}))
+if "stream-json" in sys.argv:
+    assert "--verbose" in sys.argv and "--include-partial-messages" in sys.argv
+    def event(x): print(json.dumps(x), flush=True)
+    event({"type":"system","subtype":"init"})
+    event({"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"fake live worker"}}})
+    event({"type":"assistant","message":{"content":[{"type":"text","text":"fake live worker"}]}})
+    if scenario != "missing-result":
+        event({"type":"result","is_error":scenario=="failed-result","result":"fake worker"})
+else:
+    print(json.dumps({"is_error":False,"result":"fake worker"}))
 '''
 
 class CompilerTests(unittest.TestCase):
@@ -218,6 +227,53 @@ class CompilerTests(unittest.TestCase):
         p = self.start(mode="baseline", scenario="stuck", more=["--scope", "value.txt"])
         self.assertNotEqual(p.returncode, 0)
         self.assertEqual(self.get().state["status"], "plain_checks_failed")
+
+    def test_split_cli_direct(self):
+        fake = self.root / "tmux"
+        capture = self.root / "tmux.jsonl"
+        fake.write_text("#!/usr/bin/env python3\nimport json,os,sys\nwith open(os.environ['TMUX_CAPTURE'],'a') as f:f.write(json.dumps(sys.argv[1:])+'\\n')\nif sys.argv[1]=='new-session':print('@9 %20')\nelif sys.argv[1]=='split-window':print('%21')\n")
+        fake.chmod(0o700)
+        env = os.environ.copy()
+        env.update(PATH=str(self.root) + os.pathsep + env["PATH"], TMUX_CAPTURE=str(capture), TMUX="")
+        argv = [sys.executable, str(c.HERE / "compiler.py"), "--state", str(self.state),
+                "split", "--project", str(self.project), "--", "run", "Fix value", "--check", "pytest -q"]
+        res = subprocess.run(argv, capture_output=True, text=True, env=env, timeout=15)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        calls = [json.loads(line) for line in capture.read_text().splitlines()]
+        launch = next(x for x in calls if x[0] == "respawn-pane")
+        import shlex
+        command = shlex.split(launch[-1])
+        self.assertIn("run", command)
+        self.assertIn("--live", command)
+        self.assertIn("Fix value", command)
+        self.assertIn("pytest -q", command)
+
+    def test_live_stream(self):
+        session = "rc-0123456789"
+        p = self.start(more=["--session", session])
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        r = self.get()
+        self.assertTrue(r.state["live"])
+        self.assertEqual(r.state["session_id"], session)
+        self.assertEqual(r.state["status"], "verified")
+        self.assertTrue((r.directory / "T1-r1-worker.result.json").is_file())
+        review = (r.directory / "T1-r1-review.prompt.txt").read_text()
+        self.assertIn("T1-r1-worker.result.json", review)
+        view = self.cli("watch", "--session", session, "--once")
+        self.assertEqual(view.returncode, 0, view.stderr)
+        self.assertEqual(view.stdout.count("fake live worker"), 1)
+        self.assertIn("Claude finished: success", view.stdout)
+
+    def test_stream_missing_result_fails_closed(self):
+        p = self.start(scenario="missing-result", more=["--live"])
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("Invalid Claude stream", p.stderr)
+        self.assertEqual(self.get().state["status"], "failed")
+
+    def test_stream_error_result_fails_closed(self):
+        p = self.start(scenario="failed-result", more=["--live"])
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("Invalid Claude stream", p.stderr)
 
     def test_compare(self):
         self.assertEqual(self.start().returncode, 0)

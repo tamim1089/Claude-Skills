@@ -17,9 +17,12 @@ import signal
 import subprocess as sp
 import sys
 import time
+import threading
 import uuid
 
-VERSION = "1.0.0"
+import split_view
+
+VERSION = "1.1.0"
 HERE = Path(__file__).resolve().parent
 DEFAULT_SKILLS = HERE.parent.parent / "skills"
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "reasoning-compiler"
@@ -307,6 +310,11 @@ class Run:
         print(f"[{tag}] {kind}, budget {seconds:.0f}s", flush=True)
         start = time.monotonic()
         p = None
+        stop = threading.Event()
+        viewer = None
+        if self.state.get("live") and kind == "codex":
+            viewer = threading.Thread(target=split_view.follow_codex, args=(out, stop), daemon=True)
+            viewer.start()
         try:
             with out.open("wb") as fo, err.open("wb") as fe:
                 p = sp.Popen(argv, cwd=self.work, stdin=sp.PIPE if prompt is not None else sp.DEVNULL,
@@ -326,8 +334,15 @@ class Run:
             event["code"] = 127
             err.write_text(str(e), encoding="utf-8")
         finally:
+            if viewer:
+                stop.set()
+                viewer.join(timeout=3)
             event["seconds"] = round(time.monotonic() - start, 3)
             self.save()
+            if self.state.get("live"):
+                print(f"[{tag}] exit {event['code']}", flush=True)
+                if kind == "check" and event["code"] != 0:
+                    split_view.terminal(log_tail(err, 2000) or log_tail(out, 2000))
         return event["code"], out, err
 
     def codex(self, tag, prompt, schema):
@@ -348,19 +363,31 @@ class Run:
         return result
 
     def claude(self, tag, prompt):
-        cmd = [self.state["claude"], "-p", "--output-format", "json",
+        live = self.state.get("live", False)
+        cmd = [self.state["claude"], "-p", "--output-format", "stream-json" if live else "json",
                "--permission-mode", "acceptEdits", "--effort", self.state["claude_effort"],
                "--tools", "Read,Edit,Write,Glob,Grep", "--disallowedTools", "mcp__*",
                "--no-session-persistence", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
+        if live:
+            cmd += ["--verbose", "--include-partial-messages"]
         if self.state["claude_model"]:
             cmd += ["--model", self.state["claude_model"]]
         code, out, err = self.process(tag, cmd, "claude", prompt)
         if code:
             raise Failure(f"Claude failed ({code}); see {err}")
-        result = load(out)
+        if live:
+            try:
+                result = split_view.claude_result(out)
+            except (split_view.ViewError, ValueError, OSError) as e:
+                raise Failure(f"Invalid Claude stream: {e}; see {out}") from e
+            report = self.directory / (tag + ".result.json")
+            dump(report, result)
+        else:
+            result = load(out)
+            report = out
         if not isinstance(result, dict) or result.get("is_error") is not False:
             raise Failure(f"Claude did not return a successful print result; see {out}")
-        return out
+        return report
 
     def checks(self, tag):
         before = snapshot(self.work)
@@ -564,6 +591,10 @@ def get_run(args):
 
 def plan_new(args):
     direct = args.command == "baseline"
+    if args.session and not re.fullmatch(r"rc-[a-f0-9]{10}", args.session):
+        raise Failure("Invalid split session ID.")
+    if args.session:
+        args.live = True
     goal = args.goal_file.read_text(encoding="utf-8") if args.goal_file else args.goal
     if not goal or not goal.strip():
         raise Failure("Provide a goal or --goal-file.")
@@ -605,6 +636,7 @@ def plan_new(args):
     dump(directory / "state.json", {"version": VERSION, "id": rid, "created": now(), "status": "creating",
          "goal": goal.strip(), "source_repo": str(root), "base": base, "profile": profile,
          "profile_name": args.profile, "mode": "plain" if direct else "compiler",
+         "live": args.live, "session_id": args.session,
          "lessons": lessons, "codex": str(Path(codex_path).resolve()) if codex_path else "", "claude": str(Path(claude_path).resolve()),
          "codex_model": args.codex_model, "claude_model": args.claude_model,
          "effort": args.effort or profile["effort"], "claude_effort": args.claude_effort or profile["claude_effort"],
@@ -666,6 +698,8 @@ def common(p):
     p.add_argument("--step-timeout", type=int, default=600, help="Per subprocess seconds")
     p.add_argument("--max-calls", type=int, default=18)
     p.add_argument("--skill-chars", type=int, default=14000, help="Maximum characters per selected skill in worker prompt")
+    p.add_argument("--live", action="store_true", help="Render Codex events and retain Claude stream-json output")
+    p.add_argument("--session", default="", help=argparse.SUPPRESS)
 
 def main(argv=None):
     os.umask(0o077)
@@ -683,6 +717,12 @@ def main(argv=None):
     for name in ("apply", "status"):
         sub.add_parser(name).add_argument("id")
     sub.add_parser("list")
+    split = sub.add_parser("split", help="Open interactive Codex and live Claude view in tmux")
+    split.add_argument("--project", type=Path, default=Path.cwd())
+    split.add_argument("direct", nargs=argparse.REMAINDER, help="Optional -- run GOAL --check COMMAND")
+    watch = sub.add_parser("watch", help=argparse.SUPPRESS)
+    watch.add_argument("--session", required=True)
+    watch.add_argument("--once", action="store_true", help=argparse.SUPPRESS)
     compare = sub.add_parser("compare", help="Compare local run receipts; no causal claim")
     compare.add_argument("id")
     compare.add_argument("other")
@@ -702,6 +742,17 @@ def main(argv=None):
                     print(f"No edits made. To apply later: reasoning-compiler apply {run.state['id']}")
             else:
                 print(f"To apply: reasoning-compiler apply {run.state['id']}")
+        elif args.command == "split":
+            project = repo_root(args.project.expanduser().resolve())
+            direct = args.direct[1:] if args.direct[:1] == ["--"] else args.direct
+            split_view.launch(args.state, project, HERE / "compiler.py", direct)
+        elif args.command == "watch":
+            if not re.fullmatch(r"rc-[a-f0-9]{10}", args.session):
+                raise Failure("Invalid split session ID.")
+            try:
+                split_view.watch(args.state, args.session, args.once)
+            except KeyboardInterrupt:
+                pass
         elif args.command == "apply":
             apply_run(get_run(args))
         elif args.command == "status":
@@ -737,10 +788,11 @@ def main(argv=None):
                     if q.returncode:
                         missing.append(exe)
             print(f"Skills: {len(skill_index(args.skills.resolve()))}")
+            print("tmux (optional split mode): " + (shutil.which("tmux") or "not installed; sudo apt install tmux"))
             print("Doctor does not authenticate or call models.")
             return int(bool(missing))
         return 0
-    except (Failure, OSError, ValueError, KeyboardInterrupt) as e:
+    except (Failure, split_view.ViewError, OSError, ValueError, KeyboardInterrupt) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 130 if isinstance(e, KeyboardInterrupt) else 1
 
