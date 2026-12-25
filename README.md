@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 161 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 162 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -170,22 +170,23 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`visual-choice`](skills/design/visual-choice/SKILL.md) | Decide whether a passage, slide or page needs a visual at all, which of 39 categories and which exact form, where the visual must come from, and how to compose… |
 | [`web-design-guidelines`](skills/design/web-design-guidelines/SKILL.md) | Review UI code for Web Interface Guidelines compliance. |
 
-## Software engineering and verification (17)
+## Software engineering and verification (18)
 
 | Skill | What it does |
 | --- | --- |
 | [`agent-commander`](skills/engineering/agent-commander/SKILL.md) | Decide when to spawn a subagent, write it a complete brief (goal and why, the user's words, exact deliverables, what is known or ruled out, files to read, the… |
 | [`brave-cdp`](skills/engineering/brave-cdp/SKILL.md) | Read, screenshot and crawl web pages in your own Brave over the Chrome DevTools Protocol, using a private copy of the profile so logins work and open windows stay untouched. |
+| [`colab-gpu`](skills/engineering/colab-gpu/SKILL.md) | Runs work on Google Colab GPUs from the terminal with the colab command, without losing results or paid units. |
 | [`failure-guard`](skills/engineering/failure-guard/SKILL.md) | Guards against the 100 documented ways AI models and agents fail (researcher-sourced list, 2023-2026). |
 | [`format-check`](skills/engineering/format-check/SKILL.md) | Judge whether an idea fits the format the user named (CTF, workshop, talk, blog post, social post, research paper, product) before building anything, and say… |
 | [`napkin`](skills/engineering/napkin/SKILL.md) | Maintain a per-repo napkin as a continuously curated runbook (not a session log). |
 | [`playwright-skill`](skills/engineering/playwright-skill/SKILL.md) | Complete browser automation with Playwright. |
-| [`ponytail`](skills/engineering/ponytail/SKILL.md) | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. |
 | [`ponytail-audit`](skills/engineering/ponytail-audit/SKILL.md) | Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. |
 | [`ponytail-debt`](skills/engineering/ponytail-debt/SKILL.md) | List every shortcut: comment (and older ponytail: ones) as a debt ledger. |
 | [`ponytail-gain`](skills/engineering/ponytail-gain/SKILL.md) | Show ponytail's measured savings (code, cost, speed) from the benchmark. |
 | [`ponytail-help`](skills/engineering/ponytail-help/SKILL.md) | Quick reference for ponytail levels, skills and commands. |
 | [`ponytail-review`](skills/engineering/ponytail-review/SKILL.md) | Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. |
+| [`ponytail`](skills/engineering/ponytail/SKILL.md) | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. |
 | [`precision`](skills/engineering/precision/SKILL.md) | Kills imprecise, hedged, filler, and implied-falsehood language. |
 | [`reality-grounded-product-engineering`](skills/engineering/reality-grounded-product-engineering/SKILL.md) | Ground consequential product, hardware, budgeting, procurement, UX, research, creative invention, and implementation decisions in the user's actual starting… |
 | [`test-driven-development`](skills/engineering/test-driven-development/SKILL.md) | Use when implementing any feature or bugfix, before writing implementation code |
