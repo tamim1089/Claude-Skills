@@ -175,7 +175,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | Skill | What it does |
 | --- | --- |
 | [`agent-commander`](skills/engineering/agent-commander/SKILL.md) | Decide when to spawn a subagent, write it a complete brief (goal and why, the user's words, exact deliverables, what is known or ruled out, files to read, the… |
-| [`brave-cdp`](skills/engineering/brave-cdp/SKILL.md) | Read, screenshot and crawl web pages in your own Brave over the Chrome DevTools Protocol, using a private copy of the profile so logins work and open windows stay untouched. |
+| [`brave-cdp`](skills/engineering/brave-cdp/SKILL.md) | Read, screenshot and crawl web pages in the user's real Brave over the Chrome DevTools Protocol, using a private copy of their profile so logins work and… |
 | [`colab-gpu`](skills/engineering/colab-gpu/SKILL.md) | Runs work on Google Colab GPUs from the terminal with the colab command, without losing results or paid units. |
 | [`failure-guard`](skills/engineering/failure-guard/SKILL.md) | Guards against the 100 documented ways AI models and agents fail (researcher-sourced list, 2023-2026). |
 | [`format-check`](skills/engineering/format-check/SKILL.md) | Judge whether an idea fits the format the user named (CTF, workshop, talk, blog post, social post, research paper, product) before building anything, and say… |

@@ -44,7 +44,10 @@ def stop(quiet=False):
             if not alive(s["pid"]): break
             time.sleep(.1)
         else: os.killpg(s["pid"], signal.SIGKILL)
-    if os.path.basename(s["dir"]).startswith(PREFIX): shutil.rmtree(s["dir"], ignore_errors=True)
+    if os.path.basename(s["dir"]).startswith(PREFIX):   # helper processes can write Local State back while they quit
+        for _ in range(12):
+            shutil.rmtree(s["dir"], ignore_errors=True); time.sleep(.25)
+            if not os.path.exists(s["dir"]) and subprocess.run(["pgrep", "-f", os.path.basename(s["dir"])], stdout=subprocess.DEVNULL).returncode: break
     os.remove(STATE)
     quiet or print("stopped, copy deleted:", not os.path.exists(s["dir"]))
 
