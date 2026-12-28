@@ -5,7 +5,7 @@
     ie.use("readme")                      # or col1, col2, slide
     fig, ax = ie.panels(2, 2, height=5)
     ie.tag(ax[0, 0], "a", "what this panel shows")
-    ie.save(fig, "out/name")              # writes .svg, .pdf and .png, stops on errors
+    ie.save(fig, "out/name", claim="...", wrong_if="...")     # stops on errors
 """
 import itertools
 import os
@@ -135,7 +135,7 @@ def _texts(fig, r):
     return out
 
 
-def check(fig):
+def check(fig, idea=False):
     """Return (errors, warnings). Errors are faults a reader would see. Warnings need your eyes."""
     err, warn = [], []
     fig.canvas.draw()
@@ -173,6 +173,11 @@ def check(fig):
                 if hit:
                     warn.append(f"a line or point runs through {name(t)}")
                     break
+        for q in ax.patches:                                         # a label may sit inside or outside a shape, never across its edge
+            path = q.get_transform().transform_path(q.get_path())
+            for t, b in T:
+                if t.axes is ax and not hasattr(t, "_ie_ok") and path.intersects_bbox(b.padded(-d), filled=False):
+                    warn.append(f"the edge of a shape runs through {name(t)}")
         for c in ax.collections:
             off = c.get_offsets()
             if len(off) and type(c).__name__ == "PathCollection":
@@ -193,14 +198,22 @@ def check(fig):
                 if nums and not A.get_label().get_text().split("\n(")[0].strip():
                     warn.append(f"numbers on the {n} axis have no name or unit")
     for title, a in getattr(fig, "_ie_boxes", []):
-        if not (a.lines or a.patches or a.collections or a.images or a.texts):
+        if not idea and not (a.lines or a.patches or a.collections or a.images or a.texts):
             err.append(f"block {title!r} holds only words, so draw what it does to the example")
     return list(dict.fromkeys(err)), list(dict.fromkeys(warn))
 
 
-def save(fig, path, force=False):
-    """Check, then write path.svg, path.pdf and path.png (300 dpi)."""
-    err, warn = check(fig)
+def save(fig, path, claim, wrong_if, position=None, force=False):
+    """Check, then write path.svg, path.pdf, path.png (300 dpi) and path.note.txt.
+
+    claim     what the figure says, as one sentence that could be false
+    wrong_if  what the reader would see in this figure if the claim were false
+    position  for a figure of an idea: what up, right, inside or near means. Giving it allows blocks with only words.
+    """
+    err, warn = check(fig, idea=bool(position))
+    for label, said in (("claim", claim), ("wrong_if", wrong_if)) + ((("position", position),) if position else ()):
+        if len(said.split()) < 5:
+            err.append(f"{label} needs a full sentence, got {said!r}")
     for w in warn:
         print(f"{os.path.basename(path)}: look at this: {w}")
     for e in err:
@@ -215,5 +228,7 @@ def save(fig, path, force=False):
     fig.savefig(path + ".svg", dpi=300, metadata={"Date": None})
     fig.savefig(path + ".pdf", dpi=300, metadata={"CreationDate": None})
     fig.savefig(path + ".png", dpi=300)
+    with open(path + ".note.txt", "w") as f:
+        f.write(f"Claim: {claim}\nWrong if: {wrong_if}\n" + (f"Position means: {position}\n" if position else ""))
     plt.close(fig)
     print(f"{os.path.basename(path)}: written, {len(warn)} thing(s) to look at")

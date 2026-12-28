@@ -1,4 +1,6 @@
-# Block pictures by subject
+# Evidence and ideas by subject
+
+## Evidence: what goes inside the blocks
 
 Pick one real case and show it at each step. The last column is the part people forget.
 
@@ -19,3 +21,18 @@ Two tests for a block picture:
 
 1. It would look different if the input were different.
 2. A reader could point at the part that this step changed.
+
+## Ideas: what the structure can say
+
+| Subject | An idea worth drawing | Thought | What position means |
+|---|---|---|---|
+| Software | a cache trades memory for time, and one corner is impossible | space of choices | right is more memory, up is slower |
+| AI model | memorising and learning give the same score on old questions and part ways on new ones | distinction | the twins differ only in the question asked |
+| Security | "nothing found" and "nothing checked" print the same message | distinction | left and right are two files, the message row is identical |
+| Radar | a longer wave passes through more wall and sees less detail | space of choices | right is a longer wave |
+| Biology | a drug and the resistance to it feed each other | cause and feedback | around the loop is time |
+| Physics | a falling apple and the orbiting moon are one motion | levels, change of view | farther out is a faster throw |
+| Mathematics | adding odd numbers builds squares, because each one wraps the last | proof | outward is the next number |
+| Business | growing sales can empty the bank account | cause and feedback | up is cash, right is time |
+| History | the same event in two accounts, and the days that neither covers | unknowns | right is time, blank is unrecorded |
+| Law | a rule, its exception, and the exception to that | levels | inside means the narrower rule wins |

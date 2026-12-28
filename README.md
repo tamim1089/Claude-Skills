@@ -154,7 +154,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`brag`](skills/design/brag/SKILL.md) | Turn the current project website into a short, polished, shareable launch video using Hyperframes. |
 | [`cognitive-slides`](skills/design/cognitive-slides/SKILL.md) | Build technical teaching decks from cognitive-load and assertion-evidence research: claim headlines, one figure per slide, and no bullet walls. Also audits an existing `.pptx`. |
 | [`engineer-scientific-slides`](skills/design/engineer-scientific-slides/SKILL.md) | Research, design, write, and verify engineering and scientific slide decks, teaching presentations, design reviews, lab walkthroughs, technical talks, and… |
-| [`ieee-visuals`](skills/design/ieee-visuals/SKILL.md) | Make figures, diagrams and paper-style pages with an IEEE journal look in which every part shows real evidence, so the visual is rich and carries an argument. |
+| [`ieee-visuals`](skills/design/ieee-visuals/SKILL.md) | Make figures of ideas and of data in an IEEE journal look, then judge them harshly. |
 | [`interface-design`](skills/design/interface-design/SKILL.md) | Design and critique user interfaces, visual systems, and interaction flows with research-backed rules. |
 | [`motion-advanced`](skills/design/motion-advanced/SKILL.md) | Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate),… |
 | [`motion-foundations`](skills/design/motion-foundations/SKILL.md) | Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. |

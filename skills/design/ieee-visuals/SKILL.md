@@ -1,61 +1,86 @@
 ---
 name: ieee-visuals
-description: Make figures, diagrams and paper-style pages with an IEEE journal look in which every part shows real evidence, so the visual is rich and carries an argument. Use when the user asks for IEEE style, paper-like, intellectual, expressive or rich visuals, says a figure looks cheap or generic, or needs a system or pipeline diagram, a "how it works" figure, or figures for a README, paper, thesis, web page or slide on any subject (software, AI, security, radar, biology, business, history). Includes a Matplotlib style with size profiles and a check that stops boxes with only words, touching labels and tiny text.
+description: Make figures of ideas and of data in an IEEE journal look, then judge them harshly. Covers evidence, mechanisms, arguments and proofs, distinctions, trade-offs, analogies, unknowns, and one idea seen at several levels of abstraction. Use when the user asks for IEEE style, paper-like, intellectual, expressive, conceptual, abstract or rich visuals, wants to draw an idea, theory, framework or argument, says a figure looks cheap, generic or shallow, or needs a system diagram or "how it works" figure for a README, paper, thesis, web page or slide on any subject. Includes a Matplotlib style with size profiles, a check that refuses weak figures, and review tests that reject fake-deep diagrams.
 ---
 
 # IEEE visuals
 
-A plain chart in a Times font is still a plain chart. In a good journal figure, the reader can see the thing happen and check the claim. This skill gives a method for that, a style file, and a check.
+A figure can show measurements. It can also show why something must be true, what separates two things people confuse, or how one small case and a general law are the same thought. This skill draws both kinds in an IEEE journal look. It treats every draft as rejected until the draft passes the review in step 6.
 
-Look at `examples/before-after.png` first. Both sides hold the same facts about gzip. On the left each box names a step. On the right each box shows what the step did to one real file.
+Look at three examples first:
+- `examples/before-after.png`: the same facts as boxes with words, and as boxes with evidence.
+- `examples/ladder.png`: one idea climbing four levels, from a line of text to a law.
+- `examples/proof.png`: an argument with nothing measured in it.
 
 ## The rule
 
-**Every part shows its own evidence.** Cover the words with your hand. The reader should still see what each step does to the example.
+**Every part carries meaning that its words alone do not.**
 
-## Step 1: write the argument
+- In a figure of **data**, that meaning is evidence. Each block shows what the step did to a real example.
+- In a figure of an **idea**, that meaning is structure: what is inside what, what comes before what, what touches, what is missing. Shannon's 1948 diagram of a communication system is boxes with words. It works because noise has its own box and enters at one place, and that placement is the idea.
 
-Load `visual-choice` to decide whether a figure is needed and which form fits. Then answer these in your notes, one line each, before any drawing:
+## Step 1: name the thought
 
-1. **Question and answer.** What does the reader want to know, and what is the answer with its number?
-2. **One real example.** Which single input goes through the whole figure? A sentence, a file, a patient, an invoice, a battle.
-3. **Mechanism.** What does each step change, and what does it pass on?
-4. **Rule.** What decides the outcome? Write the equation or the condition with its real constants.
-5. **Other choices.** What else was tried, and what is the usual choice?
-6. **Failure.** Where does it stop working?
-7. **Status.** Is each number measured, simulated, calculated or from a source?
+Load `visual-choice` to decide whether a figure is needed. Then pick one row. A figure that needs two rows is usually two figures.
 
-If lines 2 to 4 have no real material, get it first: run the code, measure, open the source. If it cannot be had, draw a schematic and write "schematic" in the caption. Never invent data to fill a box.
+| Thought | The reader asks | Draw | Reject it if |
+|---|---|---|---|
+| Evidence | What happened? | every case as a mark, with the rule through them | only the average is shown |
+| Mechanism | How does it work? | one real example changing at each step | the steps are only named |
+| Argument or proof | Why must it be true? | the case that would break it, with nowhere to go | the reader still has to trust you |
+| Distinction | How are these two different? | both drawn the same except for the one difference | more than one thing differs |
+| Levels | What is this a case of? | the same thing at each level, joined by a thread | the levels are different topics |
+| Space of choices | What else could it be? | two axes that trade against each other, with the empty and impossible regions marked | the axes were picked so your thing wins |
+| Cause and feedback | Why does it keep happening? | the loop, each arrow marked "more" or "less" | the arrows only mean "related" |
+| Analogy | What is it like? | both sides with matching parts joined, and the part that has no match | no mismatch is shown |
+| Change of view | How else can I see it? | one object drawn twice, with the same parts linked | it looks like two objects |
+| Unknowns | What don't we know? | the edge of what was checked, in its own mark | the gap looks like everything else |
 
-## Step 2: choose what makes it intellectual
+## Step 2: choose the level of abstraction
 
-Use the ones the argument needs. Three good ones beat all eight.
+A weak idea figure often sits at one level. If it is only concrete, the point stays hidden. If it is only abstract, a reader cannot check it. Write the ladder in your notes:
 
-| Move | Draw | In the gzip example |
-|---|---|---|
-| A picture in every block | the signal, image, table or shape at that step, from the real run | bytes, copy arcs, symbol counts, codes, bits |
-| One example all the way through | the same input in every panel, on a shared axis when it unfolds in time | one licence text from first byte to last bit |
-| Arrows that say what moves | the symbol, unit or rate next to the arrow | "letters and (length, distance) pairs" |
-| The rule on top of the data | the threshold or equation drawn through the points it decides | the line l = -log2 p through 96 symbols |
-| The other choices | every setting tried, with the chosen one and the usual one marked | nine gzip levels, bzip2 and xz |
-| The failure | the input that breaks it, or what a simpler rule would have done | random bytes: 0% saved |
-| All the cases | each case as a mark, with the count, before any average | all 4,281 copies |
-| One set of names | the same symbol in the figure, the equation and the code | p and l |
+| Level | Example | True for | Forgets |
+|---|---|---|---|
+| Instance | the spaces in one licence text | this file | nothing |
+| Pattern | how often each symbol appears | any text with these counts | the order |
+| Rule | the tree of codes | any 96 things with these shares | which letter it is |
+| Principle | surprise = -log2 p | anything uncertain | that it was text |
 
-`references/evidence-by-field.md` lists what to put inside the blocks for other subjects.
+- Show at least two levels, one that the reader can touch and one that explains it.
+- **Keep one thread.** The same object appears at every level, in red, and a line joins it. If it has to become a different object on the way up, the abstraction is false.
+- **Say what each step up forgets.** An abstraction that forgets nothing explains nothing.
+- **Come back down.** At the top, show a case from another field that the principle also covers. A coin and a die sit on the same curve as the space.
 
-## Step 3: make it expressive
+## Step 3: write the claim before drawing
 
-Expressive has an exact meaning here. Mackinlay (1986) calls a graphic expressive when it can say the facts you want to say. Add facts to make a figure richer. Decoration adds none.
+One line each:
 
-- **Let the subject be the drawing.** For text, set the text. For hands, draw the tracked hand. For a house, draw its walls. For 135 files, draw 135 squares.
-- **Shape the figure like the subject.** Two inputs make two columns. Time makes stacked panels on one axis. A loop closes. A part inside another is drawn inside it.
-- **Give one thing the red.** Red marks the choice, the path or the limit the figure is about. Blue is the data or the second series. Ink is everything else. Keep these meanings through the whole set.
-- **Give the answer the most space.** Setup panels are small. The panel that answers the question is the largest or comes last.
-- **Put a dense panel beside a quiet one.** The eye needs a place to start.
-- **Show the surprise.** Find the one thing in the data that a reader would not guess, and label it on the figure. Gzip starts many copies in the middle of a word.
+1. **Claim.** One sentence that could be false.
+2. **Wrong if.** What would this figure look like if the claim were false? If it would look the same, it is decoration.
+3. **Position.** What do up, right, inside and near mean here? Readers give them a meaning even when you do not.
+4. **Example.** The one real input or case that runs through the figure.
+5. **Rule.** What decides the outcome, with its real constants.
+6. **Counterexample.** The case that breaks the idea, or the choice that was rejected.
+7. **Words.** What the drawing cannot say. Negation, force, "what if" and "must" are hard to draw without confusion, so write them.
+8. **Status.** Measured, simulated, calculated, from a source, or an idea with nothing measured.
 
-## Step 4: build it
+If a data figure has no real material, get it first. Never invent data. For an idea, say in the caption that it is a schematic.
+
+## Step 4: make it expressive
+
+Expressive here means the figure says all of its facts. Add meaning to make it richer. Decoration adds none.
+
+- **Let the subject be the drawing.** For text, set the text. For hands, draw the tracked hand. For 135 files, draw 135 squares.
+- **Shape the figure like the thought.** Two inputs make two columns. A contrast makes twins. A loop closes. A dead end stops. More general sits higher.
+- **Mark by nature.** Lines connect and suggest a trend. Boxes separate. Arrows say one side acts on the other. Join the average heights of men and women with a line and some readers see "as you get more male, you get taller".
+- **Give one thing the red.** Red marks what the figure is about. Blue is the data or the second series. Ink is everything else. Keep these meanings through the whole set.
+- **Give the answer the most space,** and put a quiet part beside a dense one.
+- **Show the surprise.** Find what a reader would not guess and label it. Gzip starts many copies in the middle of a word.
+
+Moves that add intellect, three at most: a picture in every block, arrows that name what moves, the rule drawn on the data, the rejected choices, the failure, all the cases, the same symbol in figure, equation and code. `references/evidence-by-field.md` gives evidence and ideas to draw in ten subjects.
+
+## Step 5: build it
 
 ```python
 import os, sys
@@ -69,13 +94,15 @@ a.plot(wave, color=ie.INK, lw=.5)                    # the picture inside the bl
 b = f.box(3.48, .1, 2.86, 1.18, "Spectrum", "80 bands")
 b.imshow(mel, cmap=ie.MAP, aspect="auto", origin="lower")
 f.link(a, b, "$y(t)$")
-ie.save(f.fig, "docs/fig/system")                    # checks, then writes .svg, .pdf and .png
-
-fig, ax = ie.panels(1, 2, height=2.6)                # plots with lettered captions
-ie.tag(ax[0], "a", "what this panel shows")
+ie.save(f.fig, "docs/fig/system",
+        claim="The spectrum separates the voice from the hum.",
+        wrong_if="the bright bands in the second block sat on top of each other")
 ```
 
-`examples/gzip_example.py` is a full script to copy from. `examples/detail.png` is its second figure.
+- `ie.panels(rows, cols, height)` makes plots, and `ie.tag(ax, "a", "text")` adds the lettered caption.
+- For an idea, add `position="up means true for more cases"` to `ie.save`. That allows blocks with only words, because structure is now doing the work.
+- `ie.save` writes .svg, .pdf, .png and a note with the claim. It refuses a figure with no claim, cut-off text, touching labels, text under the size limit, or a data block with only words.
+- Copy from `examples/gzip_example.py` for data and `examples/ideas_example.py` for ideas.
 
 | Profile | Width | Body text | For |
 |---|---|---|---|
@@ -84,48 +111,46 @@ ie.tag(ax[0], "a", "what this panel shows")
 | `readme` | 6.4 in | 11 pt | GitHub and web pages, still readable on a phone |
 | `slide` | 12 in | 20 pt | a 13.33 in slide |
 
-Draw at the final size and never scale a figure afterwards, because the text scales with it.
+**House style.** STIX or Times type on white. Ink `#111111`, blue `#00629b`, red `#c4381a`. Thin frame with ticks pointing in, lettered captions, labels placed on the lines. No grid, shadow, gradient or rounded card. Axis names in words with the unit in brackets: "time (ms)". Red and blue print as the same grey, so series also differ in dash, width or marker. Draw at final size and do not scale afterwards.
 
-**House style.** STIX or Times type. White ground. Ink `#111111`, blue `#00629b`, red `#c4381a`, white-to-blue map for images. Thin frame on all four sides with ticks pointing in. Lettered captions under the panels. No grid, shadow, gradient, rounded card or legend box. Label lines directly when there is room. Name every axis in words with its unit in brackets: "time (ms)".
+The method also works in TikZ, SVG, D3 and slides. For a web page that reads like a paper, start from `assets/paper.css`.
 
-**Red and blue turn into the same grey in print.** Any two series that matter also differ in dash, width or marker.
+## Step 6: review it harshly
 
-**Other tools.** The rules hold in TikZ, SVG, D3 and slide software. For a web page that reads like a paper, start from `assets/paper.css`: Times type, two columns on a laptop, one on a phone, numbered figures and references.
+Start from **reject**. Look at the PNG at its real size and at phone width. Write a verdict for each test with the place in the figure that proves it. One failure means redraw.
 
-**Caption.** First sentence: what the reader sees. Then the method, the count and the status of the numbers ("measured on one laptop, best of 15 runs"). Then the source.
+1. **Cover the words.** Can you still tell what kind of thought it is?
+2. **Swap two labels.** If the figure still looks right, its position and shape say nothing.
+3. **Delete each part.** If no meaning is lost, the part goes.
+4. **Make the claim false.** Would the figure change? Where? A point calculated from the law it is meant to support can never miss, so plot the measured value.
+5. **Read every arrow aloud** as "A does this to B". If the sentence is false or has no verb, the arrow goes.
+6. **Move something up, or inside.** Does that change the meaning? If not, that direction is unused and readers will invent a meaning for it.
+7. **Find the unwritten fact.** Name one thing a reader can work out that no label says. If there is none, a sentence would have done the job.
+8. **Attack it.** Write the harshest true sentence a hostile expert could say about it. Fix it, or put the limit in the caption.
 
-## Step 5: check, then look
+Then report `reject`, `redraw` or `keep`, with reasons and no praise. Be hard on the figure and civil to the person. The script finds collisions and small text. It cannot tell that an arrow is a lie, so the tests above are yours to run.
 
-`ie.save` refuses to write a figure with an error: text cut off, labels touching, text under the size limit, or a block with only words. It prints warnings for marks under labels, series that match in grey, unnamed axes and small text on a phone. If a label sits on a mark on purpose, wrap it in `ie.fine(...)` after looking.
+### Fake depth
 
-Passing the check does not make a figure good. Open the PNG at its real size and at phone width, and answer these from the picture:
+These shapes look intellectual and often say nothing. Each needs to pass its question.
 
-- [ ] With the words covered, can I tell what each step does?
-- [ ] Can I follow the one example from the first block to the last?
-- [ ] Can a reader check the rule against the points?
-- [ ] Is there a mark for what was rejected or what fails?
-- [ ] Is the answer the first thing I see?
-- [ ] Does every mark come from data, code or a source I can name?
-- [ ] Would removing any part lose a fact? If no fact is lost, remove it.
-
-Fix and render again until every answer is yes or has a reason.
-
-## When to stop or choose something else
-
-- One fact goes in a sentence. Exact values to look up go in a table.
-- A project's own style file, brand or slide rules win over this house style. The method in steps 1 to 3 still applies.
-- For a real IEEE submission, check the journal's current author page. Sizes and file rules differ between journals.
-- This is a style. Do not add the IEEE logo or a layout that suggests IEEE published the work.
-
-## Mistakes seen while making this
-
-| Mistake | Fix |
+| Shape | Question that kills it |
 |---|---|
-| Changed the font and called it IEEE | go back to step 1, the evidence is missing |
-| A decorative picture in a block (icon, brain, gear) | draw the data at that step |
-| A different example in each panel | one input, all panels |
-| Every panel the same size and weight | enlarge the answer, quiet the rest |
-| Invented wiggles that look like a signal | use the recorded signal or write "schematic" |
-| 4,000 dots saved as vector shapes, 3 MB | `ie.save` turns dense dots into pixels |
+| Pyramid | Does each level rest on the one below, and does width mean an amount? |
+| Venn circles | Can you name a real thing in every region, including the empty ones? |
+| Two-by-two | Can something sit in the corner you dislike and still be right for someone? |
+| Circle of arrows | Does the last step cause the first? |
+| Stack of layers | What breaks if two layers trade places? |
+| Iceberg | How do you know what is under the water? |
+| A web where all parts connect | Which single link matters most, and what happens when it is cut? |
+| Brain, gear, light bulb | What fact does it carry? |
 
-Sources and what was checked: `references/sources.md`. Related skills: `visual-choice` picks the form, `scientific-visualization` covers journal export and uncertainty, `paper-figure` covers LaTeX inclusion, `slide-guard` covers decks.
+## When to choose something else
+
+- One fact goes in a sentence. Exact values go in a table.
+- If the thought is a denial, a condition or a promise, write it, and draw only the cases it separates.
+- A project's own style file, brand or slide rules win over this house style. The method and the review still apply.
+- For a real IEEE submission, check the journal's current author page.
+- This is a style. Do not add the IEEE logo or suggest that IEEE published the work.
+
+Sources and what was checked: `references/sources.md`. Related skills: `visual-choice` picks the form, `recursive-abstraction` builds the ladder, `scientific-visualization` covers journal export, `slide-guard` covers decks.

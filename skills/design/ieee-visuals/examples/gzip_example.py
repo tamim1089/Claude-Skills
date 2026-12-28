@@ -154,7 +154,8 @@ def flow():
     f.link(c, d, "$n_s$")
     f.link(d, e, "code of $s$, $l_s$ bits")
     f.link(e, g, "bits")
-    ie.save(f.fig, os.path.join(OUT, "flow"))
+    ie.save(f.fig, os.path.join(OUT, "flow"), "gzip makes this text a third of its size by copying repeats and shortening common symbols.",
+            "the output block still showed a pattern, or the red bar were as long as the white one")
 
 
 def detail():
@@ -234,11 +235,13 @@ def detail():
     e.set(xlim=(0, 100), ylim=(0, 112), xlabel="letters replaced by random bytes (%)", ylabel="size left (%)")
     print("random:", [round(s, 2) for s in sizes])
     ie.tag(e, "e", "where it stops working")
-    ie.save(f, os.path.join(OUT, "detail"))
+    ie.save(f, os.path.join(OUT, "detail"), "gzip's codes sit close to the ideal length, and the gain disappears as the text turns random.",
+            "the circles in (c) lay far from the red line, or the curve in (e) stayed low at 100% random")
 
 
-os.makedirs(OUT, exist_ok=True)
-ie.use("readme")
-before()
-flow()
-detail()
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    ie.use("readme")
+    before()
+    flow()
+    detail()
