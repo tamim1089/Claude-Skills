@@ -1,0 +1,33 @@
+body { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; background: #fff; color: #111;
+       font: 17px/1.45 "Times New Roman", "Liberation Serif", Tinos, Times, serif; }
+header { text-align: center; margin-bottom: 28px; }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 400; line-height: 1.15; margin: 0 auto 12px; max-width: 20em; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 400; font-variant: small-caps; letter-spacing: .03em; text-align: center; margin: 0 0 8px; column-span: all; }
+h3 { font-size: 17px; font-weight: 400; font-style: italic; margin: 12px 0 2px; break-after: avoid; }
+h3:first-of-type { margin-top: 0; }
+p { margin: 0 0 8px; hyphens: auto; }
+section { margin-bottom: 28px; }
+a { color: #00629b; }
+kbd { font: inherit; font-weight: 700; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; border-block: 1px solid #111; font-size: 16px; break-inside: avoid; margin: 0 0 8px; }
+caption { font-size: 15px; font-variant: small-caps; padding-bottom: 6px; }
+th { text-align: left; font-weight: 400; font-style: italic; border-bottom: 1px solid #111; }
+th, td { padding: 3px 12px 3px 0; vertical-align: top; }
+ul, ol { margin: 0; padding-left: 1.4em; }
+li { margin-bottom: 4px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+.figs { display: grid; gap: 24px 28px; margin-top: 16px; }
+.refs { font-size: 15px; }
+.refs ol { list-style: none; padding: 0; counter-reset: r; }
+.refs li { counter-increment: r; padding-left: 2em; text-indent: -2em; break-inside: avoid; }
+.refs li::before { content: "[" counter(r) "]"; display: inline-block; width: 2em; text-indent: 0; }
+@media (min-width: 800px) {
+  section { columns: 2; column-gap: 28px; }
+  .figs { grid-template-columns: 1fr 1fr; column-span: all; }
+  section p { text-align: justify; }
+  section.one { columns: 1; }
+  p.one { column-span: all; }
+  .one { max-width: 44em; margin-inline: auto; }
+}
