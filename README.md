@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 164 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 165 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -143,7 +143,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`writing-approach`](skills/writing/writing-approach/SKILL.md) | Eighty principles for educational, human, teaching-first writing: build the mental model before the machinery, move concrete-to-symbolic, anchor to what the… |
 | [`writing-pipeline`](skills/writing/writing-pipeline/SKILL.md) | The end-to-end pipeline for writing or revising any serious teaching text (book chapter, section, lab, explainer) in Data Structures Under Attack, my-notes, or… |
 
-## Design, motion, and presentations (24)
+## Design, motion, and presentations (25)
 
 | Skill | What it does |
 | --- | --- |
@@ -162,6 +162,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`motion-patterns`](skills/design/motion-patterns/SKILL.md) | Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on… |
 | [`remotion-motion-graphics`](skills/design/remotion-motion-graphics/SKILL.md) | Build animated motion graphics as real video with Remotion (React-based programmatic video) — title cards, lower thirds, logo stings, badges, stat reveals,… |
 | [`screenshot-to-code`](skills/design/screenshot-to-code/SKILL.md) | Convert UI screenshots into working HTML/CSS/React/Vue code. |
+| [`shadow-reel`](skills/design/shadow-reel/SKILL.md) | Make a vertical shadow-puppet reel (Instagram, Shorts, TikTok) that tells a story from any culture, with one narrator, burned-in subtitles in the scene's… |
 | [`slide-guard`](skills/design/slide-guard/SKILL.md) | Use when making, editing or reviewing slides in any project (Slidev decks, *slides*.md, a .md in a slides/ folder, or their CSS). |
 | [`slidev-ultimate`](skills/design/slidev-ultimate/SKILL.md) | Build serious technical slide decks in Slidev: IEEE and conference register, dense with real information, illustrated with figures taken from published sources… |
 | [`stageshow`](skills/design/stageshow/SKILL.md) | Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. |
