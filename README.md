@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 163 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 164 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -143,7 +143,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`writing-approach`](skills/writing/writing-approach/SKILL.md) | Eighty principles for educational, human, teaching-first writing: build the mental model before the machinery, move concrete-to-symbolic, anchor to what the… |
 | [`writing-pipeline`](skills/writing/writing-pipeline/SKILL.md) | The end-to-end pipeline for writing or revising any serious teaching text (book chapter, section, lab, explainer) in Data Structures Under Attack, my-notes, or… |
 
-## Design, motion, and presentations (23)
+## Design, motion, and presentations (24)
 
 | Skill | What it does |
 | --- | --- |
@@ -152,6 +152,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`apple-liquid-glass`](skills/design/apple-liquid-glass/SKILL.md) | Apple's Liquid Glass design language (iOS 26 / macOS 26 HIG) made buildable on any platform: the content/chrome two-layer model, regular vs clear glass, real… |
 | [`awesome-design`](skills/design/awesome-design/SKILL.md) | A curated library of production-ready DESIGN.md system prompts organised by aesthetic family (brutalist, cinematic, data-dense, editorial, glass, indie, playful,… |
 | [`brag`](skills/design/brag/SKILL.md) | Turn the current project website into a short, polished, shareable launch video using Hyperframes. |
+| [`claude-wrapped`](skills/design/claude-wrapped/SKILL.md) | Use when someone says "claude wrapped", "/claude-wrapped", "my Claude Wrapped", "my year with Claude", "my year in Claude Code", or asks for a Spotify… |
 | [`cognitive-slides`](skills/design/cognitive-slides/SKILL.md) | Build technical teaching decks from cognitive-load and assertion-evidence research: claim headlines, one figure per slide, and no bullet walls. Also audits an existing `.pptx`. |
 | [`engineer-scientific-slides`](skills/design/engineer-scientific-slides/SKILL.md) | Research, design, write, and verify engineering and scientific slide decks, teaching presentations, design reviews, lab walkthroughs, technical talks, and… |
 | [`ieee-visuals`](skills/design/ieee-visuals/SKILL.md) | Make figures of ideas and of data in an IEEE journal look, then judge them harshly. |
