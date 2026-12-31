@@ -15,7 +15,7 @@ def record(text, out):
     full = out.replace("_raw.wav", "_full.wav"); voice.STYLE = STYLE
     if not os.path.exists(full): voice.ask("Callirrhoe" if "--callirrhoe" in sys.argv else "Charon", text, full, models=(MODEL,))
     assert os.path.exists(full), "no recording, probably the daily limit"
-    W = [w for g in WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4).transcribe(full, word_timestamps=True)[0] for w in g.words]
+    W = [w for g in WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2).transcribe(full, word_timestamps=True)[0] for w in g.words]
     k = lambda t: re.sub(r"[^a-z0-9]", "", t.lower()); want = [k(t) for t in text.split()]; got = [k(w.word) for w in W]; n = min(8, len(want))
     r, _, i = max((S(None, want[:n], got[i:i+n], False).ratio(), got[i] == want[0], -i) for i in range(len(got))); i = -i; assert r >= .6, ("cannot find the first words", got[:40])
     x, _ = sf.read(full); c = 0

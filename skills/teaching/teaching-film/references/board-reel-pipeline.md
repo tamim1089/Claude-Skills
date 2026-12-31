@@ -10,6 +10,7 @@ One folder per reel in `~/reels/`, the shared code in `engine/`, finished videos
 ./make.sh 03-name                 records the voice if the script changed, sets the pauses, opens stills of the whole reel
 ./make.sh 03-name 90              the same, with the whole reel under 90 seconds
 ./make.sh 03-name draft           a small rough video with the sound, to judge a change
+./make.sh 03-name all             voice, pauses, video and checks without stopping, when the drawings are already right
 ./make.sh 03-name video           makes the video, puts it in finished/ and opens it
 ```
 
@@ -142,6 +143,8 @@ All in `engine/`:
 | Render, 74 s video | 65 s |
 | Render, 109 s video | 99 s |
 | Voice, 463 words in 3 requests | about 2 minutes |
+| Voice, 438 words, the 3 requests one after another | 99 s |
+| The same, all 3 at once | about 65 s (47 s measured with a 3 s stand-in for Google's 19 s) |
 | Render, 139 s video with other jobs running | 145 s |
 | Render, 145 s video, on the laptop's graphics chip | 106 s |
 | Draft, 145 s video | 35 s |

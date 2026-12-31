@@ -7,6 +7,7 @@
 Blank lines split the text into lines. [pause 4] leaves 4 seconds of silence. Also writes voice.wav, voice.srt and voice.json (word times).
 Run it again after an edit and only the changed sections are recorded. --again records everything afresh."""
 import hashlib, json, os, re, subprocess, sys, types, wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 KIT = Path(__file__).resolve().parent / "python-dragon"
@@ -60,18 +61,21 @@ def narrator(L, lead, dst):
     import difflib, soundfile as sf
     sys.path.insert(0, str(KIT.parent)); sys.modules["script"] = types.SimpleNamespace(SECTIONS=[]); import charon
     from faster_whisper import WhisperModel
-    SR, parts = charon.SR, split(L); work = dst.with_name(dst.stem + "_parts"); work.mkdir(parents=True, exist_ok=True); os.chdir(work); dry = []
+    SR, parts = charon.SR, split(L); work = dst.with_name(dst.stem + "_parts"); work.mkdir(parents=True, exist_ok=True); os.chdir(work); todo = []
     for k, ids in enumerate(parts):
         text = "\n\n".join(L[i][0] for i in ids); mark = hashlib.sha256((charon.STYLE + text).encode()).hexdigest(); key, raw = Path(f"n{k}.key"), Path(f"n{k}_raw.wav")
         if "--again" in sys.argv or not raw.exists() or not key.exists() or key.read_text() != mark:
             full, asked = Path(f"n{k}_full.wav"), Path(f"n{k}.asked")
             if "--again" in sys.argv or not asked.exists() or asked.read_text() != mark: full.unlink(missing_ok=True)   # a take that failed the check is cut again, not recorded again
             for f in (raw, key): f.unlink(missing_ok=True)
-            asked.write_text(mark)
-            try: charon.record(text, str(raw))
-            except AssertionError as e: sys.exit(f"Part {k + 1}: {e}. Finished parts are kept, so run the same command again.")
-            key.write_text(mark)
-        dry.append(charon.shape(sf.read(raw)[0]))
+            asked.write_text(mark); todo.append((k, text, raw, key, mark))
+    def record(job):
+        k, text, raw, key, mark = job
+        try: charon.record(text, str(raw)); key.write_text(mark)
+        except AssertionError as e: return f"Part {k + 1}: {e}."
+    with ThreadPoolExecutor(3) as ex: bad = [e for e in ex.map(record, todo) if e]      # all parts at once: a reel's three take as long as the longest one
+    if bad: sys.exit(" ".join(bad) + " Finished parts are kept, so run the same command again.")
+    dry = [charon.shape(sf.read(f"n{k}_raw.wav")[0]) for k in range(len(parts))]
     y = np.concatenate(dry); sf.write("dry.wav", y, SR)
     norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); W = [(i, w) for i, (t, _) in enumerate(L) for w in t.split()]
     heard = [w for g in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe("dry.wav", word_timestamps=True)[0] for w in g.words]; T = [None] * len(W)
