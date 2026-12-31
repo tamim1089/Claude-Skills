@@ -142,6 +142,7 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 | Render, 109 s video | 99 s |
 | Voice, 463 words in 3 requests | about 2 minutes |
 | Render, 139 s video with other jobs running | 145 s |
+| Render, 145 s video, on the laptop's graphics chip | 106 s |
 | Draft, 145 s video | 35 s |
 | New sound on a finished 145 s video | 9 s |
 
