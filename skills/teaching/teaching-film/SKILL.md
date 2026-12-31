@@ -1,0 +1,170 @@
+---
+name: teaching-film
+description: Designs a teaching video so the viewer understands something new and can use it on a case the video never showed. Use before scripting any lesson, explainer, lecture clip, maths or science video, whiteboard lesson or course episode, and when a teaching video feels flat, confusing or forgettable. Gives the brief, the order of beats, the job of every picture, a script checker and a viewer test. For voice, animation, sound and rendering it hands over to video-maker.
+---
+
+# Teaching film
+
+A teaching video works when the viewer can do something afterwards that they could not do before: explain the idea, rebuild it from memory, and use it on a new case. Views, praise and "that was clear" do not show this. In one experiment (N=149), people who watched a wrong physics video felt they understood as well as people who watched the correct one, and came away with more wrong ideas (Kulgemeyer & Wittwer 2022).
+
+This skill covers the thinking before production and the test after it. `education` holds the learning evidence. `video-maker` holds the voice, tools, sound and rendering. Load `education` when the topic is new to you, and `video-maker` once the script passes.
+
+## The order
+
+| Step | You finish with | Do not go on until |
+| --- | --- | --- |
+| 1. Brief | six lines | the new-case question is written |
+| 2. Truth | a list of claims with sources | every number is sourced, measured or computed |
+| 3. The one picture | one drawing that can change | someone can see the cause in it with the sound off |
+| 4. Beats | a table, one row per beat | `check.py` passes |
+| 5. Rough cut | voice plus still drawings | one new viewer passes the test |
+| 6. Production | the film | each beat was looked at in the middle of its line |
+| 7. Test | scores from 3 to 5 new viewers | the failing beat is fixed |
+
+Steps 1 to 5 are cheap and decide most of the result. edX producers said planning mattered more than filming or editing (Guo, Kim & Rubin 2014). That was their opinion, supported by one pair of courses.
+
+## 1. The brief
+
+Answer in one plain sentence each. If a line is vague, the film will be too.
+
+1. **Question:** what does the viewer want to know by the tenth second?
+2. **Wrong idea:** what do they believe now, in their own words? Ask two real people if you can.
+3. **Case that breaks it:** what would their idea predict, and what happens instead?
+4. **Principle:** the one relation that explains it, with its cause.
+5. **New case:** a question the film never answers, which only someone with the principle gets right. Write it now, because it defines "understood".
+6. **Limit:** where does the principle stop being true?
+
+One principle per film. If you need two, make two films.
+
+## 2. Truth
+
+Read the original source for anything the film rests on. Give every claim one label:
+
+| Label | Means | In the film |
+| --- | --- | --- |
+| fact | measured, or read at its source | say it |
+| model | a simplification that works within limits | say "treat it as", and give the limit |
+| analogy | the same relation in something familiar | name what matches what, and where it breaks |
+| open | nobody is sure | say so, and give the rival views |
+
+An open question told honestly makes good material. Leaving something out is fine. Saying something false to make it easier is not.
+
+## 3. The one picture
+
+Find the quantity that decides the answer, then one picture where that quantity can be seen changing. Keep that picture for the whole film and change one thing at a time. New pictures are for comparing, or for proving that something is real.
+
+Each visual must do one of six jobs. If it does none, cut it, because extra material lowers learning (Mayer: d=0.86 for removing it).
+
+| Job | Good choice |
+| --- | --- |
+| orient | a map, the whole object, where we are in it |
+| reveal | cutaway, slow motion, macro shot, simulation of something invisible |
+| explain | a diagram that grows one part per spoken idea |
+| compare | same layout twice with one difference, both kept on screen |
+| demonstrate | the real thing filmed, or real software running |
+| prove | the original figure, page or data, with its source |
+
+- Labels sit on the part, and arrive with the word that names it.
+- One thing to look at. It moves, then holds still.
+- Go from real thing, to drawing, to symbol. An equation comes last and names what they have already seen.
+- Curves and motion are computed from the real numbers.
+
+**Writing maths by hand.** Khan-style drawing held people 1.5 to 2 times as long as slides or code screencasts in edX logs (Guo 2014, not a controlled trial). For learning, the visible hand mattered: watching a hand draw beat finished diagrams on new problems (d=0.35), and the same drawing with no hand did not (d=-0.16) (Fiorella & Mayer 2016, one topic). This owner does not want a hand on screen, so do not claim that the writing itself teaches. Make each stroke land on its spoken word, which is where the benefit without a hand has to come from. The pen is `~/Videos/handwriting/hand.js`. It takes Markdown and LaTeX.
+
+## 4. The beats
+
+This is the story shape. Beats can repeat, and the middle ones can swap.
+
+| Beat | What it does | Rule |
+| --- | --- | --- |
+| mystery | shows something real that does not fit | in the first 10 seconds, before any title, greeting or definition |
+| guess | asks the viewer to commit to an answer | then at least 3 seconds of silence, with nothing given away |
+| reveal | shows what really happens | only after a guess |
+| clash | says the wrong idea fairly, then the case it gets wrong | give the replacement cause straight after |
+| build | adds one part of the explanation | joined to the last beat by "so", "because" or "but" |
+| name | gives the word or symbol | after the thing has been seen |
+| apply | works a real case with real values | show why each step is taken, and one natural mistake |
+| limit | says where it stops being true | one sentence |
+| elsewhere | shows the same relation in another field | only if you can say what matches what |
+| recall | the viewer rebuilds the idea from memory | clear the picture first, then silence |
+| answer | answers the opening question using the principle | return to the opening shot |
+| new case | leaves the untaught question open | give the answer in the description or the next film |
+
+Why the wrong idea belongs in the film: videos that raised it beat a clear explanation by about 0.8 standard deviations, although viewers found one of them confusing (Muller et al. 2008, N=364). Show it once, correct it, and never leave it on screen alone.
+
+Recall belongs in the middle as well as at the end. Short tests between parts of a recorded lecture cut mind-wandering and improved learning (Szpunar, Khan & Schacter 2013).
+
+**Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, keep mystery, guess, reveal, one build and the answer.
+
+**Feeling.** The emotion comes from the problem: puzzled, then surprised, then relieved when it fits. Use silence at the guess and at the moment it fits. Music stays out of the hard part. No hype and no invented reactions.
+
+### Write the beats as a table, then check it
+
+```
+| beat | says | shows | job | label |
+| --- | --- | --- | --- | --- |
+| guess | How strong is gravity up there? [pause 4] | the station, an empty gauge beside it | orient | fact |
+```
+
+```sh
+python3 ~/.claude/skills/teaching-film/check.py beats.md
+```
+
+It checks the order, the pauses, the picture jobs, the labels, long gaps without a question, line length and total time at the locked voice speed (172 words a minute). It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
+
+Then read the script aloud. Cut any line the viewer could have predicted, and any line that would fit a different film.
+
+## 5. Rough cut first
+
+Put the voice over still drawings and show it to one person new to the topic before animating. A beat that fails as a still will fail as animation, and now it costs minutes to change.
+
+## 6. Production
+
+Hand over to `video-maker`: voice first, then motion on the words, then sound. Its locked lesson voice, taste notes and pitfalls apply.
+
+Craft choices follow the explanation:
+
+| Choice | Use it to |
+| --- | --- |
+| cut | start a new idea. Never cut in the middle of one |
+| camera move | show where a part sits in the whole |
+| colour | keep one meaning for the whole film |
+| light and contrast | make the thing to look at the brightest or darkest |
+| sound effect | mark the moment a cause acts |
+| stillness | give time to think after each change |
+
+## 7. Test it on people
+
+Find 3 to 5 people who do not know the topic. They watch once, then answer without the film. Do not ask if it was clear.
+
+1. What is the answer to the opening question, and why? (explain)
+2. Draw the main picture and say what changes. (rebuild)
+3. The new case from the brief. (use)
+4. What did you believe before, and what is wrong with it? (corrected)
+5. Is there anything else you now think is true? (catches a new wrong idea)
+
+Ask question 3 again a week later if you can, since memory straight after watching says little about what lasts.
+
+| Result | Fix |
+| --- | --- |
+| cannot explain | the principle never had its own beat, or the cause was missing |
+| explains but cannot rebuild | too many pictures. Keep one |
+| rebuilds but fails the new case | they learned the example. Add a second case that looks different, and compare the two |
+| keeps the wrong idea | the clash was too gentle, or no replacement cause followed |
+| gained a new wrong idea | an analogy or a drawing misled them. Add its limit or replace it |
+| stopped watching | look at the beat where they left. Usually no open question was running |
+
+With 3 to 5 people you find problems. You cannot claim "it works" as a percentage. Claude can play a confused beginner to find undefined words, but that does not count as a viewer.
+
+## Before you call it finished
+
+- The new-case question can be answered from the film, and the film does not answer it.
+- With the sound off, the cause is visible. With the picture off, the argument still holds.
+- Every number is explained out loud and has a source.
+- Fact, model, analogy and open question are told apart in the words.
+- Nothing could be removed without breaking a later beat.
+- Real people took the test, or the report says plainly that nobody has yet.
+
+## Sources
+
+Read on 31 December 2026. Full text: Guo, Kim & Rubin 2014, doi 10.1145/2556325.2566239 (four courses, 6.9 million sessions, observational). Abstracts only: Fiorella & Mayer 2016, doi 10.1037/edu0000065; Szpunar et al. 2013, doi 10.1073/pnas.1221764110; Kulgemeyer & Wittwer 2022, doi 10.1007/s10763-022-10265-7. From a search summary: Muller et al. 2008, *Journal of Computer Assisted Learning*. The Mayer figure and the learning laws come from `education/references/evidence.md`. The beat order, the 10-second rule, the 3-second pause and the checker's limits are our own settings, untested on our viewers.

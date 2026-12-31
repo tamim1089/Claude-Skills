@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 171 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 172 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -196,7 +196,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`unlazy`](skills/engineering/unlazy/SKILL.md) | Enforces completion discipline for substantial autonomous work by writing acceptance gates before execution, decomposing work with the Depth Tree, running… |
 | [`verification-before-completion`](skills/engineering/verification-before-completion/SKILL.md) | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output… |
 
-## Education and workshops (9)
+## Education and workshops (10)
 
 | Skill | What it does |
 | --- | --- |
@@ -208,6 +208,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`intellectual-connection`](skills/teaching/intellectual-connection/SKILL.md) | Teach a mechanism by showing the human, social or economic choice behind it, so a rule to memorise becomes a decision with reasons. |
 | [`organic-composition`](skills/teaching/organic-composition/SKILL.md) | Plan, draft and revise technical lessons so the subject decides the form of the explanation, with no fixed template. |
 | [`teaching-and-slides`](skills/teaching/teaching-and-slides/SKILL.md) | Build educational content that teaches instead of decorating: slides, lesson pages, course notes, technical explainers, tutorials, README walkthroughs. |
+| [`teaching-film`](skills/teaching/teaching-film/SKILL.md) | Designs a teaching video so the viewer understands something new and can use it on a case the video never showed. |
 | [`workshop-teaching`](skills/teaching/workshop-teaching/SKILL.md) | How to plan and teach a live, hands-on workshop (security, AI, any technical field) using proven learning research: productive failure, contrasting cases,… |
 
 ## Business and product strategy (15)
