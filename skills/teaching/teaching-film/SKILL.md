@@ -134,7 +134,7 @@ Why the wrong idea belongs in the film: videos that raised it beat a clear expla
 
 **No questions with a wait in them.** On 31 December 2026 the user cut the pauses for guessing and recalling: "its too long and not needed". The voice keeps talking. A question may appear when the next words answer it, or as the last line. Retrieval practice does help learning (Szpunar, Khan & Schacter 2013, a classroom lecture setting), so put a question in the description or a comment.
 
-**Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, use the opening fact, one build and the answer.
+**Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, use the opening fact, one build and the answer. Before any reel of about a minute, read `references/one-minute-reels.md`.
 
 **Feeling.** It comes from the problem itself, so never write it into the words.  Music stays out of the hard part. No hype and no invented reactions.
 

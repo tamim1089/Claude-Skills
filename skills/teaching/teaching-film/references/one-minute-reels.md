@@ -1,0 +1,59 @@
+# One-minute reels: what ThePrimeagen's shorts do
+
+Read this before writing or drawing any reel of about a minute. Studied on 31 December 2026 from the auto-captions of 32 shorts, plus ten frames from each of four of them. Views and speeds are counts from that day. The link between a habit and its views is our reading, since nobody tested it.
+
+## The shorts that explain something
+
+| Short | Views | Length | Words a minute | On screen |
+| --- | --- | --- | --- | --- |
+| This Is A Game Changer | 5.56 M | 43 s | 180 | one small function, edited live |
+| Programming Curves | 4.46 M | 51 s | 225 | three hand-drawn learning curves |
+| Magic Swap | 2.61 M | 48 s | 175 | not looked at |
+| AI Scuffed Programming | 2.37 M | 51 s | 185 | hand-drawn distributions |
+| Don't Make This Mistake | 1.88 M | 49 s | 227 | boxes, lines and arrows |
+
+Pure jokes also do well (Peak Production Code, 3.95 M in 14 s), so views alone don't show that an explanation worked.
+
+## The words
+
+1. **Start on the subject in the first sentence.** "Every language has a learning curve." "I just changed the way I program after doing it for 20 years." No greeting and no introduction.
+2. **Make one simple claim.** You could repeat it to a friend in one sentence: most code is bad, so a model trained on it gives you bad code.
+3. **Join the ideas.** Each step follows from the last with "so", "because", "and then", "now here's the problem". The refactoring short is one chain of "you go back here and you refactor".
+4. **Talk in long, connected sentences,** at 175 to 227 words a minute, without stopping for the viewer to answer.
+5. **Point with words.** "This", "right here", "looks like this", said while the pen or cursor is on that spot.
+6. **Go from easy to hard.** Go, then JavaScript, then Rust. The first case teaches how to read the drawing, so the last one needs no explaining.
+7. **Tell it from inside the experience.** "You're like, oh, this is easy. And then you try async."
+8. **Explain a needed term in the same breath,** then use it at once. XOR gets one plain sentence before the swap.
+9. **Say what you honestly think, and what you did about it.** They say Copilot's small bugs are why they dropped it.
+10. **Admit the cost or the doubt.** A crash means "either that I was wrong" or there is a bug to fix.
+11. **Be funny through the content.** The Rust curve ends in a scribble, and the advice is to learn Haskell. No joke is added from outside.
+12. **Stop when the point is made.** The last line is the result or a practical instruction. In these five there is no summary and no request to follow.
+
+## The picture
+
+1. **One drawing on pure black, in rough white lines.** Boxes don't close, lines wobble, and nothing is tidied up.
+2. **It grows while they talk.** The screen starts empty, and each mark arrives with the words it belongs to.
+3. **Earlier marks stay,** so the finished drawing holds the whole argument.
+4. **Labels are tiny:** "go", "JS", "Rust", "R". Sentences belong to the voice.
+5. **Simple shapes do the work:** a curve, a bracket, an arrow, a line across.
+6. **When space runs out, the canvas slides** and the drawing carries on beside the old one.
+7. **The small cursor stays visible,** so you can follow the hand.
+8. **When the subject is code, show the real code** and highlight only the line being discussed.
+9. **Face on top, drawing below, two short caption lines between them.**
+
+## What we do differently
+
+- Their captions are monospace and purple. Ours are a plain white sans.
+- They show their face. Our board reels are the board and the voice, unless the owner films themselves.
+- We add real evidence from the post: a picture dragged in, or a page with the exact words highlighted.
+- We take the way of explaining. The person's own opinions, stories and jokes have to come from the owner, so ask for them and never invent one.
+
+## Check a script before drawing
+
+- Does the first sentence already contain the subject?
+- Can the claim be said in one sentence?
+- Does every sentence follow from the one before?
+- Is there something the owner did, measured or thinks?
+- Does each mark on the board have a word it lands on?
+- Is there any line after the point is made? Cut it.
+- Does it fit in 60 seconds at the owner's own speaking speed?
