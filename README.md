@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 170 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 171 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -230,7 +230,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`problem-first`](skills/business/problem-first/SKILL.md) | Judges a startup or product idea by the customer's problem, not by how unique its technology is. |
 | [`requirements-discovery`](skills/business/requirements-discovery/SKILL.md) | Find the needs a request or plan left out before building or planning something. |
 
-## Reasoning and ideation (36)
+## Reasoning and ideation (37)
 
 | Skill | What it does |
 | --- | --- |
@@ -244,6 +244,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`distill-frameworks`](skills/thinking/distill-frameworks/SKILL.md) | Distills a large collection of papers, case studies, incident reports or research notes into a small framework of rules. |
 | [`epistemic-persistence-protocol`](skills/thinking/epistemic-persistence-protocol/SKILL.md) | Epistemic Persistence Protocol (EPP) — gives Claude calibrated backbone when holding positions under user pushback. |
 | [`far-connections`](skills/thinking/far-connections/SKILL.md) | Think past the literal subject. |
+| [`frame-loop`](skills/thinking/frame-loop/SKILL.md) | One way of thinking that sits under all the reasoning skills. |
 | [`goal-truth`](skills/thinking/goal-truth/SKILL.md) | How to reach the truth about the owner's actual goal and report it honestly, distilled from every rule, method, failure and correction in the ~/ai-bridge debates… |
 | [`grill-me`](skills/thinking/grill-me/SKILL.md) | A relentless interview to sharpen a plan, design, decision or research idea. |
 | [`heuristic-problem-solving`](skills/thinking/heuristic-problem-solving/SKILL.md) | Solve unfamiliar problems by working backward, relaxing constraints, solving auxiliary problems and checking the result. |
