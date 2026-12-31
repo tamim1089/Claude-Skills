@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 165 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 170 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -230,7 +230,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`problem-first`](skills/business/problem-first/SKILL.md) | Judges a startup or product idea by the customer's problem, not by how unique its technology is. |
 | [`requirements-discovery`](skills/business/requirements-discovery/SKILL.md) | Find the needs a request or plan left out before building or planning something. |
 
-## Reasoning and ideation (31)
+## Reasoning and ideation (36)
 
 | Skill | What it does |
 | --- | --- |
@@ -240,6 +240,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`beyond-the-hint`](skills/thinking/beyond-the-hint/SKILL.md) | Treat each piece of feedback as one sample of a bad decision: find the decision, sweep the whole work for every other case, and fix the cause. |
 | [`climb-and-branch`](skills/thinking/climb-and-branch/SKILL.md) | Before answering, climb from the literal request to the goal it serves and the class it belongs to, pick the highest class that still gives concrete actions… |
 | [`complexity-decomposition`](skills/thinking/complexity-decomposition/SKILL.md) | Separate weakly coupled subsystems, define contracts, integrate stable milestones, and test whole-system behavior. |
+| [`critical-thinking-partner`](skills/thinking/critical-thinking-partner/SKILL.md) | Acts as an intellectual sparring partner to critique, challenge, and refine thinking through Socratic questioning and alternative perspectives. |
 | [`distill-frameworks`](skills/thinking/distill-frameworks/SKILL.md) | Distills a large collection of papers, case studies, incident reports or research notes into a small framework of rules. |
 | [`epistemic-persistence-protocol`](skills/thinking/epistemic-persistence-protocol/SKILL.md) | Epistemic Persistence Protocol (EPP) — gives Claude calibrated backbone when holding positions under user pushback. |
 | [`far-connections`](skills/thinking/far-connections/SKILL.md) | Think past the literal subject. |
@@ -259,12 +260,16 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`recursive-abstraction`](skills/thinking/recursive-abstraction/SKILL.md) | Switch levels of representation, use disciplined self-application and diagonal constructions, and map conclusions back to concrete problems. |
 | [`scope-ceiling-first`](skills/thinking/scope-ceiling-first/SKILL.md) | Run BEFORE any ambitious, research, "make it the best", "top 1%", or multi-step build task, and before spawning agents or writing code. |
 | [`self-review`](skills/thinking/self-review/SKILL.md) | Automatically review an academic paper using the NeurIPS review form with three reviewer personas, ensemble scoring, and reflection refinement. |
+| [`socratic-method`](skills/thinking/socratic-method/SKILL.md) | Transform Claude into a Socratic tutor that guides users to discover knowledge through disciplined questioning rather than direct instruction. |
+| [`socratic-questioning`](skills/thinking/socratic-questioning/SKILL.md) | Guide discovery through questioning techniques and pattern recognition for Clean Code, GoF design patterns, and architectural decisions. |
+| [`socratic`](skills/thinking/socratic/SKILL.md) | Socratic questioning to examine beliefs, uncover assumptions, and develop deeper understanding. |
 | [`start-project`](skills/thinking/start-project/SKILL.md) | Plans a new project in depth before any work starts, then keeps the work honest with a guard that catches an AI fooling itself or the owner (moved pass… |
 | [`step-back`](skills/thinking/step-back/SKILL.md) | Stop the task at set moments and reread the whole record (the user's messages, plan files, git log and status, memory, earlier reviews), compare what was… |
 | [`systems-thinking`](skills/thinking/systems-thinking/SKILL.md) | Apply systems thinking and system dynamics (the MIT / Jay Forrester tradition, as taught by John Sterman's group) to reason about complex, dynamic problems —… |
 | [`table-generation`](skills/thinking/table-generation/SKILL.md) | Generate publication-quality LaTeX tables from experimental results. |
 | [`tell-to-truth`](skills/thinking/tell-to-truth/SKILL.md) | Catch AI "tells" (approval-register filler like "actually", "it's not X it's Y", "delve", empty intensifiers, formulaic transitions) as a signal that the… |
 | [`think-on-paper`](skills/thinking/think-on-paper/SKILL.md) | Think in a file instead of in the head. |
+| [`thinking-partner`](skills/thinking/thinking-partner/SKILL.md) | Act as a collaborative thinking partner for exploring complex problems through questioning, not solutioning. |
 
 ## Skills by others that I use
 
@@ -278,3 +283,5 @@ These are not copied here, because their site shows no licence. Get them from th
 | `strategy-from-paper` | Turns a quant paper into rules and a replication plan | [quants.md](https://quants.md/) by @RitOnchain |
 
 `eli5` is by [DreambigOu](https://github.com/DreambigOu/ELI5), MIT licence.
+
+These are also by others, all MIT licence, with the licence kept in each folder: `thinking-partner` by [Noah Brier / Alephic](https://github.com/heyitsnoah/claudesidian), `critical-thinking-partner` by [Campbell McGregor](https://github.com/campbellmcgregor/claude-skills-repo), `socratic` from [neurofoo](https://github.com/neurofoo/agent-skills), `socratic-questioning` by [Nicholas Ferguson](https://github.com/nickcrew/claude-cortex), and `socratic-method` by [Hayal Oezkan](https://github.com/malkreide/socratic-method-skill), changed here to run only when called.
