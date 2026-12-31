@@ -49,6 +49,12 @@ Pure jokes also do well (Peak Production Code, 3.95 M in 14 s), so views alone d
 - We add real evidence from the post: a picture dragged in, or a page with the exact words highlighted.
 - We take the way of explaining. The person's own opinions, stories and jokes have to come from the owner, so ask for them and never invent one.
 
+## Casual does not mean vague
+
+The owner rejected two drafts of one script on 31 December 2026. The first was a packed essay read aloud. The second was fake slang: "it bounces like twice and then it's fine", "weirdly annoying", "stupid simple", "that's it". "Then it's fine" fails because it doesn't say what happened: the car settles. Casual comes from plain words and one thought leading to the next. Slang added on top sounds forced.
+
+Before showing a script, go through it line by line and ask what each phrase tells the viewer. If the answer is nothing, or "what is fine?", write what physically happens. The owner should not have to find these one at a time.
+
 ## Check a script before drawing
 
 - Does the first sentence start in real life and name the field?
