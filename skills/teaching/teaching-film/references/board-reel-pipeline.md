@@ -1,13 +1,28 @@
 # How a board reel is made
 
-One folder per reel in `~/Videos/boardreels/`. You write a script and a list of what happens on which word, and one command makes the video. The spring reel (`02-spring-friction/`) is the example to copy.
+One folder per reel in `~/Videos/boardreels/`. You write a script and a list of what happens on which word, and one command makes the video. The spring reel (`02-spring-friction/`) is the full example.
+
+## The short version
+
+```
+cp -r template 03-name            a small reel that already works
+                                  write say.txt, put pictures in img/, change plan.py
+./make.sh 03-name                 records the voice if the script changed, opens stills of the whole reel
+./make.sh 03-name 135             the same, with the pauses shortened until the voice lasts 135 seconds
+./make.sh 03-name video           makes reel.mp4 and opens it
+```
+
+The writing, the drawings and the ending are shared by every reel, so the work left is the script, the pictures and the plan.
 
 ## 1. Pick one picture that can carry every idea
 
 This is the step the first spring reel missed. It named five ideas and the viewer could not see how one led to the next. The second version has one picture: the bounce is a dot on a plot, its distance from the center is the energy, a circle means the energy stays, a spiral means it leaves. Each new idea is something that happens to that picture.
 
 - Write the chain in one line before the script: car bounces → two numbers → a dot → distance is energy → circle is the law → spiral is friction → turned slope makes the circle → plain slope makes friction → add them.
-- If an idea can't be shown on that picture, leave it out. Version 2 dropped the ocean currents and the real pendulum for this reason.
+- If an idea can't be shown on that picture, find what it shares with the picture. Version 2 dropped the ocean, and the owner missed it. Version 3 has it, because an eddy goes around like the dot on the circle.
+- Let the picture grow. In version 3 the flat plot tips over and the energy stands on it as a bowl, so the circle becomes one height in the bowl and friction becomes going down.
+- **List every fact in the source before writing.** One line each: say it, show it or leave it out, with the reason. The owner said version 2 "missed so much details from the article", and this list is how to see that before they do.
+- Real people and places help the viewer remember: Helmholtz was a doctor studying the heat of muscles, so his portrait and an arm come in. Check each fact at its source first.
 - Put the math in the picture. The equation is written while the right triangle it describes is on screen.
 - One color per quantity for the whole reel. Here position is white and momentum is red, in the labels, the arrows on the car, the plot and the equation.
 
@@ -19,7 +34,7 @@ Blank line between paragraphs. One paragraph is one part of the board.
 - Explain each term in the same sentence that brings it in.
 - Join the sentences with because, so and but. Every word needs a job.
 - No question with a pause in the middle, no teaser, no filler, no source name, no claim of having built it.
-- About 3.2 words are spoken per second, so 200 words is a minute. The spring reel is 344 words and 109 seconds.
+- About 3.2 words are spoken per second, so 200 words is a minute. Version 3 of the spring reel is 463 words and 134.5 seconds.
 
 The full rules are in the `teaching-film` skill, `references/one-minute-reels.md`.
 
@@ -44,14 +59,28 @@ Public domain or free licence only, with the source written in `img/SOURCES.txt`
 Each one is a function that draws one moment: `SCENES.name = (g, t, a, st) => …`, with `PREP.name` for anything made once. It gets the time `t` and the times of the words it needs in `a.marks`.
 
 - Compute the motion from the real equation. In the spring reel `damp(q0, p0, rho, s)` moves the car, the dot, the spiral and the energy level, so they can't disagree.
-- `part` draws a line up to a fraction of its length, `many` does that for a group, `field` draws a grid of arrows, `car` draws the car.
+- The parts are in `kit.js` and every reel gets them:
+
+| Part | What it draws |
+| --- | --- |
+| `part`, `many`, `spot`, `go` | a line up to a fraction of its length, a group of lines, a dot, an arrow |
+| `car`, `carPrep` | a car on springs that bounces by the number you give it |
+| `PREP.net`, `SCENES.net` | a small neural network |
+| `field`, `path` | a flat grid of arrows, and the path of a dot through it |
+| `view(center, size, tip, turn, height)` | a plot that can tip over into 3D |
+| `bowl`, `valley`, `field3`, `go3` | a surface above that plot, and arrows on it |
+| `drift` | dots carried along by any field, for water, air or traffic |
+| `damp(q0, p0, rho, s)` | a weight on a spring with friction |
+| `scrib` | scribble that fills a jar |
+
+- A drawing that a second reel needs moves from its `scene.js` into `kit.js`.
 - Ask of every motion what the viewer learns from it. If nothing, leave it still.
 
 ## 6. The plan (`plan.py` writes `reel.json`)
 
-A list of actions for each paragraph. Every action starts on a spoken word: `W("momentum", "momentum", x, y, scale)` writes when "momentum" is said, and `"the#2"` means the second "the".
+A list of actions for each paragraph. Every action starts on a spoken word: `write("momentum", "momentum", x, y, size)` writes when "momentum" is said, and `"the#2"` means the second "the".
 
-- Kinds: write, circle, line, arrow, curve, box, dot, pull (the mouse drags in a picture), page (the board blurs behind a page), mark (yellow marker), pan, sim (a moving drawing).
+- The short names are in `board.py`: `write`, `circle`, `line`, `arrow`, `curve`, `box`, `cross`, `plus`, `times`, `two`, `pull` (the mouse drags in a picture), `pan`, `sim` (a moving drawing). Two more kinds are plain entries: `page` (the board blurs behind a page) and `mark` (yellow marker).
 - `lead` starts it early, `speed` makes the pen faster, `until` rubs it out, `take` picks one of the four handwritten versions of a word.
 - Keep ink between x 35 and 1045, and y 220 and 1345. Below y 1155 stay left of x 945, because Instagram's buttons are there.
 
@@ -63,7 +92,11 @@ python3 ../reel.py . --sheet --at=12,30.5,61      stills at those seconds
 python3 ../reel.py .                              the video, reel.mp4
 ```
 
-The sheet also prints where the pen is more than a second late and where ink leaves the safe area. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file.
+The sheet also prints where the pen is more than a second late, and looks at every half second of the reel for ink under Instagram's top bar, its buttons or the captions. It leaves out the moments when the board is moving. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file.
+
+## 8. The ending
+
+`brand.json` holds the name, the slogan and the handle. The last 4 seconds of every reel come from it: the last frame blurs, a wind-up car is drawn, the name is written, and the slogan and handle fade in. `"outro": false` in `reel.json` leaves it out. `python3 logo.py` makes the profile picture and the logo with the name in `brand/`.
 
 ## What each file does
 
@@ -72,8 +105,11 @@ The sheet also prints where the pen is more than a second late and where ink lea
 | `reel.py` | word times, handwriting, stills, render in 5 parts, sound |
 | `board.html` | the board: pen, mouse, pictures, pans |
 | `pen9.ts` | the handwriting model's writer, run once per new word and kept in `pen.json` |
-| `02-spring-friction/` | the example to copy |
-| `02-spring-friction-v1/` | the first version, kept to compare |
+| `kit.js`, `board.py` | the ready parts for `scene.js` and `plan.py` |
+| `outro.js`, `brand.json`, `brand_pen.json`, `logo.py` | the ending and the logo |
+| `make.sh`, `fit.py`, `template/` | the one command, the voice length, the start of a new reel |
+| `02-spring-friction/` | the full example |
+| `02-spring-friction-v1/`, `-v2/` | the earlier versions, kept to compare |
 
 ## Times on this laptop (measured 31 Dec 2026)
 
@@ -82,3 +118,5 @@ The sheet also prints where the pen is more than a second late and where ink lea
 | Voice, 344 words in 3 requests | under 95 s |
 | Render, 74 s video | 65 s |
 | Render, 109 s video | 99 s |
+| Voice, 463 words in 3 requests | about 2 minutes |
+| Render, 139 s video with other jobs running | 145 s |
