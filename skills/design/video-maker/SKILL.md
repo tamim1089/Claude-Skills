@@ -216,9 +216,23 @@ Rows marked * are known traps we worked around in advance. The rest happened to 
 
 ## Voice
 
-### Locked lesson voice
+### Default voice, in one command
 
-On 20 December 2026 the user called this voice and speed perfect and asked to lock them. Use this for every lesson, and ask before changing any of it.
+```sh
+python3 kit/say.py script.txt voice.mp3
+```
+
+Charon on `gemini-3.8-flash-tts` with a light Gulf Arab accent, talking like a tutor to one student, with breaths in the long pauses and a small room around him. The recipe is `kit/charon.py`, and it needs `GEMINI_API_KEY`, ffmpeg, numpy, scipy, soundfile and faster-whisper.
+
+- Give it text, or a `teaching-film` beat table. You get the voice, a WAV, an `.srt` and the time of every word (`voice.json`).
+- `[pause 4]` leaves about 4 seconds between two lines.
+- About 170 words go in one request, and the free limit is 10 requests a day. After an edit only the changed parts are recorded.
+- The model reads its instructions aloud first, so the script cuts them off and checks every word.
+- English only. Add `detroit` or `dragon` at the end for another voice.
+
+### Voice of the Python dragon lesson (`dragon`)
+
+On 20 December 2026 the user called this voice and speed perfect and asked to lock them. On 31 December they chose the default above for new lessons, so keep this one for the Python dragon.
 
 | Setting | Value |
 | --- | --- |
