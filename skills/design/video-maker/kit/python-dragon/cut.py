@@ -71,7 +71,9 @@ def main(folder="."):
                 before = [h for h in heard if h[2] <= times[0][0] + .01]
                 edges.append(silence(before[-1][2] - .3, times[0][0] + .2)[0] if before else 0)
             else:
-                m, length = silence(times[f - 1][1] - .25, times[f][0] + .25); edges.append(m)
+                m, length = silence(times[f - 1][1] - .25, times[f][0] + .25)
+                if length < .16: m, length = silence(times[f - 1][1] - .9, times[f][0] + .9)        # the word times were off, so look wider for the real pause
+                edges.append(m)
                 if length < .16: print("   short gap before", section[q][0], round(length, 2))
         edges.append(len(x) / SR)
         for q, (k, text) in enumerate(section):

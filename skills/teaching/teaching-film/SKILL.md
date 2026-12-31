@@ -97,6 +97,13 @@ Examples: a cipher is `write:` for the maths, `software:` for the attack and `or
 
 Every `film:` and `original:` needs `(source: link, licence)`. Until it is found, write `(to find: what)`, and the checker keeps it on the list. Never fill the gap with generated footage that looks real.
 
+```sh
+python3 ~/.claude/skills/teaching-film/find.py out video "astronaut floating" "microgravity water"
+```
+
+- It searches five open archives and makes a sheet of numbered thumbnails. Use short wordings, try several, and look at the sheet yourself.
+- Then look inside the clip and note the seconds you will use. A thumbnail does not show what happens.
+- Write every clip you check into `references/archives.md`, which also lists specialist archives by subject and people who find footage for a living.
 - Read the licence on the item's own page. "On the internet" is not a licence.
 - Check that the clip shows what the line says, and from when and where.
 - NASA material may be used for teaching, with NASA named as the source, if nothing suggests NASA endorses the film. Items marked as someone else's copyright are not included. Recognisable people need care once the film earns money or promotes something, and NASA's logos may not appear with AI-made imagery (nasa.gov/nasa-brand-center/images-and-media, read 31 December 2026).

@@ -169,7 +169,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`taste`](skills/design/taste/SKILL.md) | Reverse-engineer the design taste of any website. |
 | [`unda-aesthetics`](skills/design/unda-aesthetics/SKILL.md) | The binding visual and verbal identity law for Unda and its products (Nabd, Sada, Nour, Nasim). |
 | [`unslop-ui`](skills/design/unslop-ui/SKILL.md) | Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge stripes) and chart clutter (titles, legends, gridlines)… |
-| [`video-maker`](skills/design/video-maker/SKILL.md) | Make animated videos with code, from idea to finished file: ads, lessons and Shorts, with voiceover, music, screen recording and a kit of reusable scenes and sound tools. |
+| [`video-maker`](skills/design/video-maker/SKILL.md) | How we make animated videos with code, from idea to finished file. |
 | [`visual-choice`](skills/design/visual-choice/SKILL.md) | Decide whether a passage, slide or page needs a visual at all, which of 39 categories and which exact form, where the visual must come from, and how to compose… |
 | [`web-design-guidelines`](skills/design/web-design-guidelines/SKILL.md) | Review UI code for Web Interface Guidelines compliance. |
 
