@@ -16,6 +16,7 @@ Pure jokes also do well (Peak Production Code, 3.95 M in 14 s), so views alone d
 
 ## The words
 
+0. **The owner's rule, ahead of all the others: one opening sentence that starts in real life and names the field.** Begin with something the viewer has seen or felt, then say what the topic is, so they know where to file it before any mechanism arrives. "When your car goes over a bump, it bounces a little and then settles, and this is about teaching AI to predict motion like that." Keep that same object through the script, so the example never has to be swapped.
 1. **Start on the subject in the first sentence.** "Every language has a learning curve." "I just changed the way I program after doing it for 20 years." No greeting and no introduction.
 2. **Make one simple claim.** You could repeat it to a friend in one sentence: most code is bad, so a model trained on it gives you bad code.
 3. **Join the ideas.** Each step follows from the last with "so", "because", "and then", "now here's the problem". The refactoring short is one chain of "you go back here and you refactor".
@@ -50,7 +51,8 @@ Pure jokes also do well (Peak Production Code, 3.95 M in 14 s), so views alone d
 
 ## Check a script before drawing
 
-- Does the first sentence already contain the subject?
+- Does the first sentence start in real life and name the field?
+- Does the same everyday object carry through to the end?
 - Can the claim be said in one sentence?
 - Does every sentence follow from the one before?
 - Is there something the owner did, measured or thinks?
