@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Text in, finished lesson voice out.
 
-    python3 say.py script.txt voice.mp3              the locked voice (see SKILL.md). Text, or a teaching-film beat table (.md)
-    python3 say.py script.txt voice.mp3 detroit      another voice from VOICES below
+    python3 say.py script.txt voice.mp3              the default narrator (charon.py). Text, or a teaching-film beat table (.md)
+    python3 say.py script.txt voice.mp3 detroit      another voice: detroit, or dragon (the Python dragon lesson)
 
 Blank lines split the text into lines. [pause 4] leaves 4 seconds of silence. Also writes voice.wav, voice.srt and voice.json (word times).
 Run it again after an edit and only the changed sections are recorded. --again records everything afresh."""
@@ -12,8 +12,8 @@ import numpy as np
 KIT = Path(__file__).resolve().parent / "python-dragon"
 WARM = re.search(r'^WARM = "([^"]+)"', (KIT / "film.py").read_text(), re.M).group(1)
 TALK = "Say this the way a real person talks, thinking as he goes, to one friend across a table. Normal chest voice, dry and close. Not a narrator, not breathy, not soft, no smile in the voice, no drama. Uneven pace: quick through the easy words, slower on the number. Short pauses. He is {}. Keep the accent natural and light, never exaggerated:\n\n"
-VOICES = {          # Gemini voice, direction (None: the locked one), speed, longest silence inside a line, tone filter, room (dB of reflections against the voice, None: none)
-    "locked": ("Charon", None, 1.12, .5, WARM + ",", None),
+VOICES = {          # Gemini voice, direction (None: the one in python-dragon/voice.py), speed, longest silence inside a line, tone filter, room (dB of reflections against the voice, None: none)
+    "dragon": ("Charon", None, 1.12, .5, WARM + ",", None),
     "detroit": ("Alnilam", TALK.format("a Black American mechanic from Detroit who loves physics"), 1.1, .45, "", -13)}
 GAP, SECTION = .48, 170          # seconds between lines; words in one request, so the voice stays the same person
 
@@ -47,13 +47,62 @@ def lines(text, table):
     return out, lead
 
 
+def split(L):
+    out, count = [[]], 0
+    for i, (t, _) in enumerate(L):
+        n = len(t.split())
+        if count + n > SECTION and out[-1]: out.append([]); count = 0
+        out[-1].append(i); count += n
+    return out
+
+
+def narrator(L, lead, dst):
+    import difflib, soundfile as sf
+    sys.path.insert(0, str(KIT.parent)); sys.modules["script"] = types.SimpleNamespace(SECTIONS=[]); import charon
+    from faster_whisper import WhisperModel
+    SR, parts = charon.SR, split(L); work = dst.with_name(dst.stem + "_parts"); work.mkdir(parents=True, exist_ok=True); os.chdir(work); dry = []
+    for k, ids in enumerate(parts):
+        text = "\n\n".join(L[i][0] for i in ids); mark = hashlib.sha256((charon.STYLE + text).encode()).hexdigest(); key, raw = Path(f"n{k}.key"), Path(f"n{k}_raw.wav")
+        if "--again" in sys.argv or not raw.exists() or not key.exists() or key.read_text() != mark:
+            for f in (raw, Path(f"n{k}_full.wav"), key): f.unlink(missing_ok=True)
+            try: charon.record(text, str(raw))
+            except AssertionError as e: sys.exit(f"Part {k + 1}: {e}. Finished parts are kept, so run the same command again.")
+            key.write_text(mark)
+        dry.append(charon.shape(sf.read(raw)[0]))
+    y = np.concatenate(dry); sf.write("dry.wav", y, SR)
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); W = [(i, w) for i, (t, _) in enumerate(L) for w in t.split()]
+    heard = [w for g in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe("dry.wav", word_timestamps=True)[0] for w in g.words]; T = [None] * len(W)
+    for tag, a, b, c, d in difflib.SequenceMatcher(None, [norm(w) for _, w in W], [norm(h.word) for h in heard], False).get_opcodes():
+        if b > a and d > c:
+            for n in range(a, b): T[n] = (heard[c + n - a].start, heard[c + n - a].end) if tag == "equal" else tuple(heard[c].start + (heard[d - 1].end - heard[c].start) * (n - a + q) / (b - a) for q in (0, 1))
+    lost = [w for (_, w), t in zip(W, T) if t is None]; print("check by ear, not heard:" if lost else "every word heard", lost or "")
+    # put the written pauses in the longest silence between two lines, before the room is added, so the room sound carries through them
+    quiet = np.array([np.max(np.abs(y[i:i + 240])) < 1e-3 for i in range(0, len(y), 240)]); cuts, edge = [], [0]
+    for i in range(1, len(L)):
+        a = max((t[1] for (j, _), t in zip(W, T) if j == i - 1 and t), default=edge[-1]); b = min((t[0] for (j, _), t in zip(W, T) if j == i and t), default=a); best, run = (0, int((a + b) * 50)), 0
+        for n in range(max(0, int((min(a, b) - .4) * 100)), min(len(quiet), int((max(a, b) + .4) * 100)) + 1):
+            if n < len(quiet) and quiet[n]: run += 1
+            else: best = max(best, (run, n - run // 2)); run = 0
+        if best[0] < 5: print("no clean silence before line", i + 1, "so listen there")
+        edge.append(best[1] / 100); cuts.append((best[1] * 240, max(0, L[i - 1][1] - best[0] / 100) if L[i - 1][1] != GAP else 0))
+    cuts.append((len(y), L[-1][1] if L[-1][1] != GAP else 0)); z, p, add, shift = [np.zeros(int(lead * SR))], 0, lead, []
+    for at, more in cuts: z += [y[p:at], np.zeros(int(more * SR))]; p = at; shift.append(add); add += more
+    charon.mic(np.concatenate(z), str(dst.with_suffix(".wav")))
+    if dst.suffix != ".wav": subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dst.with_suffix(".wav")), "-b:a", "192k", str(dst)], check=True)
+    words = [dict(line=i, word=w, start=round(t[0] + shift[i], 3), end=round(t[1] + shift[i], 3)) for (i, w), t in zip(W, T) if t]; stamp = lambda s: f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s * 1000 % 1000):03d}"
+    rows = [(i, [w for w in words if w["line"] == i]) for i in range(len(L))]
+    dst.with_suffix(".srt").write_text("\n".join(f"{i + 1}\n{stamp(w[0]['start'])} --> {stamp(w[-1]['end'])}\n{L[i][0]}\n" for i, w in rows if w)); dst.with_suffix(".json").write_text(json.dumps(words))
+    print(f"{dst}: {sum(map(len, z)) / SR:.0f} s, {len(L)} lines, {len(parts)} request(s)")
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "--again"]
-    if len(args) == 2: args.append("locked")
-    if len(args) != 3 or args[2] not in VOICES: sys.exit(__doc__ + "\nVoices: " + ", ".join(VOICES))
-    who, style, speed, most, tone, space = VOICES[args[2]]
+    if len(args) == 2: args.append("narrator")
+    if len(args) != 3 or args[2] not in (*VOICES, "narrator"): sys.exit(__doc__ + "\nVoices: " + "narrator, " + ", ".join(VOICES))
+    who, style, speed, most, tone, space = VOICES.get(args[2], [None] * 6)
     src, dst = Path(args[0]).resolve(), Path(args[1]).resolve(); L, lead = lines(src.read_text(), src.suffix == ".md")
     if not L: sys.exit("nothing to say in " + str(src))
+    if args[2] == "narrator": return narrator(L, lead, dst)
     sections, count = [[]], 0
     for i, (t, _) in enumerate(L):
         n = len(t.split())

@@ -150,7 +150,7 @@ Recall belongs in the middle as well as at the end. Short tests between parts of
 python3 ~/.claude/skills/teaching-film/check.py beats.md
 ```
 
-It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time at the locked voice speed (172 words a minute). It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
+It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time (at 172 words a minute, which came within 3 seconds of a real 107-second recording). It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
 
 Then read the script aloud. Cut any line the viewer could have predicted, and any line that would fit a different film.
 
@@ -160,7 +160,7 @@ Put the voice over still drawings and show it to one person new to the topic bef
 
 ## 6. Production
 
-Hand over to `video-maker`: voice first, then motion on the words, then sound. Its locked lesson voice, taste notes and pitfalls apply.
+Hand over to `video-maker`: voice first, then motion on the words, then sound. Its default voice (`kit/say.py`, which reads the beat table directly), taste notes and pitfalls apply.
 
 Craft choices follow the explanation:
 
