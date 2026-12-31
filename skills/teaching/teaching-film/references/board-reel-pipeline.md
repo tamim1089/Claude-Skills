@@ -1,14 +1,14 @@
 # How a board reel is made
 
-One folder per reel in `~/Videos/boardreels/`. You write a script and a list of what happens on which word, and one command makes the video. The spring reel (`02-spring-friction/`) is the full example.
+One folder per reel in `~/Videos/boardreels/`. The script (`say.txt`) controls the whole video: its words set when each drawing starts, its full stops and blank lines set the pauses, and its length sets the length of the reel. A reel lasts 2 minutes 25 seconds at the most, with the ending, and shorter is fine. The spring reel (`02-spring-friction/`) is the full example.
 
 ## The short version
 
 ```
 cp -r template 03-name            a small reel that already works
                                   write say.txt, put pictures in img/, change plan.py
-./make.sh 03-name                 records the voice if the script changed, opens stills of the whole reel
-./make.sh 03-name 135             the same, with the pauses shortened until the voice lasts 135 seconds
+./make.sh 03-name                 records the voice if the script changed, sets the pauses, opens stills of the whole reel
+./make.sh 03-name 90              the same, with the whole reel under 90 seconds
 ./make.sh 03-name video           makes reel.mp4 and opens it
 ```
 
@@ -34,7 +34,8 @@ Blank line between paragraphs. One paragraph is one part of the board.
 - Explain each term in the same sentence that brings it in.
 - Join the sentences with because, so and but. Every word needs a job.
 - No question with a pause in the middle, no teaser, no filler, no source name, no claim of having built it.
-- About 3.2 words are spoken per second, so 200 words is a minute. Version 3 of the spring reel is 463 words and 134.5 seconds.
+- **At most about 420 words.** The owner said version 3, with 463 words, was rushing in many parts. The final version has 414 words, so there are 0.8 seconds after every sentence and 1.6 seconds between ideas, and it lasts 2:20. When it is too long, drop a whole idea and leave the pauses alone.
+- No line that only sounds clever. "Nobody labels the friction" was in version 3 and the owner hated it. Read each line and ask what the viewer now knows; if the answer is nothing, delete it.
 
 The full rules are in the `teaching-film` skill, `references/one-minute-reels.md`.
 
@@ -45,8 +46,10 @@ Your own recording: save it as `voice.m4a`, `voice.wav` or `voice.mp3` in the fo
 The reader:
 
 ```
-python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && cp guide.wav voice.wav
+python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 pace.py 03-name
 ```
+
+`pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If even the shortest pauses don't fit, it prints how many words to cut. It never speeds up the speech.
 
 It uses about one request for every 170 words, and the free limit is 10 requests a day. The limit starts again at midnight Pacific time, which is 12:00 in Dubai in winter and 11:00 in summer. An unchanged section is not recorded again. It checks that every word was heard.
 
@@ -96,7 +99,9 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 
 ## 8. The ending
 
-`brand.json` holds the name, the slogan and the handle. The last 4 seconds of every reel come from it: the last frame blurs, a wind-up car is drawn, the name is written, and the slogan and handle fade in. `"outro": false` in `reel.json` leaves it out. `python3 logo.py` makes the profile picture and the logo with the name in `brand/`.
+`brand.json` holds the name, the slogan, the handle and the list of accounts. The last 4 seconds of every reel come from it. The last frame blurs, and the red spring opens and bounces until it is still at 2 seconds. The name then switches on dot by dot, with the slogan and the account icons under it, and they stay until the end. Nothing in the ending is handwritten. `"outro": false` in `reel.json` leaves it out.
+
+`python3 logo.py` draws the icon, the logo with the name and the banners in `~/academy/branding/`. Run it after changing `brand.json`.
 
 ## What each file does
 
@@ -106,10 +111,11 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 | `board.html` | the board: pen, mouse, pictures, pans |
 | `pen9.ts` | the handwriting model's writer, run once per new word and kept in `pen.json` |
 | `kit.js`, `board.py` | the ready parts for `scene.js` and `plan.py` |
-| `outro.js`, `brand.json`, `brand_pen.json`, `logo.py` | the ending and the logo |
-| `make.sh`, `fit.py`, `template/` | the one command, the voice length, the start of a new reel |
+| `outro.js`, `brand.json`, `brand/`, `logo.py` | the ending, the logo and the banners |
+| `pace.py` | the pauses and the 2:25 limit |
+| `make.sh`, `template/` | the one command, the start of a new reel |
 | `02-spring-friction/` | the full example |
-| `02-spring-friction-v1/`, `-v2/` | the earlier versions, kept to compare |
+| `02-spring-friction-v1/`, `-v2/`, `-v3/` | the earlier versions, kept to compare |
 
 ## Times on this laptop (measured 31 Dec 2026)
 

@@ -88,4 +88,5 @@ The owner rejected "a neural network built on conservation of energy predicts th
 - Is there something the owner did, measured or thinks?
 - Does each mark on the board have a word it lands on?
 - Is there any line after the point is made? Cut it.
-- Does it fit in 60 seconds at the owner's own speaking speed?
+- Is the whole reel 2 minutes 25 seconds or less with its ending? At most about 420 words, so there is a real pause after each sentence and a longer one between ideas.
+- Does any line only sound clever, such as "Nobody labels the friction"? Delete it.
