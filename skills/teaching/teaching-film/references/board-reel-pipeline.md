@@ -30,11 +30,12 @@ This is the step the first spring reel missed. It named five ideas and the viewe
 
 Blank line between paragraphs. One paragraph is one part of the board.
 
-- Start in real life with something the viewer already agrees with, then the everyday case that strains it.
+- The first line is a true claim about something the viewer owns, which sounds wrong until the next sentence proves it: "every speed bump heats up your car", then the mechanics who use that heat. The drawing is already moving in the first frame. The findings behind this are in the `teaching-film` skill, `references/hooks.md`.
+- The last line goes back to the first one, so the opening is answered.
 - Explain each term in the same sentence that brings it in.
 - Join the sentences with because, so and but. Every word needs a job.
 - No question with a pause in the middle, no teaser, no filler, no source name, no claim of having built it.
-- **At most about 420 words.** The owner said version 3, with 463 words, was rushing in many parts. The final version has 414 words, so there are 0.8 seconds after every sentence and 1.6 seconds between ideas, and it lasts 2:20. When it is too long, drop a whole idea and leave the pauses alone.
+- **At most about 420 words.** The owner said version 3, with 463 words, was rushing in many parts. A lively reading is slower than a flat one, so check the length `pace.py` prints. When it is too long, drop words that add nothing or a whole idea, and leave the pauses alone.
 - No line that only sounds clever. "Nobody labels the friction" was in version 3 and the owner hated it. Read each line and ask what the viewer now knows; if the answer is nothing, delete it.
 
 The full rules are in the `teaching-film` skill, `references/one-minute-reels.md`.
@@ -49,7 +50,9 @@ The reader:
 python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 pace.py 03-name
 ```
 
-`pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If even the shortest pauses don't fit, it prints how many words to cut. It never speeds up the speech.
+`pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If they don't fit, it plays the speech up to 10% faster at the same pitch, and after that it prints how many words to cut.
+
+The reader's best model is `gemini-3.8-flash-tts`. When its 10 free requests are used up, `TTS=gemini-2.5-flash-preview-tts` in front of the command gives the same voice, slower and with a separate limit. When a take is good and only a few words too long, cut them out with `python3 cut.py 03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
 
 It uses about one request for every 170 words, and the free limit is 10 requests a day. The limit starts again at midnight Pacific time, which is 12:00 in Dubai in winter and 11:00 in summer. An unchanged section is not recorded again. It checks that every word was heard.
 
@@ -78,14 +81,20 @@ Each one is a function that draws one moment: `SCENES.name = (g, t, a, st) => â€
 
 - A drawing that a second reel needs moves from its `scene.js` into `kit.js`.
 - Ask of every motion what the viewer learns from it. If nothing, leave it still.
+- **Each sentence gets the one effect its meaning asks for.** Heat glows and shimmers, a hit shakes the camera, a dead part slumps. Turn the sound off: the effect should still say what the sentence said. No effect is there because it is fun, and none comes back unless its meaning comes back. How to choose, with examples, is in `EFFECTS.md`.
+- `life.js` has the ready ones: `glow`, `dust`, `ring`, `steam`, `heat`, `zap`, `finger`.
 
 ## 6. The plan (`plan.py` writes `reel.json`)
 
 A list of actions for each paragraph. Every action starts on a spoken word: `write("momentum", "momentum", x, y, size)` writes when "momentum" is said, and `"the#2"` means the second "the".
 
-- The short names are in `board.py`: `write`, `circle`, `line`, `arrow`, `curve`, `box`, `cross`, `plus`, `times`, `two`, `pull` (the mouse drags in a picture), `pan`, `sim` (a moving drawing). Two more kinds are plain entries: `page` (the board blurs behind a page) and `mark` (yellow marker).
+- The short names are in `board.py`: `write`, `circle`, `line`, `arrow`, `curve`, `box`, `cross`, `plus`, `times`, `two`, `pull` (the mouse drags in a picture), `pan`, `sim` (a moving drawing). `quake` shakes the camera, `roll` turns the view, `sound` plays a sound, and `four`, `eight` and `zero` draw clean digits. `fx="heat"` or `fx="cold"` on a `write` makes the word shimmer or shiver. Two more kinds are plain entries: `page` (the board blurs behind a page) and `mark` (yellow marker).
 - `lead` starts it early, `speed` makes the pen faster, `until` rubs it out, `take` picks one of the four handwritten versions of a word.
 - Keep ink between x 35 and 1045, and y 220 and 1345. Below y 1155 stay left of x 945, because Instagram's buttons are there.
+
+## Sounds
+
+`reel.py` adds the quiet ones by itself: paper for a picture, wind for a pan, the pencil while writing, the spring in the ending. Everything else is `sound("word", "thud")` in the plan. Made by `sfx.py`: wind, tss, thud, zap, engine, rise, fall, wobble, bubbles, ticks. Recorded, public domain: paper, cloth, spring, plop, door, opens, slam, click, splash, drain, creak, metal. A sound belongs to something visible on screen and stays under the voice.
 
 ## 7. Look, then render
 
@@ -95,13 +104,13 @@ python3 ../reel.py . --sheet --at=12,30.5,61      stills at those seconds
 python3 ../reel.py .                              the video, reel.mp4
 ```
 
-The sheet also prints where the pen is more than a second late, and looks at every half second of the reel for ink under Instagram's top bar, its buttons or the captions. It leaves out the moments when the board is moving. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file.
+The sheet also prints where the pen is more than a second late, and looks at every half second of the reel for ink under Instagram's top bar, its buttons or the captions. It leaves out the moments when the board is moving. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file and run `python3 ../check.py .`, which prints the loudness, how far the voice is above the other sounds, and any moment with an empty board.
 
 ## 8. The ending
 
 `brand.json` holds the name, the slogan, the handle and the list of accounts. The last 4 seconds of every reel come from it. The last frame blurs, and the red spring opens and bounces until it is still at 2 seconds. The name then switches on dot by dot, with the slogan and the account icons under it, and they stay until the end. Nothing in the ending is handwritten. `"outro": false` in `reel.json` leaves it out.
 
-`python3 logo.py` draws the icon, the logo with the name and the banners in `~/academy/branding/`. Run it after changing `brand.json`.
+`python3 logo.py` draws the icon, the logo with the name and the banners in your branding folder. Run it after changing `brand.json`.
 
 ## What each file does
 
@@ -112,7 +121,12 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 | `pen9.ts` | the handwriting model's writer, run once per new word and kept in `pen.json` |
 | `kit.js`, `board.py` | the ready parts for `scene.js` and `plan.py` |
 | `outro.js`, `brand.json`, `brand/`, `logo.py` | the ending, the logo and the banners |
-| `pace.py` | the pauses and the 2:25 limit |
+| `pace.py` | the pauses, the 2:25 limit and the time of every word |
+| `cut.py` | takes words out of a finished recording |
+| `check.py` | numbers about the finished video |
+| `sfx.py`, `sounds/` | the sounds |
+| `life.js`, `EFFECTS.md` | the effects, and how to choose one |
+| `my-voice/` | the page to read when recording for a voice clone |
 | `make.sh`, `template/` | the one command, the start of a new reel |
 | `02-spring-friction/` | the full example |
 | `02-spring-friction-v1/`, `-v2/`, `-v3/` | the earlier versions, kept to compare |

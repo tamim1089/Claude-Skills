@@ -113,6 +113,8 @@ python3 ~/.claude/skills/teaching-film/find.py out video "astronaut floating" "m
 
 ## 4. The beats
 
+**The first line and the effects.** Read `references/hooks.md` before writing the opening, and `references/effects.md` before choosing what moves: each sentence gets the one effect its meaning asks for, and with the sound off it should still say what the sentence said.
+
 **The words come first.** Read `references/spoken-script.md` and the user's own rules in `../ultimate-humanizer/natural-expression.md` before writing a line. Write the explanation as one piece of natural speech, then cut it into the beats below. The user's strongest complaint is scripts that sound like marketing, with a full stop after every few words.
 
 The beats are a list of things that help people learn. Use the ones this subject needs, in the order the explanation needs. Beats can repeat.
