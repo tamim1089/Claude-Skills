@@ -63,6 +63,10 @@ The owner's rule, 31 December 2026: "every single word must be for a purpose, li
 
 The owner also rejected a version that was plain but thin: "too casual and not intellectual enough". Plain words are for the sentences, and the ideas stay at full depth. Name the real concept, the person behind it and the mechanism, and explain each term in the same breath. End on an insight that changes how the opening looks, such as "conservation of energy still holds, because heat is energy too".
 
+## Introduce the idea, then the failure
+
+The owner rejected "a neural network built on conservation of energy predicts that it never stops" as an opening. It reports a result about something the viewer hasn't met. Start from a belief the viewer already holds, show the everyday case that seems to break it, and only then bring in the technical thing, so the viewer can see why it must fail before being told.
+
 ## Check a script before drawing
 
 - Does the first sentence start in real life and name the field?
