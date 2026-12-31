@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Text in, finished lesson voice out, in the locked voice (Charon, see SKILL.md "Locked lesson voice").
+"""Text in, finished lesson voice out.
 
-    python3 say.py script.txt voice.mp3      plain text, or a teaching-film beat table (.md)
+    python3 say.py script.txt voice.mp3              the locked voice (see SKILL.md). Text, or a teaching-film beat table (.md)
+    python3 say.py script.txt voice.mp3 detroit      another voice from VOICES below
 
 Blank lines split the text into lines. [pause 4] leaves 4 seconds of silence. Also writes voice.wav, voice.srt and voice.json (word times).
 Run it again after an edit and only the changed sections are recorded. --again records everything afresh."""
@@ -10,6 +11,10 @@ from pathlib import Path
 import numpy as np
 KIT = Path(__file__).resolve().parent / "python-dragon"
 WARM = re.search(r'^WARM = "([^"]+)"', (KIT / "film.py").read_text(), re.M).group(1)
+TALK = "Say this the way a real person talks, thinking as he goes, to one friend across a table. Normal chest voice, dry and close. Not a narrator, not breathy, not soft, no smile in the voice, no drama. Uneven pace: quick through the easy words, slower on the number. Short pauses. He is {}. Keep the accent natural and light, never exaggerated:\n\n"
+VOICES = {          # Gemini voice, direction (None: the locked one), speed, longest silence inside a line, tone filter
+    "locked": ("Charon", None, 1.12, .5, WARM + ","),
+    "detroit": ("Alnilam", TALK.format("a Black American mechanic from Detroit who loves physics"), 1.1, .45, "")}
 GAP, SECTION = .48, 170          # seconds between lines; words in one request, so the voice stays the same person
 
 
@@ -31,7 +36,9 @@ def lines(text, table):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--again"]
-    if len(args) != 2: sys.exit(__doc__)
+    if len(args) == 2: args.append("locked")
+    if len(args) != 3 or args[2] not in VOICES: sys.exit(__doc__ + "\nVoices: " + ", ".join(VOICES))
+    who, style, speed, most, tone = VOICES[args[2]]
     src, dst = Path(args[0]).resolve(), Path(args[1]).resolve(); L, lead = lines(src.read_text(), src.suffix == ".md")
     if not L: sys.exit("nothing to say in " + str(src))
     sections, count = [[]], 0
@@ -40,11 +47,12 @@ def main():
         if count + n > SECTION and sections[-1]: sections.append([]); count = 0
         sections[-1].append((f"{i:03d}", t)); count += n
     sys.modules["script"] = types.SimpleNamespace(SECTIONS=sections); sys.path.insert(0, str(KIT)); import cut, voice
+    voice.STYLE = style or voice.STYLE; cut.SPEED = speed; cut.tight.__defaults__ = (most,)
     work = dst.with_name(dst.stem + "_parts"); work.mkdir(parents=True, exist_ok=True); os.chdir(work)
     for k, s in enumerate(sections):
         text = "\n\n".join(t for _, t in s); mark = hashlib.sha256((voice.STYLE + text).encode()).hexdigest(); f = Path(f"s{k}.key")
         if "--again" in sys.argv or not f.exists() or f.read_text() != mark or not Path(f"s{k}.wav").exists():
-            Path(f"s{k}.wav").unlink(missing_ok=True); voice.ask("Charon", text, f"s{k}.wav")
+            Path(f"s{k}.wav").unlink(missing_ok=True); voice.ask(who, text, f"s{k}.wav")
             if not Path(f"s{k}.wav").exists(): sys.exit(f"Gemini gave no audio for part {k + 1}. The finished parts are kept, so run it again later.")
             f.write_text(mark)
     cut.main(); done, SR = json.load(open("lines.json")), cut.SR
@@ -55,7 +63,7 @@ def main():
         srt.append(f"{i + 1}\n{stamp(t)} --> {stamp(end)}\n{text}\n"); sound += [x, np.zeros(int(gap * SR))]; t = end + int(gap * SR) / SR
     w = wave.open("joined.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(np.concatenate(sound), -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     measure = lambda f, af: float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", af + "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
-    chain = f"{WARM},volume={-16.5 - measure('joined.wav', WARM + ','):.2f}dB,aresample=96000,alimiter=limit=0.7:level=false,aresample=48000"
+    chain = f"{tone}volume={-16.5 - measure('joined.wav', tone):.2f}dB,aresample=96000,alimiter=limit=0.7:level=false,aresample=48000"
     wav = dst.with_suffix(".wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "joined.wav", "-af", chain, str(wav)], check=True)
     if dst.suffix != ".wav": subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-b:a", "192k", str(dst)], check=True)
     dst.with_suffix(".srt").write_text("\n".join(srt)); dst.with_suffix(".json").write_text(json.dumps(words))
