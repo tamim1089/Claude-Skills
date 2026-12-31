@@ -64,7 +64,10 @@ def narrator(L, lead, dst):
     for k, ids in enumerate(parts):
         text = "\n\n".join(L[i][0] for i in ids); mark = hashlib.sha256((charon.STYLE + text).encode()).hexdigest(); key, raw = Path(f"n{k}.key"), Path(f"n{k}_raw.wav")
         if "--again" in sys.argv or not raw.exists() or not key.exists() or key.read_text() != mark:
-            for f in (raw, Path(f"n{k}_full.wav"), key): f.unlink(missing_ok=True)
+            full, asked = Path(f"n{k}_full.wav"), Path(f"n{k}.asked")
+            if "--again" in sys.argv or not asked.exists() or asked.read_text() != mark: full.unlink(missing_ok=True)   # a take that failed the check is cut again, not recorded again
+            for f in (raw, key): f.unlink(missing_ok=True)
+            asked.write_text(mark)
             try: charon.record(text, str(raw))
             except AssertionError as e: sys.exit(f"Part {k + 1}: {e}. Finished parts are kept, so run the same command again.")
             key.write_text(mark)

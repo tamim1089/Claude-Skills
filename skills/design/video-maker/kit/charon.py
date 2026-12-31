@@ -16,7 +16,7 @@ def record(text, out):
     assert os.path.exists(full), "no recording, probably the daily limit"
     W = [w for g in WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4).transcribe(full, word_timestamps=True)[0] for w in g.words]
     k = lambda t: re.sub(r"[^a-z0-9]", "", t.lower()); want = [k(t) for t in text.split()]; got = [k(w.word) for w in W]; n = min(8, len(want))
-    r, i = max((S(None, want[:n], got[i:i+n], False).ratio(), -i) for i in range(len(got))); i = -i; assert r >= .6, ("cannot find the first words", got[:40])
+    r, _, i = max((S(None, want[:n], got[i:i+n], False).ratio(), got[i] == want[0], -i) for i in range(len(got))); i = -i; assert r >= .6, ("cannot find the first words", got[:40])
     x, _ = sf.read(full); c = 0
     if i:
         a, b = int((W[i-1].end-.3)*100), int((W[i].start+.15)*100); q = np.r_[[np.sqrt(np.mean(x[m*h:(m+1)*h]**2)) < .03*np.percentile(np.abs(x), 99) for m in range(a, b)], False]; run = 0; best = (0, 0)
