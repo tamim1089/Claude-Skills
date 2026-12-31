@@ -1,10 +1,10 @@
-"""The narrator the user locked on 2026-12-27 and made the default on 2026-12-31: Charon, American English with barely a trace of Arabic, casual, breaths, small room.
+"""The narrator the user locked on 2026-12-27 and made the default on 2026-12-31: Charon, Gulf Arab accent, tutor style, breaths, small room.
 say.py uses this. The sound settings are locked, so ask the user before changing STYLE, ROOM, AIR or anything in shape() and mic()."""
 import glob, re, subprocess, os, sys, numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 24000; h = SR // 100
-# until 2026-12-31: a good university tutor at a whiteboard with "a natural Gulf Arab accent". The user then asked for "a bit more casual and just a bit arab", and the same day for "more alive". A "light Arab accent, just a touch of it" was still "too arabic", so the accent is American now
-STYLE = "A guy with a deep, low voice has just found out something he loves, and he is telling his best friend, who is sitting next to him. He is wide awake, enjoying himself, and he talks briskly. His voice stays low and in his chest the whole time. It lifts for a moment when something is surprising, drops and slows down on the word that matters, and hurries through the easy words. You can hear him grin at the odd details and you can hear that he is impressed. Real talking, with energy and short pauses. Never high, never squeaky, never flat, never reading aloud, never a narrator, a lecturer or an advert. He speaks natural, casual American English, and only someone listening very closely would guess that he also speaks Arabic:\n\n"
+# Keep these words. On 2026-12-31 they were rewritten twice (casual and excited, then American) and recorded with gemini-2.5-flash-preview-tts; the user missed the first reader and asked what had happened to him
+STYLE = "A good university tutor explains this to one student at a whiteboard. Thinking it through while talking, clear and patient, leaning a little on the important word in each sentence. Everyday talking speed, plain and sincere, with nothing to sell. Speak with a natural Gulf Arab accent, like someone from the Emirates who speaks fluent English:\n\n"
 ROOM, AIR = -15, -62            # dB against the voice: room echo, background air. Was -7, -48, then -11, -56; the user asked for purer twice
 MODEL = os.environ.get("TTS", "gemini-3.8-flash-tts")   # TTS=gemini-3.8-flash-lite-tts has its own daily limit: use it only as a stand-in
 def record(text, out):

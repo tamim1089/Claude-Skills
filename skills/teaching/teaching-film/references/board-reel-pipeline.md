@@ -9,6 +9,7 @@ cp -r template 03-name            a small reel that already works
                                   write say.txt, put pictures in img/, change plan.py
 ./make.sh 03-name                 records the voice if the script changed, sets the pauses, opens stills of the whole reel
 ./make.sh 03-name 90              the same, with the whole reel under 90 seconds
+./make.sh 03-name draft           a small rough video with the sound, to judge a change
 ./make.sh 03-name video           makes reel.mp4 and opens it
 ```
 
@@ -52,7 +53,7 @@ python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 pac
 
 `pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If they don't fit, it plays the speech up to 10% faster at the same pitch, and after that it prints how many words to cut.
 
-The reader's best model is `gemini-3.8-flash-tts`. When its 10 free requests are used up, `TTS=gemini-2.5-flash-preview-tts` in front of the command gives the same voice, slower and with a separate limit. When a take is good and only a few words too long, cut them out with `python3 cut.py 03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
+The chosen reader is Charon on `gemini-3.8-flash-tts` with the instructions in `charon.py`, and both stay as they are. It gives 10 free recordings a day, and a reel needs 3. When they are used up, new ones come at 12:00 Dubai time. `TTS=gemini-2.5-flash-preview-tts` in front of the command is only for trying out the timing, because he sounds like a different person on it. When a take is good and only a few words too long, cut them out with `python3 cut.py 03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
 
 It uses about one request for every 170 words, and the free limit is 10 requests a day. The limit starts again at midnight Pacific time, which is 12:00 in Dubai in winter and 11:00 in summer. An unchanged section is not recorded again. It checks that every word was heard.
 
@@ -101,6 +102,7 @@ A list of actions for each paragraph. Every action starts on a spoken word: `wri
 ```
 python3 plan.py
 python3 ../reel.py . --sheet --at=12,30.5,61      stills at those seconds
+python3 ../reel.py . --sound                      mixes the sound of reel.mp4 again and keeps its pictures
 python3 ../reel.py .                              the video, reel.mp4
 ```
 
@@ -140,3 +142,7 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 | Render, 109 s video | 99 s |
 | Voice, 463 words in 3 requests | about 2 minutes |
 | Render, 139 s video with other jobs running | 145 s |
+| Draft, 145 s video | 35 s |
+| New sound on a finished 145 s video | 9 s |
+
+The browser draws on the laptop's own graphics chip, which gives 62 pictures a second instead of 40, and the pictures look the same. A rented graphics card has not been tried. The board has to be drawn in steps of 1/30 s: a bigger step makes it replay 45 steps to catch up, so a draft draws every step and saves every third picture.
