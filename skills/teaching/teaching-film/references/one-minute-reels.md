@@ -55,6 +55,10 @@ The owner rejected two drafts of one script on 31 December 2026. The first was a
 
 Before showing a script, go through it line by line and ask what each phrase tells the viewer. If the answer is nothing, or "what is fine?", write what physically happens. The owner should not have to find these one at a time.
 
+## Every word has a job
+
+The owner's rule, 31 December 2026: "every single word must be for a purpose, literally." Take each word out in turn. If the sentence still means the same, leave it out. "Keeps bouncing forever" became "never stops bouncing", and "it gets good at that" and "what fixed it was" went completely. Teasers go too ("there are two things it has to learn"): say the two things. Keep the joining words, because "so", "because" and "but" carry the reasoning, and cutting them makes the voice choppy. A script shorter than a minute is fine.
+
 ## Check a script before drawing
 
 - Does the first sentence start in real life and name the field?
