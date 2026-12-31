@@ -63,6 +63,18 @@ The owner's rule, 31 December 2026: "every single word must be for a purpose, li
 
 The owner also rejected a version that was plain but thin: "too casual and not intellectual enough". Plain words are for the sentences, and the ideas stay at full depth. Name the real concept, the person behind it and the mechanism, and explain each term in the same breath. End on an insight that changes how the opening looks, such as "conservation of energy still holds, because heat is energy too".
 
+## One picture carries every idea
+
+The first spring reel had true sentences and good drawings, and the viewer said they understood nothing because the connections were not clear. It named five ideas and drew a new picture for each one. The second version kept one picture for the whole reel: the bounce is a dot on a plot, its distance from the center is the energy, a circle means the energy stays and a spiral means it leaves.
+
+- Before writing, put the chain in one line. Every link has to be something that happens to the same picture.
+- Say why each step follows from the last one. "Its slope points outward, because the energy grows away from the center" teaches. "Those arrows split into two parts" only reports.
+- Write the equation while the shape it describes is on screen, and give each quantity one color for the whole reel.
+- Cut an idea that can't be shown on that picture, even a good one.
+- When the explanation needs 100 seconds, take 100 seconds. Cutting the reasons to reach one minute is what lost the viewer.
+
+The steps and commands are in `board-reel-pipeline.md`.
+
 ## Introduce the idea, then the failure
 
 The owner rejected "a neural network built on conservation of energy predicts that it never stops" as an opening. It reports a result about something the viewer hasn't met. Start from a belief the viewer already holds, show the everyday case that seems to break it, and only then bring in the technical thing, so the viewer can see why it must fail before being told.
