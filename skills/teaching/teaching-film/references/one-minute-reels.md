@@ -59,6 +59,10 @@ Before showing a script, go through it line by line and ask what each phrase tel
 
 The owner's rule, 31 December 2026: "every single word must be for a purpose, literally." Take each word out in turn. If the sentence still means the same, leave it out. "Keeps bouncing forever" became "never stops bouncing", and "it gets good at that" and "what fixed it was" went completely. Teasers go too ("there are two things it has to learn"): say the two things. Keep the joining words, because "so", "because" and "but" carry the reasoning, and cutting them makes the voice choppy. A script shorter than a minute is fine.
 
+## Keep the intellectual content
+
+The owner also rejected a version that was plain but thin: "too casual and not intellectual enough". Plain words are for the sentences, and the ideas stay at full depth. Name the real concept, the person behind it and the mechanism, and explain each term in the same breath. End on an insight that changes how the opening looks, such as "conservation of energy still holds, because heat is energy too".
+
 ## Check a script before drawing
 
 - Does the first sentence start in real life and name the field?
