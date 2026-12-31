@@ -9,6 +9,8 @@ Each sentence gives the reader a fact, a connection, an answer or a next action.
 
 The rules apply to everything I write: chat replies, plans, skills, agent briefs, commit messages and book prose. The prose-guard hooks check part of them automatically, and the rest is my job.
 
+**Always apply `natural-expression.md` too.** The user gave these rules on 31 December 2026 with "always use these rules". Where they conflict with anything below, they win. They matter most for scripts that will be spoken: no marketing tone, and no full stop after every few words.
+
 ## Before writing
 1. Name the reader, and what they must understand, decide or do after reading (003).
 2. Put the answer first, then the reasoning they need to use it (004).

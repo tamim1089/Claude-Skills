@@ -4,7 +4,23 @@ import re, sys
 BEATS = 'mystery guess reveal clash build name apply limit elsewhere recall answer new-case'.split()
 JOBS, LABELS = 'orient reveal explain compare demonstrate prove'.split(), 'fact model analogy open'.split()
 MEDIA = {'film': 'real footage', 'software': 'video-maker kit/screen.py', 'original': 'page or figure from the source', 'draw': 'motion library blocks or Remotion', 'write': 'hand.js', 'sim': 'computed in code', 'chart': 'computed in code', 'formula': 'Manim', '3d': 'no tool installed', 'map': 'computed in code'}
-WPM, FIRST, PAUSE, QUIET, LONG, LINE = 172, 10, 3, 90, 360, 28   # voice speed; our own limits in seconds; words in one sentence
+WPM, FIRST, PAUSE, QUIET, LONG, LINE = 190, 20, 3, 90, 360, 60   # voice speed; our own limits in seconds; words in one sentence
+
+STOCK = r"here's the thing|let's dive|buckle up|game.?changer|what if i told|changes everything|gets interesting|power of|unlock|rapidly evolving|paradigm|revolutionary|imagine a world|isn't (just|merely)|not just|it's not about|but here's|and that's (where|why it matters)|the truth is|mind.?blowing|fascinating|important to note"
+
+def speech(rows):
+    """Does the text suit a voice? Looks at the whole script, since the listener hears it as one piece."""
+    out, run = [], []; S = [s for r in rows for s in re.split(r'(?<=[.!?])\s+', re.sub(r'\s*\[[^\]]*\]', '', r['says']).strip()) if s]; n = [len(s.split()) for s in S]
+    if S and sum(n) / len(n) < 13: out.append(f'choppy: {sum(n) / len(n):.0f} words in the average sentence, and the voice stops at each one. Join thoughts that belong together')
+    for s, k in list(zip(S, n)) + [('', 99)]:
+        if k < 9: run.append(s)
+        else:
+            if len(run) > 2: out.append(f'{len(run)} short sentences in a row: "{" ".join(run)[:90]}"')
+            run = []
+    for s in S:
+        if re.search(STOCK, s, re.I): out.append(f'stock phrase: "{s[:70]}"')
+        if re.search(r'\d|[%°²³×=<>/()*_#–—;]', s): out.append(f'write it the way it is said, with no digits or symbols: "{s[:70]}"')
+    return out
 
 def read(text):
     rows = []
@@ -26,7 +42,7 @@ def check(rows):
         if b == 'mystery' and 'mystery' not in seen and t > FIRST: say(f'the mystery starts at {t:.0f} s, after the first {FIRST} s')
         if b in ('reveal', 'clash', 'name') and 'guess' not in seen: say('comes before the viewer has made a guess')
         if b in ('guess', 'recall') and pause < PAUSE: say(f'needs [pause {PAUSE}] or longer')
-        if b == 'guess' and '?' not in words: say('asks nothing')
+        if b == 'guess' and not re.search(r'\?|guess|think', words): say('asks nothing')
         if not r['shows'] or re.fullmatch(r'(title|text|b-?roll|stock.*|logo|none|-)', r['shows'].lower()): say('nothing to look at that explains')
         m = medium(r)
         if m not in MEDIA: say('say what draws it, as in "sim: ...". Use ' + ', '.join(MEDIA))
@@ -40,12 +56,11 @@ def check(rows):
         if b in ('guess', 'recall', 'new-case'): asked = t
         elif t - asked > QUIET: say(f'{t - asked:.0f} s since the viewer last had to think'); asked = t
         seen.append(b)
-    for b in ('mystery', 'guess', 'reveal', 'clash', 'build', 'limit', 'recall', 'answer', 'new-case'):
+    for b in ('guess', 'build', 'answer'):
         if b not in seen: bad.append(f'no "{b}" beat')
-    if seen[0] != 'mystery': bad.append('the film does not open on the mystery')
     if 'recall' in seen and 'build' in seen and max(i for i, b in enumerate(seen) if b == 'recall') < seen.index('build'): bad.append('recall comes before anything was built')
     if t > LONG: bad.append(f'{t / 60:.1f} min is over {LONG // 60} min. Split it, or give it chapters')
-    return bad, t
+    return bad + speech(rows), t
 
 if __name__ == '__main__':
     if len(sys.argv) != 2: sys.exit(__doc__)

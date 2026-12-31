@@ -113,11 +113,13 @@ python3 ~/.claude/skills/teaching-film/find.py out video "astronaut floating" "m
 
 ## 4. The beats
 
-This is the story shape. Beats can repeat, and the middle ones can swap.
+**The words come first.** Read `references/spoken-script.md` and the user's own rules in `../ultimate-humanizer/natural-expression.md` before writing a line. Write the explanation as one piece of natural speech, then cut it into the beats below. The user's strongest complaint is scripts that sound like marketing, with a full stop after every few words.
+
+The beats are a list of things that help people learn. Use the ones this subject needs, in the order the explanation needs. Beats can repeat.
 
 | Beat | What it does | Rule |
 | --- | --- | --- |
-| mystery | shows something real that does not fit | in the first 10 seconds, before any title, greeting or definition |
+| mystery | shows something real that does not fit | early, stated plainly. No suspense, and skip it if the subject opens better another way |
 | guess | asks the viewer to commit to an answer | then at least 3 seconds of silence, with nothing given away |
 | reveal | shows what really happens | only after a guess |
 | clash | says the wrong idea fairly, then the case it gets wrong | give the replacement cause straight after |
@@ -136,23 +138,23 @@ Recall belongs in the middle as well as at the end. Short tests between parts of
 
 **Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, keep mystery, guess, reveal, one build and the answer.
 
-**Feeling.** The emotion comes from the problem: puzzled, then surprised, then relieved when it fits. Use silence at the guess and at the moment it fits. Music stays out of the hard part. No hype and no invented reactions.
+**Feeling.** It comes from the problem itself, so never write it into the words. Use silence only where the viewer is thinking. Music stays out of the hard part. No hype and no invented reactions.
 
 ### Write the beats as a table, then check it
 
 ```
 | beat | says | shows | job | label |
 | --- | --- | --- | --- | --- |
-| guess | How strong is gravity up there? [pause 4] | map: Earth and the station to scale, an empty gauge beside it | orient | fact |
+| guess | Before I explain it, try to guess how strong gravity is up there compared with where you are now. [pause 4] | map: Earth and the station to scale, an empty gauge beside it | orient | fact |
 ```
 
 ```sh
 python3 ~/.claude/skills/teaching-film/check.py beats.md
 ```
 
-It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time (at 172 words a minute, which came within 3 seconds of a real 107-second recording). It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
+It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time (at 190 words a minute), and whether the words suit a voice: choppy runs, symbols and stock phrases. It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
 
-Then read the script aloud. Cut any line the viewer could have predicted, and any line that would fit a different film.
+Then read the script aloud, and show the user the words before making any pictures.
 
 ## 5. Rough cut first
 
@@ -211,4 +213,4 @@ Keep one file per subject, and add to it with every film: each idea, what must b
 
 ## Sources
 
-Read on 31 December 2026. Full text: Guo, Kim & Rubin 2014, doi 10.1145/2556325.2566239 (four courses, 6.9 million sessions, observational). Abstracts only: Fiorella & Mayer 2016, doi 10.1037/edu0000065; Szpunar et al. 2013, doi 10.1073/pnas.1221764110; Kulgemeyer & Wittwer 2022, doi 10.1007/s10763-022-10265-7. From a search summary: Muller et al. 2008, *Journal of Computer Assisted Learning*. The Mayer figure and the learning laws come from `education/references/evidence.md`. The beat order, the 10-second rule, the 3-second pause and the checker's limits are our own settings, untested on our viewers.
+Read on 31 December 2026. Full text: Guo, Kim & Rubin 2014, doi 10.1145/2556325.2566239 (four courses, 6.9 million sessions, observational). Abstracts only: Fiorella & Mayer 2016, doi 10.1037/edu0000065; Szpunar et al. 2013, doi 10.1073/pnas.1221764110; Kulgemeyer & Wittwer 2022, doi 10.1007/s10763-022-10265-7. From a search summary: Muller et al. 2008, *Journal of Computer Assisted Learning*. The Mayer figure and the learning laws come from `education/references/evidence.md`. The beat order, the 20-second rule, the 3-second pause and the checker's limits are our own settings, untested on our viewers.

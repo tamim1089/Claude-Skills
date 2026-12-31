@@ -42,4 +42,5 @@ Add a row for each clip someone has looked through, so nobody searches for it tw
 
 | Shows | At | Item | Licence |
 | --- | --- | --- | --- |
-| a green ball of liquid floating in front of an astronaut, then an astronaut eating | 11 s, 117 to 138 s | [NASA, STEMonstration: Five Senses](https://images.nasa.gov/details/jsc2021m000207-STEMonstrations_Five_Senses_social) (255 s, 12 frames looked at) | NASA media rules, credit NASA. Recognisable astronauts, so take care if the film earns money |
+| an astronaut holding a green ball of liquid on the end of a tool (it is NOT floating free), under a title | 10 s, about one second | [NASA, STEMonstration: Five Senses](https://images.nasa.gov/details/jsc2021m000207-STEMonstrations_Five_Senses_social) | NASA media rules, credit NASA |
+| a free-floating ball of water with the astronaut seen through it, under a pH chart | same film, 11 to 12 s | same | same |
