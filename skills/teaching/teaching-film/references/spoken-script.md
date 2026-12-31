@@ -17,7 +17,7 @@ The script is one person explaining something to another. Write what they would 
 - Say how you know, how sure you are, and why someone would think otherwise, at the place where a person would mention it.
 - Refer back: "that same four metres", "the ball from before". Speech leans on what was just said.
 - Let some sentences be long when the reasoning is long. A short one is fine when the thought is short.
-- Ask a question only if the listener gets time to answer, or if it is the real next step in the reasoning.
+- Never stop to let the listener answer. Ask a question only if it is the real next step in the reasoning, and go straight on.
 - Open with whatever the subject offers. It can be an ordinary observation.
 - Stop when the explanation is finished. No closing line about how amazing it is.
 

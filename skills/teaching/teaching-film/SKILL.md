@@ -120,39 +120,37 @@ The beats are a list of things that help people learn. Use the ones this subject
 | Beat | What it does | Rule |
 | --- | --- | --- |
 | mystery | shows something real that does not fit | early, stated plainly. No suspense, and skip it if the subject opens better another way |
-| guess | asks the viewer to commit to an answer | then at least 3 seconds of silence, with nothing given away |
-| reveal | shows what really happens | only after a guess |
+| reveal | shows what really happens | said straight, in the same flow |
 | clash | says the wrong idea fairly, then the case it gets wrong | give the replacement cause straight after |
 | build | adds one part of the explanation | joined to the last beat by "so", "because" or "but" |
 | name | gives the word or symbol | after the thing has been seen |
 | apply | works a real case with real values | show why each step is taken, and one natural mistake |
 | limit | says where it stops being true | one sentence |
 | elsewhere | shows the same relation in another field | only if you can say what matches what |
-| recall | the viewer rebuilds the idea from memory | clear the picture first, then silence |
 | answer | answers the opening question using the principle | return to the opening shot |
 | new case | leaves the untaught question open | give the answer in the description or the next film |
 
 Why the wrong idea belongs in the film: videos that raised it beat a clear explanation by about 0.8 standard deviations, although viewers found one of them confusing (Muller et al. 2008, N=364). Show it once, correct it, and never leave it on screen alone.
 
-Recall belongs in the middle as well as at the end. Short tests between parts of a recorded lecture cut mind-wandering and improved learning (Szpunar, Khan & Schacter 2013).
+**No questions with a wait in them.** On 31 December 2026 the user cut the pauses for guessing and recalling: "its too long and not needed". The voice keeps talking. A question may appear when the next words answer it, or as the last line. Retrieval practice does help learning (Szpunar, Khan & Schacter 2013, a classroom lecture setting), so put a question in the description or a comment.
 
-**Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, keep mystery, guess, reveal, one build and the answer.
+**Length.** As long as one principle needs. In edX logs the median viewer stayed at most 6 minutes whatever the length, so past 6 minutes split the film or give it chapters that each answer a question. For a Short, use the opening fact, one build and the answer.
 
-**Feeling.** It comes from the problem itself, so never write it into the words. Use silence only where the viewer is thinking. Music stays out of the hard part. No hype and no invented reactions.
+**Feeling.** It comes from the problem itself, so never write it into the words.  Music stays out of the hard part. No hype and no invented reactions.
 
 ### Write the beats as a table, then check it
 
 ```
 | beat | says | shows | job | label |
 | --- | --- | --- | --- | --- |
-| guess | Before I explain it, try to guess how strong gravity is up there compared with where you are now. [pause 4] | map: Earth and the station to scale, an empty gauge beside it | orient | fact |
+| reveal | Gravity up there is about eighty-nine percent of what you feel now, so the station is being pulled down almost as hard as you are. | chart: a gauge beside the station, filling to eighty-nine | reveal | model |
 ```
 
 ```sh
 python3 ~/.claude/skills/teaching-film/check.py beats.md
 ```
 
-It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time (at 190 words a minute), and whether the words suit a voice: choppy runs, symbols and stock phrases. It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
+It checks the order, waits after a question, the picture jobs, the drawing tools, the labels, line length and total time (at 190 words a minute), and whether the words suit a voice: choppy runs, symbols and stock phrases. It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
 
 Then read the script aloud, and show the user the words before making any pictures.
 
@@ -194,7 +192,7 @@ Ask question 3 again a week later if you can, since memory straight after watchi
 | rebuilds but fails the new case | they learned the example. Add a second case that looks different, and compare the two |
 | keeps the wrong idea | the clash was too gentle, or no replacement cause followed |
 | gained a new wrong idea | an analogy or a drawing misled them. Add its limit or replace it |
-| stopped watching | look at the beat where they left. Usually no open question was running |
+| stopped watching | look at the beat where they left. Usually nothing new had been said for a while |
 
 With 3 to 5 people you find problems. You cannot claim "it works" as a percentage. Claude can play a confused beginner to find undefined words, but that does not count as a viewer.
 
