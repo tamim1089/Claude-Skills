@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SR = 24000; h = SR // 100
 # Keep these words. On 2026-12-31 they were rewritten twice (casual and excited, then American) and recorded with gemini-2.5-flash-preview-tts; the user missed the first reader and asked what had happened to him
 STYLE = "A good university tutor explains this to one student at a whiteboard. Thinking it through while talking, clear and patient, leaning a little on the important word in each sentence. Everyday talking speed, plain and sincere, with nothing to sell. Speak with a natural Gulf Arab accent, like someone from the Emirates who speaks fluent English:\n\n"
 ROOM, AIR = -15, -62            # dB against the voice: room echo, background air. Was -7, -48, then -11, -56; the user asked for purer twice
-MODEL = os.environ.get("TTS", "gemini-3.8-flash-tts")   # TTS=gemini-3.8-flash-lite-tts has its own daily limit: use it only as a stand-in
+MODEL = "gemini-3.8-flash-tts"      # the owner, 2026-12-31: "always use him and never use anything but him". No backup model: when the daily limit is reached, wait or pay
 def record(text, out):
     """Record, then cut off the instructions, because this model reads them aloud. The uncut file is kept as _full.wav."""
     assert text, "no text on stdin"

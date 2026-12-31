@@ -1,16 +1,16 @@
 # How a board reel is made
 
-One folder per reel in `~/Videos/boardreels/`. The script (`say.txt`) controls the whole video: its words set when each drawing starts, its full stops and blank lines set the pauses, and its length sets the length of the reel. A reel lasts 2 minutes 25 seconds at the most, with the ending, and shorter is fine. The spring reel (`02-spring-friction/`) is the full example.
+One folder per reel in `~/reels/`, the shared code in `engine/`, finished videos in `finished/`. Commands run from `the main folder`. The script (`say.txt`) controls the whole video: its words set when each drawing starts, its full stops and blank lines set the pauses, and its length sets the length of the reel. A reel lasts 2 minutes 25 seconds at the most, with the ending, and shorter is fine. The spring reel (`reels/02-spring-friction/`) is the full example.
 
 ## The short version
 
 ```
-cp -r template 03-name            a small reel that already works
+./make.sh new 03-name             a small reel that already works, in reels/03-name
                                   write say.txt, put pictures in img/, change plan.py
 ./make.sh 03-name                 records the voice if the script changed, sets the pauses, opens stills of the whole reel
 ./make.sh 03-name 90              the same, with the whole reel under 90 seconds
 ./make.sh 03-name draft           a small rough video with the sound, to judge a change
-./make.sh 03-name video           makes reel.mp4 and opens it
+./make.sh 03-name video           makes the video, puts it in finished/ and opens it
 ```
 
 The writing, the drawings and the ending are shared by every reel, so the work left is the script, the pictures and the plan.
@@ -31,7 +31,7 @@ This is the step the first spring reel missed. It named five ideas and the viewe
 
 Blank line between paragraphs. One paragraph is one part of the board.
 
-- The first line is a true claim about something the viewer owns, which sounds wrong until the next sentence proves it: "every speed bump heats up your car", then the mechanics who use that heat. The drawing is already moving in the first frame. The findings behind this are in the `teaching-film` skill, `references/hooks.md`.
+- The first line is a true claim about something the viewer owns, which sounds wrong until the next sentence proves it: "every speed bump heats up your car", then the mechanics who use that heat. The drawing is already moving in the first frame. The findings behind this are in `hooks.md`.
 - The last line goes back to the first one, so the opening is answered.
 - Explain each term in the same sentence that brings it in.
 - Join the sentences with because, so and but. Every word needs a job.
@@ -39,7 +39,7 @@ Blank line between paragraphs. One paragraph is one part of the board.
 - **At most about 420 words.** The owner said version 3, with 463 words, was rushing in many parts. A lively reading is slower than a flat one, so check the length `pace.py` prints. When it is too long, drop words that add nothing or a whole idea, and leave the pauses alone.
 - No line that only sounds clever. "Nobody labels the friction" was in version 3 and the owner hated it. Read each line and ask what the viewer now knows; if the answer is nothing, delete it.
 
-The full rules are in the `teaching-film` skill, `references/one-minute-reels.md`.
+The full rules are in `one-minute-reels.md`, `spoken-script.md` and the owner's own rules.
 
 ## 3. Get the voice (`voice.wav`)
 
@@ -48,12 +48,12 @@ Your own recording: save it as `voice.m4a`, `voice.wav` or `voice.mp3` in the fo
 The reader:
 
 ```
-python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 pace.py 03-name
+cd reels/03-name && python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 ../../engine/pace.py .
 ```
 
 `pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If they don't fit, it plays the speech up to 10% faster at the same pitch, and after that it prints how many words to cut.
 
-The chosen reader is Charon on `gemini-3.8-flash-tts` with the instructions in `charon.py`, and both stay as they are. It gives 10 free recordings a day, and a reel needs 3. When they are used up, new ones come at 12:00 Dubai time. `TTS=gemini-2.5-flash-preview-tts` in front of the command is only for trying out the timing, because he sounds like a different person on it. When a take is good and only a few words too long, cut them out with `python3 cut.py 03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
+The chosen reader is Charon on `gemini-3.8-flash-tts` with the instructions in `charon.py`, and both stay as they are. It gives 10 free recordings a day, and a reel needs 3. When they are used up, new ones come at 12:00 Dubai time. There is no backup: the owner said "always use him and never use anything but him". When a take is good and only a few words too long, cut them out with `python3 engine/cut.py reels/03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
 
 It uses about one request for every 170 words, and the free limit is 10 requests a day. The limit starts again at midnight Pacific time, which is 12:00 in Dubai in winter and 11:00 in summer. An unchanged section is not recorded again. It checks that every word was heard.
 
@@ -82,7 +82,7 @@ Each one is a function that draws one moment: `SCENES.name = (g, t, a, st) => â€
 
 - A drawing that a second reel needs moves from its `scene.js` into `kit.js`.
 - Ask of every motion what the viewer learns from it. If nothing, leave it still.
-- **Each sentence gets the one effect its meaning asks for.** Heat glows and shimmers, a hit shakes the camera, a dead part slumps. Turn the sound off: the effect should still say what the sentence said. No effect is there because it is fun, and none comes back unless its meaning comes back. How to choose, with examples, is in `EFFECTS.md`.
+- **Each sentence gets the one effect its meaning asks for.** Heat glows and shimmers, a hit shakes the camera, a dead part slumps. Turn the sound off: the effect should still say what the sentence said. No effect is there because it is fun, and none comes back unless its meaning comes back. How to choose, with examples, is in `effects.md`.
 - `life.js` has the ready ones: `glow`, `dust`, `ring`, `steam`, `heat`, `zap`, `finger`.
 
 ## 6. The plan (`plan.py` writes `reel.json`)
@@ -99,22 +99,26 @@ A list of actions for each paragraph. Every action starts on a spoken word: `wri
 
 ## 7. Look, then render
 
+In the reel's folder:
+
 ```
 python3 plan.py
-python3 ../reel.py . --sheet --at=12,30.5,61      stills at those seconds
-python3 ../reel.py . --sound                      mixes the sound of reel.mp4 again and keeps its pictures
-python3 ../reel.py .                              the video, reel.mp4
+python3 ../../engine/reel.py . --sheet --at=12,30.5,61      stills at those seconds
+python3 ../../engine/reel.py . --sound                      mixes the sound of reel.mp4 again and keeps its pictures
+python3 ../../engine/reel.py .                              the video, reel.mp4
 ```
 
-The sheet also prints where the pen is more than a second late, and looks at every half second of the reel for ink under Instagram's top bar, its buttons or the captions. It leaves out the moments when the board is moving. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file and run `python3 ../check.py .`, which prints the loudness, how far the voice is above the other sounds, and any moment with an empty board.
+The sheet also prints where the pen is more than a second late, and looks at every half second of the reel for ink under Instagram's top bar, its buttons or the captions. It leaves out the moments when the board is moving. Fix lateness with fewer words, an earlier `lead` or a higher `speed`. Look at every still before the full render, then look at frames of the finished file and run `python3 ../../engine/check.py .`, which prints the loudness, how far the voice is above the other sounds, and any moment with an empty board.
 
 ## 8. The ending
 
 `brand.json` holds the name, the slogan, the handle and the list of accounts. The last 4 seconds of every reel come from it. The last frame blurs, and the red spring opens and bounces until it is still at 2 seconds. The name then switches on dot by dot, with the slogan and the account icons under it, and they stay until the end. Nothing in the ending is handwritten. `"outro": false` in `reel.json` leaves it out.
 
-`python3 logo.py` draws the icon, the logo with the name and the banners in your branding folder. Run it after changing `brand.json`.
+`python3 engine/logo.py` draws the icon, the logo with the name and the banners in `branding/`. Run it after changing `brand.json`.
 
 ## What each file does
+
+All in `engine/`:
 
 | File | Job |
 | --- | --- |
@@ -127,11 +131,8 @@ The sheet also prints where the pen is more than a second late, and looks at eve
 | `cut.py` | takes words out of a finished recording |
 | `check.py` | numbers about the finished video |
 | `sfx.py`, `sounds/` | the sounds |
-| `life.js`, `EFFECTS.md` | the effects, and how to choose one |
-| `my-voice/` | the page to read when recording for a voice clone |
-| `make.sh`, `template/` | the one command, the start of a new reel |
-| `02-spring-friction/` | the full example |
-| `02-spring-friction-v1/`, `-v2/`, `-v3/` | the earlier versions, kept to compare |
+| `life.js` | the effects; `effects.md` says how to choose one |
+| `../make.sh`, `template/` | the one command, the start of a new reel |
 
 ## Times on this laptop (measured 31 Dec 2026)
 
