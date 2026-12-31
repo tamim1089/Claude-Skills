@@ -69,6 +69,39 @@ Each visual must do one of six jobs. If it does none, cut it, because extra mate
 - Go from real thing, to drawing, to symbol. An equation comes last and names what they have already seen.
 - Curves and motion are computed from the real numbers.
 
+### Which tool draws it
+
+Decide this for each beat, because it is the choice that shapes the film. Ask what the viewer needs at that moment, and take the first row that fits.
+
+| The viewer needs to | Show | Write it as |
+| --- | --- | --- |
+| believe that it happens | real footage, or a real experiment | `film:` |
+| see how a program behaves | the real program, run live | `software:` |
+| know who found it, or see the evidence | the original page, figure or recording | `original:` |
+| see how much, or how it varies | a chart from real numbers | `chart:` |
+| know where, or how far | a map or a scale drawing | `map:` |
+| watch a cause act over time, when it is too small, big, fast or slow to film | a simulation that computes the motion | `sim:` |
+| understand a shape by turning it | a 3D model | `3d:` |
+| see how parts connect | a drawing that grows one part at a time | `draw:` |
+| follow a line of reasoning, step by step | handwriting | `write:` |
+| see one formula turn into another | an animated formula | `formula:` |
+
+- Real beats drawn when the claim is "this happens". Drawn beats real when the claim is "this is why".
+- A simulation shows what the model says. It does not prove the world agrees, so pair it with footage or data.
+- Two or three kinds are plenty for one film. Change kind when the question changes.
+- The same idea in two subjects should get the same kind of picture, so viewers can match them.
+
+Examples: a cipher is `write:` for the maths, `software:` for the attack and `original:` for the paper. A nerve signal is `film:` or `original:` for the recording, `sim:` for the ions and `chart:` for the voltage.
+
+### Footage and originals
+
+Every `film:` and `original:` needs `(source: link, licence)`. Until it is found, write `(to find: what)`, and the checker keeps it on the list. Never fill the gap with generated footage that looks real.
+
+- Read the licence on the item's own page. "On the internet" is not a licence.
+- Check that the clip shows what the line says, and from when and where.
+- NASA material may be used for teaching, with NASA named as the source, if nothing suggests NASA endorses the film. Items marked as someone else's copyright are not included. Recognisable people need care once the film earns money or promotes something, and NASA's logos may not appear with AI-made imagery (nasa.gov/nasa-brand-center/images-and-media, read 31 December 2026).
+- If nothing suitable turns up, film it yourself or change the beat.
+
 **Writing maths by hand.** Khan-style drawing held people 1.5 to 2 times as long as slides or code screencasts in edX logs (Guo 2014, not a controlled trial). For learning, the visible hand mattered: watching a hand draw beat finished diagrams on new problems (d=0.35), and the same drawing with no hand did not (d=-0.16) (Fiorella & Mayer 2016, one topic). This owner does not want a hand on screen, so do not claim that the writing itself teaches. Make each stroke land on its spoken word, which is where the benefit without a hand has to come from. The pen is `~/Videos/handwriting/hand.js`. It takes Markdown and LaTeX.
 
 ## 4. The beats
@@ -103,14 +136,14 @@ Recall belongs in the middle as well as at the end. Short tests between parts of
 ```
 | beat | says | shows | job | label |
 | --- | --- | --- | --- | --- |
-| guess | How strong is gravity up there? [pause 4] | the station, an empty gauge beside it | orient | fact |
+| guess | How strong is gravity up there? [pause 4] | map: Earth and the station to scale, an empty gauge beside it | orient | fact |
 ```
 
 ```sh
 python3 ~/.claude/skills/teaching-film/check.py beats.md
 ```
 
-It checks the order, the pauses, the picture jobs, the labels, long gaps without a question, line length and total time at the locked voice speed (172 words a minute). It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
+It checks the order, the pauses, the picture jobs, the drawing tools, the labels, long gaps without a question, line length and total time at the locked voice speed (172 words a minute). It then lists what has to be made with which tool, and what still has to be found. It cannot tell whether the film is true or good. A complete example is in `examples/floating.md`.
 
 Then read the script aloud. Cut any line the viewer could have predicted, and any line that would fit a different film.
 
@@ -155,6 +188,10 @@ Ask question 3 again a week later if you can, since memory straight after watchi
 | stopped watching | look at the beat where they left. Usually no open question was running |
 
 With 3 to 5 people you find problems. You cannot claim "it works" as a percentage. Claude can play a confused beginner to find undefined words, but that does not count as a viewer.
+
+## A series
+
+Keep one file per subject, and add to it with every film: each idea, what must be understood first, the wrong ideas people really had, the picture that worked, and the test results. The next film starts from it. This is how the system gets better at teaching, so fill it from real viewers and never from guesses.
 
 ## Before you call it finished
 
