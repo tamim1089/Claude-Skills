@@ -125,7 +125,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | --- | --- |
 | [`anti-ai-writing-humanizer`](skills/writing/anti-ai-writing-humanizer/SKILL.md) | Humanizer that writes prose (or rewrites it) so it doesn't read as AI — using an editable house-rules file plus a deep detection engine. |
 | [`arabic-poetry`](skills/writing/arabic-poetry/SKILL.md) | Write metered, rhymed Arabic poetry in a plain, sincere register, or check the meter and rhyme of existing lines with a scansion script. |
-| [`article-outline`](skills/writing/article-outline/SKILL.md) | Takes an article from a rough idea to a final outline in eight steps, from one sentence, to short topics, expert wording, a wider frame, proofs in place of a… |
+| [`article-outline`](skills/writing/article-outline/SKILL.md) | Takes a complex article in any field (science, history, law, medicine, economics, engineering, culture) from a rough idea to a final outline in eight steps… |
 | [`avoid-ai-writing`](skills/writing/avoid-ai-writing/SKILL.md) | Audit and rewrite content to remove AI writing patterns ("AI-isms"). |
 | [`book-prose`](skills/writing/book-prose/SKILL.md) | Write, edit, and compress prose for the beginners' teaching book in this repository, and strip AI writing tells from any draft. |
 | [`chapter-pipeline`](skills/writing/chapter-pipeline/SKILL.md) | The end-to-end sequence for authoring a chapter or section of the teaching book in this repository, from pre-plan through figures to verified prose. |

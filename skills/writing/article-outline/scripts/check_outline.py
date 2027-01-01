@@ -19,7 +19,7 @@ def topics(path):
 
 def words(text):
     """Main words, cut to five letters so that 'quantization' meets 'quantize'."""
-    return {w[:5] for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in SKIP}
+    return {w[:5] for w in re.findall(r"\w+", text.lower()) if w not in SKIP}
 
 def main():
     p = argparse.ArgumentParser()
