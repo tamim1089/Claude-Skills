@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 173 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 174 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -119,12 +119,13 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`survey-generation`](skills/research/survey-generation/SKILL.md) | Generate complete academic survey papers using multi-LLM parallel outline generation, RAG-based subsection writing, citation validation, and local coherence… |
 | [`x-literature-review`](skills/research/x-literature-review/SKILL.md) | Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. |
 
-## Writing and editing (20)
+## Writing and editing (21)
 
 | Skill | What it does |
 | --- | --- |
 | [`anti-ai-writing-humanizer`](skills/writing/anti-ai-writing-humanizer/SKILL.md) | Humanizer that writes prose (or rewrites it) so it doesn't read as AI — using an editable house-rules file plus a deep detection engine. |
 | [`arabic-poetry`](skills/writing/arabic-poetry/SKILL.md) | Write metered, rhymed Arabic poetry in a plain, sincere register, or check the meter and rhyme of existing lines with a scansion script. |
+| [`article-outline`](skills/writing/article-outline/SKILL.md) | Takes an article from a rough idea to a final outline in eight steps, from one sentence, to short topics, expert wording, a wider frame, proofs in place of a… |
 | [`avoid-ai-writing`](skills/writing/avoid-ai-writing/SKILL.md) | Audit and rewrite content to remove AI writing patterns ("AI-isms"). |
 | [`book-prose`](skills/writing/book-prose/SKILL.md) | Write, edit, and compress prose for the beginners' teaching book in this repository, and strip AI writing tells from any draft. |
 | [`chapter-pipeline`](skills/writing/chapter-pipeline/SKILL.md) | The end-to-end sequence for authoring a chapter or section of the teaching book in this repository, from pre-plan through figures to verified prose. |
