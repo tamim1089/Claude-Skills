@@ -56,6 +56,8 @@ the voice, the teaching order, and the figures wrong every single time.
    announce that you are about to explain. `lint.py` catches the
    mechanical half of this.
 
+**Order of the sentences.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that.
+
 ## The hard rule for shortening
 
 Never add words to shorten a document. No prepended summaries, no overview

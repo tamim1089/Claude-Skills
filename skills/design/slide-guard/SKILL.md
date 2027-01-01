@@ -34,6 +34,8 @@ Stop only when a full round gives 0 lint errors and 15 yeses. In the final repor
 - the checklist answers;
 - every item the project marks non-compliant, such as Unda's "colour non-compliant" logo.
 
+**Order of the slides.** Read the titles in a row. Each title should start from something the slide before it gave. `thematic-progression` has the table for checking this.
+
 ## Judgment checklist (answer against the PNG)
 
 1. **One job.** Can you say what this slide teaches in one sentence, and does everything on it serve that?

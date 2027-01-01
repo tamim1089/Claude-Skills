@@ -22,6 +22,8 @@ It is a controller. The material and the reader decide the form of the text, and
 - `references/evidence-rules.md`: status labels, CVE and source checks, numbers, honesty about people.
 - `scripts/tells_lint.py`: flags clusters of AI-writing signs.
 
+**Sentence order, at every stage.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that. Its two-column table is the check for a paragraph that feels jumpy.
+
 ## Stage 0. Load the project
 
 Read before writing. Reading is part of the job.

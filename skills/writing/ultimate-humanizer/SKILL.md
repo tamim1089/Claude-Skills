@@ -11,6 +11,8 @@ The rules apply to everything I write: chat replies, plans, skills, agent briefs
 
 **Always apply `natural-expression.md` too.** The user gave these rules on 31 December 2026 with "always use these rules". Where they conflict with anything below, they win. They matter most for scripts that will be spoken: no marketing tone, and no full stop after every few words.
 
+**Always apply `thematic-progression` too.** The user asked for it in every conversation on 1 January 2027. Start each sentence from what the reader just got, add one new thing, and start the next sentence from that. Keep the same word for the same thing.
+
 ## Before writing
 1. Name the reader, and what they must understand, decide or do after reading (003).
 2. Put the answer first, then the reasoning they need to use it (004).

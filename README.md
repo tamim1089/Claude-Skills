@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 172 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
+A collection of 173 personal skills for Claude Code. Each skill lives in its own directory under [`skills/`](skills/) with a `SKILL.md` file and any supporting resources.
 
 ## Install
 
@@ -119,7 +119,7 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`survey-generation`](skills/research/survey-generation/SKILL.md) | Generate complete academic survey papers using multi-LLM parallel outline generation, RAG-based subsection writing, citation validation, and local coherence… |
 | [`x-literature-review`](skills/research/x-literature-review/SKILL.md) | Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. |
 
-## Writing and editing (19)
+## Writing and editing (20)
 
 | Skill | What it does |
 | --- | --- |
@@ -138,10 +138,11 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | [`real-pen`](skills/writing/real-pen/SKILL.md) | Physical pen model for anything that should look written or drawn by a real pen on paper. |
 | [`remove-ai-marks`](skills/writing/remove-ai-marks/SKILL.md) | Remove multi-vendor AI provenance marks: invisible Unicode (Layer A), statistical text watermarks via rewrite (Layer B, always offer), and… |
 | [`situated-human-writing`](skills/writing/situated-human-writing/SKILL.md) | Deep method for writing or rewriting prose as a specific human author would, driven by rhetorical situation, audience, knowledge state and revision rather than… |
+| [`thematic-progression`](skills/writing/thematic-progression/SKILL.md) | Chains sentences so each one starts from what the reader just got and adds one new thing (linear thematic progression, old to new). |
 | [`ultimate-human-writing`](skills/writing/ultimate-human-writing/SKILL.md) | Write genuinely human prose by reproducing the cognitive architecture behind real writing (a situated mind with purpose, audience, knowledge state, and… |
 | [`ultimate-humanizer`](skills/writing/ultimate-humanizer/SKILL.md) | The writing rules for every piece of text Claude produces for this user, in every session. |
 | [`writing-approach`](skills/writing/writing-approach/SKILL.md) | Eighty principles for educational, human, teaching-first writing: build the mental model before the machinery, move concrete-to-symbolic, anchor to what the… |
-| [`writing-pipeline`](skills/writing/writing-pipeline/SKILL.md) | The end-to-end pipeline for writing or revising any serious teaching text (book chapter, section, lab, explainer) in Data Structures Under Attack, my-notes, or… |
+| [`writing-pipeline`](skills/writing/writing-pipeline/SKILL.md) | The end-to-end pipeline for writing or revising any serious teaching text (book chapter, section, lab, explainer) in Data Structures Under Attack, my-notes… |
 
 ## Design, motion, and presentations (25)
 
@@ -202,8 +203,8 @@ Then type `/start-project` and your idea. It needs Python 3 and nothing else.
 | --- | --- |
 | [`associative-scholarly-teaching`](skills/teaching/associative-scholarly-teaching/SKILL.md) | Write a section as one idea unfolding through history, mechanism, a concrete scene, visual evidence and links back to earlier concepts. |
 | [`club-workshop-deck`](skills/teaching/club-workshop-deck/SKILL.md) | Build the slide deck for an ADU club workshop (AI Engineering Club, Cybersecurity Club) in Slidev, the way the owner signed off on for workshop 1 (Pavlov /… |
-| [`education`](skills/teaching/education/SKILL.md) | The one theory to follow every time something is taught (workshop, lecture, slide deck, reel, explainer, tutorial, exam review, one-to-one), with the procedure… |
-| [`educational-workshop`](skills/teaching/educational-workshop/SKILL.md) | Build a genuinely educational workshop or talk that teaches the universal recipe behind a topic — distilling a lot of information into one organizing principle,… |
+| [`education`](skills/teaching/education/SKILL.md) | The one theory to follow every time something is taught (workshop, lecture, slide deck, reel, explainer, tutorial, exam review, one-to-one), with the… |
+| [`educational-workshop`](skills/teaching/educational-workshop/SKILL.md) | Build a genuinely educational workshop or talk that teaches the universal recipe behind a topic — distilling a lot of information into one organizing… |
 | [`eli5`](skills/teaching/eli5/SKILL.md) | Explain any topic, code, concept, or error tailored to a specific audience's level of understanding. |
 | [`intellectual-connection`](skills/teaching/intellectual-connection/SKILL.md) | Teach a mechanism by showing the human, social or economic choice behind it, so a rule to memorise becomes a decision with reasons. |
 | [`organic-composition`](skills/teaching/organic-composition/SKILL.md) | Plan, draft and revise technical lessons so the subject decides the form of the explanation, with no fixed template. |

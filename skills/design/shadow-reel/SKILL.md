@@ -18,6 +18,8 @@ Black paper puppets on a lit cloth, one storyteller, one twist. The working fold
 7. **Check the finished file:** transcribe it, measure loudness, look for black or frozen parts, and look at a sheet of frames. Then open it for the user. Claude cannot hear it, so ask the user about the voice.
 8. **Add it** to the "Finished" table in `README.md`, and add any new mistake to `PIPELINE.md`.
 
+**Order of the narration.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that.
+
 ## Keep
 
 - 1080 x 1920, 24 frames a second, 60 to 90 seconds.

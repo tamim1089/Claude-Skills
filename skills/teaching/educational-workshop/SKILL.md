@@ -19,6 +19,8 @@ generates all the specific cases, and teach *that*. A list of cases is what you 
 haven't found the principle yet. If you can't state the recipe in one sentence, you don't yet
 understand the topic well enough to teach it; go back and compress. (Load `conceptual-compression`.)
 
+**Order of the explanation.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that.
+
 ## Build order
 
 1. **Find the recipe.** State, in one plain sentence, the general principle the whole workshop

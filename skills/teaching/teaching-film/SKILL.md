@@ -23,6 +23,8 @@ This skill covers the thinking before production and the test after it. `educati
 
 Steps 1 to 5 are cheap and decide most of the result. edX producers said planning mattered more than filming or editing (Guo, Kim & Rubin 2014). That was their opinion, supported by one pair of courses.
 
+**Order of the script.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that. Make its two-column table for the whole script before recording.
+
 ## 1. The brief
 
 Answer in one plain sentence each. If a line is vague, the film will be too.

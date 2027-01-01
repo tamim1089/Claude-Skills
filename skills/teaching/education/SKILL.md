@@ -68,6 +68,8 @@ Treat it as the default lens, and keep the evidence in `references/evidence.md` 
    - Each analogy carries its own wrong inferences, so give a second one where the first breaks (Gentner & Gentner 1983).
    - Origin problems give the relation a reason. Struggle stories beat achievement stories, N=271 randomized (Hong & Lin-Siegler 2012).
 
+**Order of the sentences.** Chain the sentences with `thematic-progression`: start each one from what the reader just got, add one new thing, and start the next from that.
+
 ## The procedure
 
 **1. Master the topic before any slide.** Write `KNOWLEDGE_MAP.md` from primary sources, with page numbers:
