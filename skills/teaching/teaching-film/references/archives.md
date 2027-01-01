@@ -44,3 +44,8 @@ Add a row for each clip someone has looked through, so nobody searches for it tw
 | --- | --- | --- | --- |
 | an astronaut holding a green ball of liquid on the end of a tool (it is NOT floating free), under a title | 10 s, about one second | [NASA, STEMonstration: Five Senses](https://images.nasa.gov/details/jsc2021m000207-STEMonstrations_Five_Senses_social) | NASA media rules, credit NASA |
 | a free-floating ball of water with the astronaut seen through it, under a pH chart | same film, 11 to 12 s | same | same |
+| a Falcon 9 booster lands in daylight, one shot with no cut: engines light at 29.4 s, legs open at 41 s, on the ground at 45.4 s | `footage/falcon9-crew9/pad-landing.mp4` (cut from 14:44 of the original) | [NASA, Crew-9 Isolated Launch and Landing Views](https://images.nasa.gov/) | NASA media rules, credit NASA, no hint that NASA endorses us. A commentator talks over the sound, so use the picture only. The cameras on the rocket itself are left out, because they are probably SpaceX's |
+| the same landing from the air, 12 to 40 s | `footage/falcon9-crew9/air-landing.mp4` | same | same |
+| a car closes in on a digger and stops, daylight, from the driver's view, 5 to 16 s | `footage/dash-rav4/gap.mp4` | [Beers Historic Drives, 9 September 2026](https://archive.org/details/beers-historic-drives-2026-09-09) | CC BY 4.0, name Robert Lee Beers III in the caption. The whole library has 28,344 clips with measured speed, and `Safety Events.csv` lists every hard braking |
+
+When a page of a film is found, its own spoken commentary is a source too: run speech recognition on it. NASA's commentator said the landing burn lights three engines, which corrected our script.

@@ -30,6 +30,14 @@ An effect is chosen by what the sentence means. The googly eyes were one example
 | this number is that thing | the thing drops its number onto the plot | see the dot in `plot`, reel 02 |
 | a person did this | their real portrait on moving paper, with the thing they did next to it | `cast` |
 | someone looks at, wants, follows | the head turns, or eyes that follow | `cast`, `eye` |
+| more than, less than, by how much | two bars with the same start, and only the difference turns red | see `more` in reel 06 |
+| a length that is hidden in a round thing | roll it once along a line, and the line it leaves is the length | see `more` in reel 06 |
+| grows in two directions | stretch it sideways, stop, then upwards | see `grow` in reel 06 |
+| a word becomes a number | the card turns over | see `swap` in reel 07 |
+| found in a long list | the list runs past and stops on the line | see `swap` in reel 07 |
+| you can't see it | show it in red for a moment, then let it fade into the background | see `hotel` in reel 08 |
+| two things are treated as one | both frames slide together and become one frame | see `one` in reel 08 |
+| seen in steps | draw it at its true place in every picture, so the screen itself shows the effect | see `spin` in reel 05 |
 | back to the start | the first object returns, changed | reuse the first scene |
 
 New sentence, no row: do steps 1 to 4, build it in the reel's `scene.js`, then add the row here.

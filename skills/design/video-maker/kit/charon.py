@@ -25,7 +25,9 @@ def record(text, out):
             if v: run += 1
             else: best = max(best, (run, a+m-run//2)); run = 0
         assert best[0] >= 10, "no silence before the first word, listen to the _full file"; c = best[1]*h
-    m = S(None, want, got[i:], False).ratio(); print(f"cut {c/SR:.1f}s of spoken instructions, words match {m:.3f}")
+    number = re.compile(r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|hundred|thousand|million|percent|inch|\d+[a-z]*)+")      # the listener writes 144 for "a hundred and forty-four", so numbers don't count as missing words
+    less = lambda L: [w for w in L if w and not number.fullmatch(w) and w not in ("a", "and")]
+    m = S(None, less(want), less(got[i:]), False).ratio(); print(f"cut {c/SR:.1f}s of spoken instructions, words match {m:.3f}")
     assert m >= .88, "bad take: words missing, or instructions read again in the middle. Move the _full file away and record again"
     sf.write(out, x[c:], SR)
 def db(x): return 20*np.log10(np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0, len(x)-h+1, h)])+1e-9)

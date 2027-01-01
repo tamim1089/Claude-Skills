@@ -1,6 +1,6 @@
 # How a board reel is made
 
-One folder per reel in `~/reels/`, the shared code in `engine/`, finished videos in `finished/`. Commands run from `the main folder`. The script (`say.txt`) controls the whole video: its words set when each drawing starts, its full stops and blank lines set the pauses, and its length sets the length of the reel. A reel lasts 2 minutes 25 seconds at the most, with the ending, and shorter is fine. The spring reel (`reels/02-spring-friction/`) is the full example.
+One folder per reel in `~/reels/`, the shared code in `engine/`, finished videos in `finished/`. Commands run from `the main folder`. The script (`say.txt`) controls the whole video: its words set when each drawing starts, its full stops and blank lines set the pauses, and its length sets the length of the reel. A reel lasts 2 minutes 10 seconds at the most, with the ending, and shorter is fine. The spring reel (`reels/02-spring-friction/`) is the full example.
 
 ## The short version
 
@@ -17,6 +17,8 @@ One folder per reel in `~/reels/`, the shared code in `engine/`, finished videos
 The writing, the drawings and the ending are shared by every reel, so the work left is the script, the pictures and the plan.
 
 ## 1. Pick one picture that can carry every idea
+
+Start from `visuals-by-field.md`: it has twelve ready scenes and says which ones suit each field.
 
 This is the step the first spring reel missed. It named five ideas and the viewer could not see how one led to the next. The second version has one picture: the bounce is a dot on a plot, its distance from the center is the energy, a circle means the energy stays, a spiral means it leaves. Each new idea is something that happens to that picture.
 
@@ -37,7 +39,7 @@ Blank line between paragraphs. One paragraph is one part of the board.
 - Explain each term in the same sentence that brings it in.
 - Join the sentences with because, so and but. Every word needs a job.
 - No question with a pause in the middle, no teaser, no filler, no source name, no claim of having built it.
-- **At most about 420 words.** The owner said version 3, with 463 words, was rushing in many parts. A lively reading is slower than a flat one, so check the length `pace.py` prints. When it is too long, drop words that add nothing or a whole idea, and leave the pauses alone.
+- **At most about 370 words.** The owner said version 3, with 463 words, was rushing in many parts. A lively reading is slower than a flat one, so check the length `pace.py` prints. When it is too long, drop words that add nothing or a whole idea, and leave the pauses alone.
 - No line that only sounds clever. "Nobody labels the friction" was in version 3 and the owner hated it. Read each line and ask what the viewer now knows; if the answer is nothing, delete it.
 
 The full rules are in `one-minute-reels.md`, `spoken-script.md` and the owner's own rules.
@@ -52,7 +54,7 @@ The reader:
 cd reels/03-name && python3 ~/.claude/skills/video-maker/kit/say.py say.txt guide.mp3 && python3 ../../engine/pace.py .
 ```
 
-`pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 145 seconds allow. If they don't fit, it plays the speech up to 10% faster at the same pitch, and after that it prints how many words to cut.
+`pace.py` sets the silence after every sentence (0.42 to 0.8 seconds) and between paragraphs (0.9 to 1.6 seconds), as long as the 130 seconds allow. If they don't fit, it plays the speech up to 10% faster at the same pitch, and after that it prints how many words to cut.
 
 The chosen reader is Charon on `gemini-3.8-flash-tts` with the instructions in `charon.py`, and both stay as they are. It gives 10 free recordings a day, and a reel needs 3. When they are used up, new ones come at 12:00 Dubai time. There is no backup: the owner said "always use him and never use anything but him". When a take is good and only a few words too long, cut them out with `python3 engine/cut.py reels/03-name 8 "wear out and"` (paragraph 8) and leave the rest: a new recording of the same words can come out worse, as it did on 31 December. Compare takes with numbers before choosing: the approved voice sits near 100 Hz, and a take that climbs above about 125 Hz sounds like another person.
 
@@ -82,6 +84,9 @@ Each one is a function that draws one moment: `SCENES.name = (g, t, a, st) => â€
 | `scrib` | scribble that fills a jar |
 
 - A drawing that a second reel needs moves from its `scene.js` into `kit.js`.
+- `photo` puts a real photo inside a drawing (`src="img/x.jpg"` in the plan), `print` and `typed` write printed words for screens and pages, and `bubble` is a chat message.
+- Names in a `scene.js` can't clash with the kit any more, because each scene file has its own braces.
+- The pen has no `/`, `=`, `%` or `+`. Say it in words, use `plus`, or `print` it.
 - Ask of every motion what the viewer learns from it. If nothing, leave it still.
 - **Each sentence gets the one effect its meaning asks for.** Heat glows and shimmers, a hit shakes the camera, a dead part slumps. Turn the sound off: the effect should still say what the sentence said. No effect is there because it is fun, and none comes back unless its meaning comes back. How to choose, with examples, is in `effects.md`.
 - `life.js` has the ready ones: `glow`, `dust`, `ring`, `steam`, `heat`, `zap`, `finger`.
@@ -128,7 +133,7 @@ All in `engine/`:
 | `pen9.ts` | the handwriting model's writer, run once per new word and kept in `pen.json` |
 | `kit.js`, `board.py` | the ready parts for `scene.js` and `plan.py` |
 | `outro.js`, `brand.json`, `brand/`, `logo.py` | the ending, the logo and the banners |
-| `pace.py` | the pauses, the 2:25 limit and the time of every word |
+| `pace.py` | the pauses, the 2:10 limit and the time of every word |
 | `cut.py` | takes words out of a finished recording |
 | `check.py` | numbers about the finished video |
 | `sfx.py`, `sounds/` | the sounds |
